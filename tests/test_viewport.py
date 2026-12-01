@@ -1,0 +1,68 @@
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+from PIL import Image
+
+from star_codex.vision import detect_content_box
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def black_canvas(width: int, height: int) -> Image.Image:
+    return Image.new("RGB", (width, height), (0, 0, 0))
+
+
+class ViewportTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        source = Image.open(ROOT / "samples" / "grid.png").convert("RGB")
+        cls.content = source.resize((1600, 900), Image.LANCZOS)
+
+    def test_full_16_9_is_not_cropped(self):
+        box = detect_content_box(self.content)
+        self.assertEqual(box, (0, 0, 1600, 900))
+        real = Image.open(ROOT / "samples" / "grid.png").convert("RGB")
+        self.assertEqual(detect_content_box(real), (0, 0, real.width, real.height))
+
+    def test_16_10_letterbox(self):
+        canvas = black_canvas(1600, 1000)
+        canvas.paste(self.content, (0, 50))
+        left, top, width, height = detect_content_box(canvas)
+        self.assertLessEqual(abs(top - 52), 2)
+        self.assertLessEqual(abs(width - 1596), 2)
+        self.assertLessEqual(abs(height - 896), 4)
+
+    def test_21_9_pillarbox(self):
+        canvas = black_canvas(2560, 1080)
+        wide = self.content.resize((1920, 1080), Image.LANCZOS)
+        canvas.paste(wide, (320, 0))
+        left, top, width, height = detect_content_box(canvas)
+        self.assertLessEqual(abs(left - 322), 2)
+        self.assertLessEqual(abs(top - 2), 2)
+        self.assertLessEqual(abs(width - 1916), 4)
+        self.assertLessEqual(abs(height - 1076), 4)
+
+    def test_4_3_letterbox(self):
+        canvas = black_canvas(1440, 1080)
+        four_three = self.content.resize((1440, 810), Image.LANCZOS)
+        canvas.paste(four_three, (0, 135))
+        left, top, width, height = detect_content_box(canvas)
+        self.assertLessEqual(abs(top - 137), 2)
+        self.assertLessEqual(abs(height - 806), 4)
+
+    def test_ratio_mapping_inside_letterbox(self):
+        canvas = black_canvas(1600, 1000)
+        canvas.paste(self.content, (0, 50))
+        left, top, width, height = detect_content_box(canvas)
+        # A normalized card center must land at the same place inside the content.
+        rx, ry = 0.2142, 0.3355
+        x = left + int(rx * width)
+        y = top + int(ry * height)
+        self.assertLess(abs(x - 343), 4)
+        self.assertLess(abs(y - 351), 5)
+
+
+if __name__ == "__main__":
+    unittest.main()

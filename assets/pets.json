@@ -1,0 +1,7744 @@
+{
+  "source": "https://promilia.wiki/pet",
+  "source_note": "非官方資料站；遊戲文本、立繪與圖示版權歸《藍色星原：旅謠》所有。",
+  "data_version": "国服公测 3217420",
+  "fetched_at": "2026-12-01T20:01:00+08:00",
+  "count": 215,
+  "pets": {
+    "1": {
+      "number": "1",
+      "name": "小芽狐",
+      "name_simplified": "小芽狐",
+      "id": "500258",
+      "image": "pets/1.webp",
+      "icon": "pets/icons/1.png",
+      "wiki_url": "https://promilia.wiki/pet/500258",
+      "map_url": "https://promilia.wiki/pet/500258",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "木",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "耕作"
+    },
+    "2": {
+      "number": "2",
+      "name": "蓬尾狐",
+      "name_simplified": "蓬尾狐",
+      "id": "500259",
+      "image": "pets/2.webp",
+      "icon": "pets/icons/2.png",
+      "wiki_url": "https://promilia.wiki/pet/500259",
+      "map_url": "https://promilia.wiki/pet/500259",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "木",
+      "role": "輔助",
+      "stage": "成長期",
+      "work": "耕作"
+    },
+    "3": {
+      "number": "3",
+      "name": "蘿冠靈狐",
+      "name_simplified": "萝冠灵狐",
+      "id": "500260",
+      "image": "pets/3.webp",
+      "icon": "pets/icons/3.png",
+      "wiki_url": "https://promilia.wiki/pet/500260",
+      "map_url": "https://promilia.wiki/pet/500260",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "木",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "耕作"
+    },
+    "4": {
+      "number": "4",
+      "name": "焰哞哞",
+      "name_simplified": "焰哞哞",
+      "id": "500244",
+      "image": "pets/4.webp",
+      "icon": "pets/icons/4.png",
+      "wiki_url": "https://promilia.wiki/pet/500244",
+      "map_url": "https://promilia.wiki/pet/500244",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "火",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "燃火"
+    },
+    "5": {
+      "number": "5",
+      "name": "焰牛牛",
+      "name_simplified": "焰牛牛",
+      "id": "500245",
+      "image": "pets/5.webp",
+      "icon": "pets/icons/5.png",
+      "wiki_url": "https://promilia.wiki/pet/500245",
+      "map_url": "https://promilia.wiki/pet/500245",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "火",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "燃火"
+    },
+    "6": {
+      "number": "6",
+      "name": "烈焰角牛",
+      "name_simplified": "烈焰角牛",
+      "id": "500246",
+      "image": "pets/6.webp",
+      "icon": "pets/icons/6.png",
+      "wiki_url": "https://promilia.wiki/pet/500246",
+      "map_url": "https://promilia.wiki/pet/500246",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "火",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "燃火"
+    },
+    "7": {
+      "number": "7",
+      "name": "河狸仔",
+      "name_simplified": "河狸仔",
+      "id": "500261",
+      "image": "pets/7.webp",
+      "icon": "pets/icons/7.png",
+      "wiki_url": "https://promilia.wiki/pet/500261",
+      "map_url": "https://promilia.wiki/pet/500261",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "水",
+      "role": "擊破",
+      "stage": "幼年期",
+      "work": "澆水"
+    },
+    "8": {
+      "number": "8",
+      "name": "波河狸",
+      "name_simplified": "波河狸",
+      "id": "500262",
+      "image": "pets/8.webp",
+      "icon": "pets/icons/8.png",
+      "wiki_url": "https://promilia.wiki/pet/500262",
+      "map_url": "https://promilia.wiki/pet/500262",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "水",
+      "role": "擊破",
+      "stage": "成長期",
+      "work": "澆水"
+    },
+    "9": {
+      "number": "9",
+      "name": "河狸大師",
+      "name_simplified": "河狸大师",
+      "id": "500263",
+      "image": "pets/9.webp",
+      "icon": "pets/icons/9.png",
+      "wiki_url": "https://promilia.wiki/pet/500263",
+      "map_url": "https://promilia.wiki/pet/500263",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "水",
+      "role": "擊破",
+      "stage": "成熟期",
+      "work": "澆水"
+    },
+    "10": {
+      "number": "10",
+      "name": "嘟嚕",
+      "name_simplified": "嘟噜",
+      "id": "500132",
+      "image": "pets/10.webp",
+      "icon": "pets/icons/10.png",
+      "wiki_url": "https://promilia.wiki/pet/500132",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500132",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 6,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500132",
+          "examples": [
+            {
+              "x": -146.17,
+              "y": 172.968,
+              "z": -826.125
+            },
+            {
+              "x": -219.975,
+              "y": 138.02,
+              "z": -598.085
+            },
+            {
+              "x": -174.886,
+              "y": 128.211,
+              "z": -557.437
+            }
+          ]
+        }
+      ],
+      "capture_count": 6,
+      "element": "地",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "照料"
+    },
+    "11A": {
+      "number": "11A",
+      "name": "糖啾啾",
+      "name_simplified": "糖啾啾",
+      "id": "500748",
+      "image": "pets/11A.webp",
+      "icon": "pets/icons/11A.png",
+      "wiki_url": "https://promilia.wiki/pet/500748",
+      "map_url": "https://promilia.wiki/pet/500748",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "火",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "燃火"
+    },
+    "12": {
+      "number": "12",
+      "name": "苗雞",
+      "name_simplified": "苗鸡",
+      "id": "500023",
+      "image": "pets/12.webp",
+      "icon": "pets/icons/12.png",
+      "wiki_url": "https://promilia.wiki/pet/500023",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500023",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 5,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500023",
+          "examples": [
+            {
+              "x": -111.68,
+              "y": 226.346,
+              "z": -905.39
+            },
+            {
+              "x": -116.734,
+              "y": 173.128,
+              "z": -804.62
+            },
+            {
+              "x": -230.03,
+              "y": 169.994,
+              "z": -744.63
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500023",
+          "examples": [
+            {
+              "x": 1388.271,
+              "y": 189.243,
+              "z": 1475.817
+            }
+          ]
+        }
+      ],
+      "capture_count": 6,
+      "element": "木",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "耕作、照料"
+    },
+    "12A": {
+      "number": "12A",
+      "name": "苗雞",
+      "name_simplified": "苗鸡",
+      "id": "500297",
+      "image": "pets/12A.webp",
+      "icon": "pets/icons/12A.png",
+      "wiki_url": "https://promilia.wiki/pet/500297",
+      "map_url": "https://promilia.wiki/pet/500297",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "木",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "耕作"
+    },
+    "13": {
+      "number": "13",
+      "name": "菜雞",
+      "name_simplified": "菜鸡",
+      "id": "500024",
+      "image": "pets/13.webp",
+      "icon": "pets/icons/13.png",
+      "wiki_url": "https://promilia.wiki/pet/500024",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500024",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 16,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500024",
+          "examples": [
+            {
+              "x": -253.17,
+              "y": 170.185,
+              "z": -741.99
+            },
+            {
+              "x": -93.052,
+              "y": 238.617,
+              "z": -967.038
+            },
+            {
+              "x": -97.093,
+              "y": 238.839,
+              "z": -970.786
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 16,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500024",
+          "examples": [
+            {
+              "x": -63.366,
+              "y": 253.426,
+              "z": 1242.259
+            },
+            {
+              "x": -55.515,
+              "y": 254.706,
+              "z": 1282.891
+            },
+            {
+              "x": 1498.48,
+              "y": 186.79,
+              "z": 1442.67
+            }
+          ]
+        }
+      ],
+      "capture_count": 32,
+      "element": "木",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "耕作、照料"
+    },
+    "13A": {
+      "number": "13A",
+      "name": "菜雞",
+      "name_simplified": "菜鸡",
+      "id": "500298",
+      "image": "pets/13A.webp",
+      "icon": "pets/icons/13A.png",
+      "wiki_url": "https://promilia.wiki/pet/500298",
+      "map_url": "https://promilia.wiki/pet/500298",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "木",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "耕作"
+    },
+    "14": {
+      "number": "14",
+      "name": "椒雞",
+      "name_simplified": "椒鸡",
+      "id": "500817",
+      "image": "pets/14.webp",
+      "icon": "pets/icons/14.png",
+      "wiki_url": "https://promilia.wiki/pet/500817",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500817",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 15,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500817",
+          "examples": [
+            {
+              "x": 711.78,
+              "y": 236.402,
+              "z": -136.969
+            },
+            {
+              "x": 616.496,
+              "y": 244.764,
+              "z": 32.455
+            },
+            {
+              "x": 738.55,
+              "y": 237.425,
+              "z": -78.07
+            }
+          ]
+        }
+      ],
+      "capture_count": 15,
+      "element": "火",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "耕作、燃火"
+    },
+    "15": {
+      "number": "15",
+      "name": "辣雞",
+      "name_simplified": "辣鸡",
+      "id": "500818",
+      "image": "pets/15.webp",
+      "icon": "pets/icons/15.png",
+      "wiki_url": "https://promilia.wiki/pet/500818",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500818",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 17,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500818",
+          "examples": [
+            {
+              "x": 711.78,
+              "y": 236.402,
+              "z": -136.969
+            },
+            {
+              "x": 616.496,
+              "y": 244.764,
+              "z": 32.455
+            },
+            {
+              "x": 738.55,
+              "y": 237.425,
+              "z": -78.07
+            }
+          ]
+        }
+      ],
+      "capture_count": 17,
+      "element": "火",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "耕作、燃火"
+    },
+    "16": {
+      "number": "16",
+      "name": "蒜絨",
+      "name_simplified": "蒜绒",
+      "id": "500896",
+      "image": "pets/16.webp",
+      "icon": "pets/icons/16.png",
+      "wiki_url": "https://promilia.wiki/pet/500896",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500896",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 6,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500896",
+          "examples": [
+            {
+              "x": 187.726,
+              "y": 214.85,
+              "z": -236.1
+            },
+            {
+              "x": 204.349,
+              "y": 206.076,
+              "z": -196.925
+            },
+            {
+              "x": 357.17,
+              "y": 156.03,
+              "z": -265.81
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 5,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500896",
+          "examples": [
+            {
+              "x": 371.772,
+              "y": 230.107,
+              "z": 570.25
+            },
+            {
+              "x": 660.476,
+              "y": 204.129,
+              "z": 510.58
+            },
+            {
+              "x": -150.175,
+              "y": 332.215,
+              "z": 1096.17
+            }
+          ]
+        }
+      ],
+      "capture_count": 11,
+      "element": "木",
+      "role": "擊破",
+      "stage": "幼年期",
+      "work": "耕作"
+    },
+    "17": {
+      "number": "17",
+      "name": "蒜鳥",
+      "name_simplified": "蒜鸟",
+      "id": "500897",
+      "image": "pets/17.webp",
+      "icon": "pets/icons/17.png",
+      "wiki_url": "https://promilia.wiki/pet/500897",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500897",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 7,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500897",
+          "examples": [
+            {
+              "x": 519.12,
+              "y": 143.928,
+              "z": -155.77
+            },
+            {
+              "x": 16.853,
+              "y": 127.96,
+              "z": -481.48
+            },
+            {
+              "x": -673.36,
+              "y": 149.387,
+              "z": 66.937
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 5,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500897",
+          "examples": [
+            {
+              "x": 660.476,
+              "y": 204.129,
+              "z": 510.58
+            },
+            {
+              "x": 429.053,
+              "y": 243.499,
+              "z": 836.598
+            },
+            {
+              "x": -130.06,
+              "y": 331.936,
+              "z": 1110.998
+            }
+          ]
+        }
+      ],
+      "capture_count": 12,
+      "element": "木",
+      "role": "擊破",
+      "stage": "成熟期",
+      "work": "耕作"
+    },
+    "18": {
+      "number": "18",
+      "name": "目絨兔",
+      "name_simplified": "目绒兔",
+      "id": "500093",
+      "image": "pets/18.webp",
+      "icon": "pets/icons/18.png",
+      "wiki_url": "https://promilia.wiki/pet/500093",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500093",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 14,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500093",
+          "examples": [
+            {
+              "x": -266.621,
+              "y": 156.261,
+              "z": -693.858
+            },
+            {
+              "x": -269.394,
+              "y": 156.247,
+              "z": -691.081
+            },
+            {
+              "x": -212.613,
+              "y": 124.39,
+              "z": -503.03
+            }
+          ]
+        }
+      ],
+      "capture_count": 14,
+      "element": "光",
+      "role": "恢復",
+      "stage": "成熟期",
+      "work": "耕作、照料、手工"
+    },
+    "19": {
+      "number": "19",
+      "name": "菇嚕嚕",
+      "name_simplified": "菇噜噜",
+      "id": "500213",
+      "image": "pets/19.webp",
+      "icon": "pets/icons/19.png",
+      "wiki_url": "https://promilia.wiki/pet/500213",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500213",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 6,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500213",
+          "examples": [
+            {
+              "x": -301.522,
+              "y": 110.88,
+              "z": 584.089
+            },
+            {
+              "x": -174.886,
+              "y": 128.211,
+              "z": -557.437
+            },
+            {
+              "x": -86.51,
+              "y": 119.922,
+              "z": -632.59
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500213",
+          "examples": [
+            {
+              "x": 854.4,
+              "y": 201.443,
+              "z": 1082.2
+            },
+            {
+              "x": 866.127,
+              "y": 193.496,
+              "z": 1110.321
+            }
+          ]
+        }
+      ],
+      "capture_count": 8,
+      "element": "暗",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "手工、鍛造"
+    },
+    "20": {
+      "number": "20",
+      "name": "火靈仔",
+      "name_simplified": "火灵仔",
+      "id": "500005",
+      "image": "pets/20.webp",
+      "icon": "pets/icons/20.png",
+      "wiki_url": "https://promilia.wiki/pet/500005",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500005",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500005",
+          "examples": [
+            {
+              "x": 460.64,
+              "y": 107.23,
+              "z": -181.11
+            }
+          ]
+        }
+      ],
+      "capture_count": 1,
+      "element": "火",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "元素、燃火"
+    },
+    "21": {
+      "number": "21",
+      "name": "火靈偶",
+      "name_simplified": "火灵偶",
+      "id": "500006",
+      "image": "pets/21.webp",
+      "icon": "pets/icons/21.png",
+      "wiki_url": "https://promilia.wiki/pet/500006",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500006",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 3,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500006",
+          "examples": [
+            {
+              "x": 460.64,
+              "y": 107.23,
+              "z": -181.11
+            },
+            {
+              "x": 431.48,
+              "y": 106.134,
+              "z": -153.85
+            },
+            {
+              "x": 493.18,
+              "y": 107.99,
+              "z": -93.361
+            }
+          ]
+        }
+      ],
+      "capture_count": 3,
+      "element": "火",
+      "role": "輔助",
+      "stage": "成長期",
+      "work": "元素、燃火"
+    },
+    "22": {
+      "number": "22",
+      "name": "焰靈偶",
+      "name_simplified": "焰灵偶",
+      "id": "500007",
+      "image": "pets/22.webp",
+      "icon": "pets/icons/22.png",
+      "wiki_url": "https://promilia.wiki/pet/500007",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500007",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500007",
+          "examples": [
+            {
+              "x": 431.48,
+              "y": 106.134,
+              "z": -153.85
+            }
+          ]
+        }
+      ],
+      "capture_count": 1,
+      "element": "火",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "元素、燃火"
+    },
+    "23": {
+      "number": "23",
+      "name": "風靈仔",
+      "name_simplified": "风灵仔",
+      "id": "500126",
+      "image": "pets/23.webp",
+      "icon": "pets/icons/23.png",
+      "wiki_url": "https://promilia.wiki/pet/500126",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500126",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 4,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500126",
+          "examples": [
+            {
+              "x": 287.66,
+              "y": 207.64,
+              "z": -616.91
+            },
+            {
+              "x": 245.37,
+              "y": 201.773,
+              "z": -586.16
+            },
+            {
+              "x": 266.251,
+              "y": 197.268,
+              "z": -551.898
+            }
+          ]
+        }
+      ],
+      "capture_count": 4,
+      "element": "風",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "元素"
+    },
+    "24": {
+      "number": "24",
+      "name": "風靈偶",
+      "name_simplified": "风灵偶",
+      "id": "500127",
+      "image": "pets/24.webp",
+      "icon": "pets/icons/24.png",
+      "wiki_url": "https://promilia.wiki/pet/500127",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500127",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 5,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500127",
+          "examples": [
+            {
+              "x": 287.66,
+              "y": 207.64,
+              "z": -616.91
+            },
+            {
+              "x": 245.37,
+              "y": 201.773,
+              "z": -586.16
+            },
+            {
+              "x": 224.891,
+              "y": 198.262,
+              "z": -560.568
+            }
+          ]
+        }
+      ],
+      "capture_count": 5,
+      "element": "風",
+      "role": "輔助",
+      "stage": "成長期",
+      "work": "元素"
+    },
+    "25": {
+      "number": "25",
+      "name": "嵐靈偶",
+      "name_simplified": "岚灵偶",
+      "id": "500128",
+      "image": "pets/25.webp",
+      "icon": "pets/icons/25.png",
+      "wiki_url": "https://promilia.wiki/pet/500128",
+      "map_url": "https://promilia.wiki/pet/500128",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "風",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "元素"
+    },
+    "26": {
+      "number": "26",
+      "name": "木靈仔",
+      "name_simplified": "木灵仔",
+      "id": "500147",
+      "image": "pets/26.webp",
+      "icon": "pets/icons/26.png",
+      "wiki_url": "https://promilia.wiki/pet/500147",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500147",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 14,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500147",
+          "examples": [
+            {
+              "x": 488.22,
+              "y": 164.56,
+              "z": -247.89
+            },
+            {
+              "x": 509.465,
+              "y": 166.08,
+              "z": -265.456
+            },
+            {
+              "x": 564.95,
+              "y": 167.309,
+              "z": -79.4
+            }
+          ]
+        }
+      ],
+      "capture_count": 14,
+      "element": "木",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "元素、耕作"
+    },
+    "27": {
+      "number": "27",
+      "name": "木靈偶",
+      "name_simplified": "木灵偶",
+      "id": "500148",
+      "image": "pets/27.webp",
+      "icon": "pets/icons/27.png",
+      "wiki_url": "https://promilia.wiki/pet/500148",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500148",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 11,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500148",
+          "examples": [
+            {
+              "x": 509.465,
+              "y": 166.08,
+              "z": -265.456
+            },
+            {
+              "x": 564.95,
+              "y": 167.309,
+              "z": -79.4
+            },
+            {
+              "x": 618.45,
+              "y": 206.89,
+              "z": -49.56
+            }
+          ]
+        }
+      ],
+      "capture_count": 11,
+      "element": "木",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "元素、耕作"
+    },
+    "28": {
+      "number": "28",
+      "name": "蔓靈偶",
+      "name_simplified": "蔓灵偶",
+      "id": "500149",
+      "image": "pets/28.webp",
+      "icon": "pets/icons/28.png",
+      "wiki_url": "https://promilia.wiki/pet/500149",
+      "map_url": "https://promilia.wiki/pet/500149",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "木",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "元素、耕作"
+    },
+    "29": {
+      "number": "29",
+      "name": "冰靈仔",
+      "name_simplified": "冰灵仔",
+      "id": "500114",
+      "image": "pets/29.webp",
+      "icon": "pets/icons/29.png",
+      "wiki_url": "https://promilia.wiki/pet/500114",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500114",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 6,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500114",
+          "examples": [
+            {
+              "x": -222.615,
+              "y": 101.424,
+              "z": -267.888
+            },
+            {
+              "x": -163.126,
+              "y": 101.36,
+              "z": -263.986
+            },
+            {
+              "x": -112.933,
+              "y": 101.545,
+              "z": -270.32
+            }
+          ]
+        }
+      ],
+      "capture_count": 6,
+      "element": "冰",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "元素"
+    },
+    "30": {
+      "number": "30",
+      "name": "冰靈偶",
+      "name_simplified": "冰灵偶",
+      "id": "500115",
+      "image": "pets/30.webp",
+      "icon": "pets/icons/30.png",
+      "wiki_url": "https://promilia.wiki/pet/500115",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500115",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 5,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500115",
+          "examples": [
+            {
+              "x": -222.615,
+              "y": 101.424,
+              "z": -267.888
+            },
+            {
+              "x": -163.126,
+              "y": 101.36,
+              "z": -263.986
+            },
+            {
+              "x": -106.181,
+              "y": 101.53,
+              "z": -281.317
+            }
+          ]
+        }
+      ],
+      "capture_count": 5,
+      "element": "冰",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "元素"
+    },
+    "31": {
+      "number": "31",
+      "name": "霜靈偶",
+      "name_simplified": "霜灵偶",
+      "id": "500116",
+      "image": "pets/31.webp",
+      "icon": "pets/icons/31.png",
+      "wiki_url": "https://promilia.wiki/pet/500116",
+      "map_url": "https://promilia.wiki/pet/500116",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "冰",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "元素"
+    },
+    "32": {
+      "number": "32",
+      "name": "水靈仔",
+      "name_simplified": "水灵仔",
+      "id": "500002",
+      "image": "pets/32.webp",
+      "icon": "pets/icons/32.png",
+      "wiki_url": "https://promilia.wiki/pet/500002",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500002",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 9,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500002",
+          "examples": [
+            {
+              "x": -232.861,
+              "y": 125.84,
+              "z": -532.489
+            },
+            {
+              "x": -250.97,
+              "y": 125.532,
+              "z": -513.49
+            },
+            {
+              "x": -252.08,
+              "y": 126.3,
+              "z": -582.98
+            }
+          ]
+        }
+      ],
+      "capture_count": 9,
+      "element": "水",
+      "role": "恢復",
+      "stage": "幼年期",
+      "work": "元素、澆水"
+    },
+    "33": {
+      "number": "33",
+      "name": "水靈偶",
+      "name_simplified": "水灵偶",
+      "id": "500003",
+      "image": "pets/33.webp",
+      "icon": "pets/icons/33.png",
+      "wiki_url": "https://promilia.wiki/pet/500003",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500003",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 9,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500003",
+          "examples": [
+            {
+              "x": -250.97,
+              "y": 125.532,
+              "z": -513.49
+            },
+            {
+              "x": -252.08,
+              "y": 126.3,
+              "z": -582.98
+            },
+            {
+              "x": -42.618,
+              "y": 119.466,
+              "z": -487.448
+            }
+          ]
+        }
+      ],
+      "capture_count": 9,
+      "element": "水",
+      "role": "恢復",
+      "stage": "成長期",
+      "work": "元素、澆水"
+    },
+    "34": {
+      "number": "34",
+      "name": "汐靈偶",
+      "name_simplified": "汐灵偶",
+      "id": "500004",
+      "image": "pets/34.webp",
+      "icon": "pets/icons/34.png",
+      "wiki_url": "https://promilia.wiki/pet/500004",
+      "map_url": "https://promilia.wiki/pet/500004",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "水",
+      "role": "恢復",
+      "stage": "成熟期",
+      "work": "元素、澆水"
+    },
+    "35": {
+      "number": "35",
+      "name": "雷靈仔",
+      "name_simplified": "雷灵仔",
+      "id": "500173",
+      "image": "pets/35.webp",
+      "icon": "pets/icons/35.png",
+      "wiki_url": "https://promilia.wiki/pet/500173",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500173",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 7,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500173",
+          "examples": [
+            {
+              "x": -345.03,
+              "y": 159.518,
+              "z": -42.571
+            },
+            {
+              "x": -353.41,
+              "y": 160.896,
+              "z": -19.74
+            },
+            {
+              "x": -382.179,
+              "y": 159.836,
+              "z": 79.841
+            }
+          ]
+        }
+      ],
+      "capture_count": 7,
+      "element": "雷",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "元素"
+    },
+    "36": {
+      "number": "36",
+      "name": "雷靈偶",
+      "name_simplified": "雷灵偶",
+      "id": "500174",
+      "image": "pets/36.webp",
+      "icon": "pets/icons/36.png",
+      "wiki_url": "https://promilia.wiki/pet/500174",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500174",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 4,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500174",
+          "examples": [
+            {
+              "x": -385.49,
+              "y": 160.57,
+              "z": 86.45
+            },
+            {
+              "x": -626.914,
+              "y": 151.244,
+              "z": 145.878
+            },
+            {
+              "x": -374.977,
+              "y": 146.99,
+              "z": 143.133
+            }
+          ]
+        }
+      ],
+      "capture_count": 4,
+      "element": "雷",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "元素"
+    },
+    "37": {
+      "number": "37",
+      "name": "電靈偶",
+      "name_simplified": "电灵偶",
+      "id": "500175",
+      "image": "pets/37.webp",
+      "icon": "pets/icons/37.png",
+      "wiki_url": "https://promilia.wiki/pet/500175",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500175",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 3,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500175",
+          "examples": [
+            {
+              "x": -367.92,
+              "y": 146.134,
+              "z": 143.975
+            },
+            {
+              "x": -373.13,
+              "y": 146.08,
+              "z": 178.802
+            },
+            {
+              "x": -378.263,
+              "y": 164.835,
+              "z": -48.128
+            }
+          ]
+        }
+      ],
+      "capture_count": 3,
+      "element": "雷",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "元素"
+    },
+    "38": {
+      "number": "38",
+      "name": "哈加",
+      "name_simplified": "哈加",
+      "id": "500120",
+      "image": "pets/38.webp",
+      "icon": "pets/icons/38.png",
+      "wiki_url": "https://promilia.wiki/pet/500120",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500120",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 6,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500120",
+          "examples": [
+            {
+              "x": -193.662,
+              "y": 112.821,
+              "z": -421.438
+            },
+            {
+              "x": -98.235,
+              "y": 121.518,
+              "z": -429.889
+            },
+            {
+              "x": -340.56,
+              "y": 106.769,
+              "z": -358.11
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 3,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500120",
+          "examples": [
+            {
+              "x": 497.869,
+              "y": 204.596,
+              "z": 522.219
+            },
+            {
+              "x": 407.11,
+              "y": 241.666,
+              "z": 1109.45
+            },
+            {
+              "x": 260.61,
+              "y": 241.869,
+              "z": 1164.59
+            }
+          ]
+        }
+      ],
+      "capture_count": 9,
+      "element": "風",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "採礦"
+    },
+    "39": {
+      "number": "39",
+      "name": "葉冠駝",
+      "name_simplified": "叶冠驼",
+      "id": "500035",
+      "image": "pets/39.webp",
+      "icon": "pets/icons/39.png",
+      "wiki_url": "https://promilia.wiki/pet/500035",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500035",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 6,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500035",
+          "examples": [
+            {
+              "x": -230.45,
+              "y": 102.725,
+              "z": -320.13
+            },
+            {
+              "x": -217.56,
+              "y": 102.793,
+              "z": -322.42
+            },
+            {
+              "x": -207.39,
+              "y": 101.458,
+              "z": -313.015
+            }
+          ]
+        }
+      ],
+      "capture_count": 6,
+      "element": "木",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "伐木"
+    },
+    "40": {
+      "number": "40",
+      "name": "風靈苞",
+      "name_simplified": "风灵苞",
+      "id": "500123",
+      "image": "pets/40.webp",
+      "icon": "pets/icons/40.png",
+      "wiki_url": "https://promilia.wiki/pet/500123",
+      "map_url": "https://promilia.wiki/pet/500123",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "風",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "手工、照料"
+    },
+    "41": {
+      "number": "41",
+      "name": "風靈朵",
+      "name_simplified": "风灵朵",
+      "id": "500124",
+      "image": "pets/41.webp",
+      "icon": "pets/icons/41.png",
+      "wiki_url": "https://promilia.wiki/pet/500124",
+      "map_url": "https://promilia.wiki/pet/500124",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "風",
+      "role": "輔助",
+      "stage": "成長期",
+      "work": "手工、照料"
+    },
+    "42": {
+      "number": "42",
+      "name": "嵐音花",
+      "name_simplified": "岚音花",
+      "id": "500125",
+      "image": "pets/42.webp",
+      "icon": "pets/icons/42.png",
+      "wiki_url": "https://promilia.wiki/pet/500125",
+      "map_url": "https://promilia.wiki/pet/500125",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "風",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "手工、照料"
+    },
+    "43": {
+      "number": "43",
+      "name": "木靈苞",
+      "name_simplified": "木灵苞",
+      "id": "500046",
+      "image": "pets/43.webp",
+      "icon": "pets/icons/43.png",
+      "wiki_url": "https://promilia.wiki/pet/500046",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500046",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 11,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500046",
+          "examples": [
+            {
+              "x": -146.265,
+              "y": 220.928,
+              "z": -920.737
+            },
+            {
+              "x": -154.825,
+              "y": 215.387,
+              "z": -885.391
+            },
+            {
+              "x": -144.787,
+              "y": 164.744,
+              "z": -748.774
+            }
+          ]
+        }
+      ],
+      "capture_count": 11,
+      "element": "木",
+      "role": "恢復",
+      "stage": "幼年期",
+      "work": "手工、耕作"
+    },
+    "44": {
+      "number": "44",
+      "name": "木靈朵",
+      "name_simplified": "木灵朵",
+      "id": "500047",
+      "image": "pets/44.webp",
+      "icon": "pets/icons/44.png",
+      "wiki_url": "https://promilia.wiki/pet/500047",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500047",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 22,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500047",
+          "examples": [
+            {
+              "x": -146.265,
+              "y": 220.928,
+              "z": -920.737
+            },
+            {
+              "x": -144.787,
+              "y": 164.744,
+              "z": -748.774
+            },
+            {
+              "x": -190.405,
+              "y": 142.602,
+              "z": -648.42
+            }
+          ]
+        }
+      ],
+      "capture_count": 22,
+      "element": "木",
+      "role": "恢復",
+      "stage": "成長期",
+      "work": "手工、耕作"
+    },
+    "45": {
+      "number": "45",
+      "name": "蔓音花",
+      "name_simplified": "蔓音花",
+      "id": "500048",
+      "image": "pets/45.webp",
+      "icon": "pets/icons/45.png",
+      "wiki_url": "https://promilia.wiki/pet/500048",
+      "map_url": "https://promilia.wiki/pet/500048",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "木",
+      "role": "恢復",
+      "stage": "成熟期",
+      "work": "手工、耕作"
+    },
+    "46": {
+      "number": "46",
+      "name": "雷靈苞",
+      "name_simplified": "雷灵苞",
+      "id": "500164",
+      "image": "pets/46.webp",
+      "icon": "pets/icons/46.png",
+      "wiki_url": "https://promilia.wiki/pet/500164",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500164",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 5,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500164",
+          "examples": [
+            {
+              "x": -370.6,
+              "y": 152.231,
+              "z": 107.59
+            },
+            {
+              "x": -326.78,
+              "y": 166.598,
+              "z": -50.95
+            },
+            {
+              "x": -444.738,
+              "y": 153.152,
+              "z": -14.407
+            }
+          ]
+        }
+      ],
+      "capture_count": 5,
+      "element": "雷",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "手工、元素"
+    },
+    "47": {
+      "number": "47",
+      "name": "雷靈朵",
+      "name_simplified": "雷灵朵",
+      "id": "500165",
+      "image": "pets/47.webp",
+      "icon": "pets/icons/47.png",
+      "wiki_url": "https://promilia.wiki/pet/500165",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500165",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 3,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500165",
+          "examples": [
+            {
+              "x": -449.199,
+              "y": 150.835,
+              "z": -6.675
+            },
+            {
+              "x": -285.38,
+              "y": 169.986,
+              "z": -45.59
+            },
+            {
+              "x": -443.684,
+              "y": 149.88,
+              "z": 14.743
+            }
+          ]
+        }
+      ],
+      "capture_count": 3,
+      "element": "雷",
+      "role": "輔助",
+      "stage": "成長期",
+      "work": "手工、元素"
+    },
+    "48": {
+      "number": "48",
+      "name": "電音花",
+      "name_simplified": "电音花",
+      "id": "500166",
+      "image": "pets/48.webp",
+      "icon": "pets/icons/48.png",
+      "wiki_url": "https://promilia.wiki/pet/500166",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500166",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 3,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500166",
+          "examples": [
+            {
+              "x": -345.61,
+              "y": 151.79,
+              "z": 124.541
+            },
+            {
+              "x": -295.671,
+              "y": 170.827,
+              "z": -54.689
+            },
+            {
+              "x": -447.7,
+              "y": 150.45,
+              "z": 39.856
+            }
+          ]
+        }
+      ],
+      "capture_count": 3,
+      "element": "雷",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "手工、元素"
+    },
+    "49": {
+      "number": "49",
+      "name": "火花雀",
+      "name_simplified": "火花雀",
+      "id": "500156",
+      "image": "pets/49.webp",
+      "icon": "pets/icons/49.png",
+      "wiki_url": "https://promilia.wiki/pet/500156",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500156",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 13,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500156",
+          "examples": [
+            {
+              "x": -121.815,
+              "y": 160.04,
+              "z": -628.502
+            },
+            {
+              "x": -312.58,
+              "y": 161.57,
+              "z": -654.504
+            },
+            {
+              "x": -299.674,
+              "y": 158.4,
+              "z": -625.828
+            }
+          ]
+        }
+      ],
+      "capture_count": 13,
+      "element": "火",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "燃火"
+    },
+    "49A": {
+      "number": "49A",
+      "name": "小火球",
+      "name_simplified": "小火球",
+      "id": "500747",
+      "image": "pets/49A.webp",
+      "icon": "pets/icons/49A.png",
+      "wiki_url": "https://promilia.wiki/pet/500747",
+      "map_url": "https://promilia.wiki/pet/500747",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "火",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "燃火"
+    },
+    "50": {
+      "number": "50",
+      "name": "焰火雀",
+      "name_simplified": "焰火雀",
+      "id": "500157",
+      "image": "pets/50.webp",
+      "icon": "pets/icons/50.png",
+      "wiki_url": "https://promilia.wiki/pet/500157",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500157",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 9,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500157",
+          "examples": [
+            {
+              "x": -312.58,
+              "y": 161.57,
+              "z": -654.504
+            },
+            {
+              "x": -329.521,
+              "y": 162.76,
+              "z": -610.128
+            },
+            {
+              "x": -133.311,
+              "y": 131.09,
+              "z": -440.434
+            }
+          ]
+        }
+      ],
+      "capture_count": 9,
+      "element": "火",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "燃火"
+    },
+    "51": {
+      "number": "51",
+      "name": "火烈鷹",
+      "name_simplified": "火烈鹰",
+      "id": "500158",
+      "image": "pets/51.webp",
+      "icon": "pets/icons/51.png",
+      "wiki_url": "https://promilia.wiki/pet/500158",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500158",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500158",
+          "examples": [
+            {
+              "x": 460.597,
+              "y": 142.19,
+              "z": -87.073
+            },
+            {
+              "x": 384.99,
+              "y": 162.49,
+              "z": -128.76
+            }
+          ]
+        }
+      ],
+      "capture_count": 2,
+      "element": "火",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "燃火"
+    },
+    "52": {
+      "number": "52",
+      "name": "柔風鷹",
+      "name_simplified": "柔风鹰",
+      "id": "500064",
+      "image": "pets/52.webp",
+      "icon": "pets/icons/52.png",
+      "wiki_url": "https://promilia.wiki/pet/500064",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500064",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 16,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500064",
+          "examples": [
+            {
+              "x": 281.11,
+              "y": 256.48,
+              "z": 83.34
+            },
+            {
+              "x": 494.19,
+              "y": 258.93,
+              "z": 72.29
+            },
+            {
+              "x": 447.31,
+              "y": 251.66,
+              "z": 90.56
+            }
+          ]
+        }
+      ],
+      "capture_count": 16,
+      "element": "風",
+      "role": "擊破",
+      "stage": "幼年期",
+      "work": "照料"
+    },
+    "53": {
+      "number": "53",
+      "name": "旋風鷹",
+      "name_simplified": "旋风鹰",
+      "id": "500353",
+      "image": "pets/53.webp",
+      "icon": "pets/icons/53.png",
+      "wiki_url": "https://promilia.wiki/pet/500353",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500353",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 5,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500353",
+          "examples": [
+            {
+              "x": 494.19,
+              "y": 258.93,
+              "z": 72.29
+            },
+            {
+              "x": 363.97,
+              "y": 185.62,
+              "z": -11.2
+            },
+            {
+              "x": 538.818,
+              "y": 170.23,
+              "z": -189.255
+            }
+          ]
+        }
+      ],
+      "capture_count": 5,
+      "element": "風",
+      "role": "擊破",
+      "stage": "成長期",
+      "work": "照料"
+    },
+    "54": {
+      "number": "54",
+      "name": "風剪鷹",
+      "name_simplified": "风剪鹰",
+      "id": "500065",
+      "image": "pets/54.webp",
+      "icon": "pets/icons/54.png",
+      "wiki_url": "https://promilia.wiki/pet/500065",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500065",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 4,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500065",
+          "examples": [
+            {
+              "x": 281.11,
+              "y": 256.48,
+              "z": 83.34
+            },
+            {
+              "x": 447.31,
+              "y": 251.66,
+              "z": 90.56
+            },
+            {
+              "x": 303.48,
+              "y": 241.5,
+              "z": -9.03
+            }
+          ]
+        }
+      ],
+      "capture_count": 4,
+      "element": "風",
+      "role": "擊破",
+      "stage": "成熟期",
+      "work": "照料"
+    },
+    "54A": {
+      "number": "54A",
+      "name": "帕莫拉",
+      "name_simplified": "帕莫拉",
+      "id": "500296",
+      "image": "pets/54A.webp",
+      "icon": "pets/icons/54A.png",
+      "wiki_url": "https://promilia.wiki/pet/500296",
+      "map_url": "https://promilia.wiki/pet/500296",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "雷、風",
+      "role": "擊破",
+      "stage": "成熟期",
+      "work": "元素"
+    },
+    "55": {
+      "number": "55",
+      "name": "伶牙狼",
+      "name_simplified": "伶牙狼",
+      "id": "500092",
+      "image": "pets/55.webp",
+      "icon": "pets/icons/55.png",
+      "wiki_url": "https://promilia.wiki/pet/500092",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500092",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 3,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500092",
+          "examples": [
+            {
+              "x": -84.614,
+              "y": 170.274,
+              "z": -759.261
+            },
+            {
+              "x": -133.949,
+              "y": 157.323,
+              "z": -678.029
+            },
+            {
+              "x": -280.996,
+              "y": 118.139,
+              "z": -425.81
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500092",
+          "examples": [
+            {
+              "x": 339.426,
+              "y": 203.654,
+              "z": 240.346
+            },
+            {
+              "x": 332.612,
+              "y": 204.68,
+              "z": 309.322
+            }
+          ]
+        }
+      ],
+      "capture_count": 5,
+      "element": "風",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "伐木"
+    },
+    "56": {
+      "number": "56",
+      "name": "迅狼",
+      "name_simplified": "迅狼",
+      "id": "500001",
+      "image": "pets/56.webp",
+      "icon": "pets/icons/56.png",
+      "wiki_url": "https://promilia.wiki/pet/500001",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500001",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 5,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500001",
+          "examples": [
+            {
+              "x": -84.614,
+              "y": 170.274,
+              "z": -759.261
+            },
+            {
+              "x": -229.4,
+              "y": 151.178,
+              "z": -668.17
+            },
+            {
+              "x": -133.949,
+              "y": 157.323,
+              "z": -678.029
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 3,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500001",
+          "examples": [
+            {
+              "x": 339.426,
+              "y": 203.654,
+              "z": 240.346
+            },
+            {
+              "x": 332.612,
+              "y": 204.68,
+              "z": 309.322
+            },
+            {
+              "x": 1119.384,
+              "y": 188.702,
+              "z": 1381.726
+            }
+          ]
+        }
+      ],
+      "capture_count": 8,
+      "element": "風",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "伐木"
+    },
+    "57": {
+      "number": "57",
+      "name": "加多利",
+      "name_simplified": "加多利",
+      "id": "500133",
+      "image": "pets/57.webp",
+      "icon": "pets/icons/57.png",
+      "wiki_url": "https://promilia.wiki/pet/500133",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500133",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 8,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500133",
+          "examples": [
+            {
+              "x": -168.274,
+              "y": 152.29,
+              "z": -691.765
+            },
+            {
+              "x": -114.807,
+              "y": 122.438,
+              "z": -552.947
+            },
+            {
+              "x": -70.23,
+              "y": 119.796,
+              "z": -528.73
+            }
+          ]
+        }
+      ],
+      "capture_count": 8,
+      "element": "地",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "伐木、採礦"
+    },
+    "57A": {
+      "number": "57A",
+      "name": "木釘",
+      "name_simplified": "木钉",
+      "id": "500754",
+      "image": "pets/57A.webp",
+      "icon": "pets/icons/57A.png",
+      "wiki_url": "https://promilia.wiki/pet/500754",
+      "map_url": "https://promilia.wiki/pet/500754",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "地",
+      "role": "恢復",
+      "stage": "幼年期",
+      "work": "伐木、採礦"
+    },
+    "58": {
+      "number": "58",
+      "name": "加杜",
+      "name_simplified": "加杜",
+      "id": "500134",
+      "image": "pets/58.webp",
+      "icon": "pets/icons/58.png",
+      "wiki_url": "https://promilia.wiki/pet/500134",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500134",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 9,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500134",
+          "examples": [
+            {
+              "x": -114.807,
+              "y": 122.438,
+              "z": -552.947
+            },
+            {
+              "x": -70.23,
+              "y": 119.796,
+              "z": -528.73
+            },
+            {
+              "x": -301.65,
+              "y": 107.251,
+              "z": -360.74
+            }
+          ]
+        }
+      ],
+      "capture_count": 9,
+      "element": "地",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "伐木、採礦"
+    },
+    "59": {
+      "number": "59",
+      "name": "棕木鹿",
+      "name_simplified": "棕木鹿",
+      "id": "500207",
+      "image": "pets/59.webp",
+      "icon": "pets/icons/59.png",
+      "wiki_url": "https://promilia.wiki/pet/500207",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500207",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 9,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500207",
+          "examples": [
+            {
+              "x": -579.924,
+              "y": 141.826,
+              "z": 103.325
+            },
+            {
+              "x": -650.52,
+              "y": 144.59,
+              "z": -200.201
+            },
+            {
+              "x": -443.593,
+              "y": 129.658,
+              "z": -114.957
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 13,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500207",
+          "examples": [
+            {
+              "x": -265.86,
+              "y": 262.069,
+              "z": 372.22
+            },
+            {
+              "x": 599.99,
+              "y": 274.591,
+              "z": 1275.13
+            },
+            {
+              "x": 676.354,
+              "y": 275.703,
+              "z": 1258.8
+            }
+          ]
+        }
+      ],
+      "capture_count": 22,
+      "element": "木",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "伐木"
+    },
+    "60": {
+      "number": "60",
+      "name": "松野鹿",
+      "name_simplified": "松野鹿",
+      "id": "500208",
+      "image": "pets/60.webp",
+      "icon": "pets/icons/60.png",
+      "wiki_url": "https://promilia.wiki/pet/500208",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500208",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 7,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500208",
+          "examples": [
+            {
+              "x": -585.181,
+              "y": 142.098,
+              "z": 113.299
+            },
+            {
+              "x": -650.52,
+              "y": 144.59,
+              "z": -200.201
+            },
+            {
+              "x": -451.967,
+              "y": 128.481,
+              "z": -95.499
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 8,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500208",
+          "examples": [
+            {
+              "x": -285.72,
+              "y": 260.471,
+              "z": 333.58
+            },
+            {
+              "x": -327.22,
+              "y": 262.589,
+              "z": 307.304
+            },
+            {
+              "x": -350.921,
+              "y": 338.411,
+              "z": 423.196
+            }
+          ]
+        }
+      ],
+      "capture_count": 15,
+      "element": "木",
+      "role": "輔助",
+      "stage": "成長期",
+      "work": "伐木"
+    },
+    "61": {
+      "number": "61",
+      "name": "森境鹿",
+      "name_simplified": "森境鹿",
+      "id": "500209",
+      "image": "pets/61.webp",
+      "icon": "pets/icons/61.png",
+      "wiki_url": "https://promilia.wiki/pet/500209",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500209",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 4,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500209",
+          "examples": [
+            {
+              "x": -312.97,
+              "y": 223.311,
+              "z": -200.25
+            },
+            {
+              "x": -285.72,
+              "y": 260.471,
+              "z": 333.58
+            },
+            {
+              "x": -117.82,
+              "y": 252.563,
+              "z": 1257.21
+            }
+          ]
+        }
+      ],
+      "capture_count": 4,
+      "element": "木",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "伐木"
+    },
+    "61A": {
+      "number": "61A",
+      "name": "萊朵斯",
+      "name_simplified": "莱朵斯",
+      "id": "500751",
+      "image": "pets/61A.webp",
+      "icon": "pets/icons/61A.png",
+      "wiki_url": "https://promilia.wiki/pet/500751",
+      "map_url": "https://promilia.wiki/pet/500751",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "木",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "耕作"
+    },
+    "62": {
+      "number": "62",
+      "name": "馱馱龍",
+      "name_simplified": "驮驮龙",
+      "id": "500206",
+      "image": "pets/62.webp",
+      "icon": "pets/icons/62.png",
+      "wiki_url": "https://promilia.wiki/pet/500206",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500206",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 3,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500206",
+          "examples": [
+            {
+              "x": 410.05,
+              "y": 151.452,
+              "z": -183.69
+            },
+            {
+              "x": 637.4,
+              "y": 219.78,
+              "z": 11.12
+            },
+            {
+              "x": 437.94,
+              "y": 101.457,
+              "z": -255.141
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500206",
+          "examples": [
+            {
+              "x": -160.585,
+              "y": 248.19,
+              "z": 524.265
+            },
+            {
+              "x": 380.09,
+              "y": 241.119,
+              "z": 1152.24
+            }
+          ]
+        }
+      ],
+      "capture_count": 5,
+      "element": "光",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "耕作"
+    },
+    "63": {
+      "number": "63",
+      "name": "螢螢",
+      "name_simplified": "萤萤",
+      "id": "500365",
+      "image": "pets/63.webp",
+      "icon": "pets/icons/63.png",
+      "wiki_url": "https://promilia.wiki/pet/500365",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500365",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 14,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500365",
+          "examples": [
+            {
+              "x": 472.206,
+              "y": 104.07,
+              "z": -300.184
+            },
+            {
+              "x": 203.21,
+              "y": 128.81,
+              "z": -356.22
+            },
+            {
+              "x": 341.228,
+              "y": 139.522,
+              "z": -519.719
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 11,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500365",
+          "examples": [
+            {
+              "x": 308.368,
+              "y": 202.84,
+              "z": 219.35
+            },
+            {
+              "x": -175.42,
+              "y": 249.29,
+              "z": 432.77
+            },
+            {
+              "x": -159.08,
+              "y": 251.93,
+              "z": -139.16
+            }
+          ]
+        }
+      ],
+      "capture_count": 25,
+      "element": "光",
+      "role": "恢復",
+      "stage": "幼年期",
+      "work": "耕作"
+    },
+    "64": {
+      "number": "64",
+      "name": "閃閃螢",
+      "name_simplified": "闪闪萤",
+      "id": "500366",
+      "image": "pets/64.webp",
+      "icon": "pets/icons/64.png",
+      "wiki_url": "https://promilia.wiki/pet/500366",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500366",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 11,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500366",
+          "examples": [
+            {
+              "x": -29.69,
+              "y": 115.92,
+              "z": -381.844
+            },
+            {
+              "x": 116.323,
+              "y": 140.848,
+              "z": -297.466
+            },
+            {
+              "x": 71.69,
+              "y": 132.388,
+              "z": -445.729
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 12,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500366",
+          "examples": [
+            {
+              "x": 333.42,
+              "y": 203.122,
+              "z": 192.32
+            },
+            {
+              "x": -31.381,
+              "y": 243.29,
+              "z": 412.13
+            },
+            {
+              "x": -261.717,
+              "y": 223.095,
+              "z": -139.185
+            }
+          ]
+        }
+      ],
+      "capture_count": 23,
+      "element": "光",
+      "role": "恢復",
+      "stage": "成長期",
+      "work": "耕作"
+    },
+    "65": {
+      "number": "65",
+      "name": "晶晶螢",
+      "name_simplified": "晶晶萤",
+      "id": "500367",
+      "image": "pets/65.webp",
+      "icon": "pets/icons/65.png",
+      "wiki_url": "https://promilia.wiki/pet/500367",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500367",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500367",
+          "examples": [
+            {
+              "x": 203.61,
+              "y": 177.24,
+              "z": -614.08
+            },
+            {
+              "x": -524.9,
+              "y": 140.697,
+              "z": 112.272
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 11,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500367",
+          "examples": [
+            {
+              "x": 311.87,
+              "y": 203.936,
+              "z": 233.62
+            },
+            {
+              "x": -92.77,
+              "y": 247.43,
+              "z": 372.52
+            },
+            {
+              "x": -31.381,
+              "y": 243.29,
+              "z": 412.13
+            }
+          ]
+        }
+      ],
+      "capture_count": 13,
+      "element": "光",
+      "role": "恢復",
+      "stage": "成熟期",
+      "work": "耕作"
+    },
+    "66": {
+      "number": "66",
+      "name": "呼姆猴",
+      "name_simplified": "呼姆猴",
+      "id": "500129",
+      "image": "pets/66.webp",
+      "icon": "pets/icons/66.png",
+      "wiki_url": "https://promilia.wiki/pet/500129",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500129",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 7,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500129",
+          "examples": [
+            {
+              "x": 298.11,
+              "y": 203.534,
+              "z": 164.85
+            },
+            {
+              "x": 59.216,
+              "y": 248.517,
+              "z": 327.014
+            },
+            {
+              "x": 137.568,
+              "y": 230.079,
+              "z": 319.802
+            }
+          ]
+        }
+      ],
+      "capture_count": 7,
+      "element": "雷",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "手工"
+    },
+    "67": {
+      "number": "67",
+      "name": "環尾猴",
+      "name_simplified": "环尾猴",
+      "id": "500130",
+      "image": "pets/67.webp",
+      "icon": "pets/icons/67.png",
+      "wiki_url": "https://promilia.wiki/pet/500130",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500130",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 7,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500130",
+          "examples": [
+            {
+              "x": 6.97,
+              "y": 222.523,
+              "z": 210.06
+            },
+            {
+              "x": 59.216,
+              "y": 248.517,
+              "z": 327.014
+            },
+            {
+              "x": 123.169,
+              "y": 231.418,
+              "z": 327.287
+            }
+          ]
+        }
+      ],
+      "capture_count": 7,
+      "element": "雷",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "手工"
+    },
+    "68": {
+      "number": "68",
+      "name": "環影猴",
+      "name_simplified": "环影猴",
+      "id": "500131",
+      "image": "pets/68.webp",
+      "icon": "pets/icons/68.png",
+      "wiki_url": "https://promilia.wiki/pet/500131",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500131",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500131",
+          "examples": [
+            {
+              "x": -358.58,
+              "y": 338.628,
+              "z": 479.43
+            }
+          ]
+        }
+      ],
+      "capture_count": 1,
+      "element": "雷",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "手工"
+    },
+    "69": {
+      "number": "69",
+      "name": "霧粘蛙",
+      "name_simplified": "雾粘蛙",
+      "id": "500095",
+      "image": "pets/69.webp",
+      "icon": "pets/icons/69.png",
+      "wiki_url": "https://promilia.wiki/pet/500095",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500095",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 7,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500095",
+          "examples": [
+            {
+              "x": -637.262,
+              "y": 149.606,
+              "z": -42.585
+            },
+            {
+              "x": -587.017,
+              "y": 136.76,
+              "z": 3.922
+            },
+            {
+              "x": -413.969,
+              "y": 129.05,
+              "z": -113.533
+            }
+          ]
+        }
+      ],
+      "capture_count": 7,
+      "element": "暗",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "元素"
+    },
+    "70": {
+      "number": "70",
+      "name": "霧球蛙",
+      "name_simplified": "雾球蛙",
+      "id": "500096",
+      "image": "pets/70.webp",
+      "icon": "pets/icons/70.png",
+      "wiki_url": "https://promilia.wiki/pet/500096",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500096",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 4,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500096",
+          "examples": [
+            {
+              "x": -542.27,
+              "y": 161.629,
+              "z": -36.21
+            },
+            {
+              "x": -638.6,
+              "y": 149.788,
+              "z": -55.28
+            },
+            {
+              "x": -674.01,
+              "y": 102.325,
+              "z": 168.484
+            }
+          ]
+        }
+      ],
+      "capture_count": 4,
+      "element": "暗",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "元素"
+    },
+    "71": {
+      "number": "71",
+      "name": "小音浮",
+      "name_simplified": "小音浮",
+      "id": "500368",
+      "image": "pets/71.webp",
+      "icon": "pets/icons/71.png",
+      "wiki_url": "https://promilia.wiki/pet/500368",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500368",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 12,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500368",
+          "examples": [
+            {
+              "x": 223.82,
+              "y": 175.118,
+              "z": -645.37
+            },
+            {
+              "x": 406.92,
+              "y": 101.34,
+              "z": -469.023
+            },
+            {
+              "x": 352.54,
+              "y": 124.576,
+              "z": -422.4
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 11,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500368",
+          "examples": [
+            {
+              "x": 206.89,
+              "y": 202.739,
+              "z": 107.45
+            },
+            {
+              "x": 341.668,
+              "y": 235.02,
+              "z": -306.558
+            },
+            {
+              "x": 404.88,
+              "y": 226.287,
+              "z": -80.69
+            }
+          ]
+        }
+      ],
+      "capture_count": 23,
+      "element": "風、雷",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "手工"
+    },
+    "72": {
+      "number": "72",
+      "name": "樂樂蛙",
+      "name_simplified": "乐乐蛙",
+      "id": "500369",
+      "image": "pets/72.webp",
+      "icon": "pets/icons/72.png",
+      "wiki_url": "https://promilia.wiki/pet/500369",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500369",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 14,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500369",
+          "examples": [
+            {
+              "x": 223.82,
+              "y": 175.118,
+              "z": -645.37
+            },
+            {
+              "x": 459.878,
+              "y": 102.66,
+              "z": -443.976
+            },
+            {
+              "x": 334.87,
+              "y": 124.678,
+              "z": -387.92
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 25,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500369",
+          "examples": [
+            {
+              "x": 497.208,
+              "y": 225.11,
+              "z": -166.528
+            },
+            {
+              "x": 221.8,
+              "y": 202.909,
+              "z": 49.07
+            },
+            {
+              "x": 206.89,
+              "y": 202.739,
+              "z": 107.45
+            }
+          ]
+        }
+      ],
+      "capture_count": 39,
+      "element": "風、雷",
+      "role": "輔助",
+      "stage": "成長期",
+      "work": "手工"
+    },
+    "73": {
+      "number": "73",
+      "name": "音霸蛙",
+      "name_simplified": "音霸蛙",
+      "id": "500370",
+      "image": "pets/73.webp",
+      "icon": "pets/icons/73.png",
+      "wiki_url": "https://promilia.wiki/pet/500370",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500370",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500370",
+          "examples": [
+            {
+              "x": 425.63,
+              "y": 100.91,
+              "z": -471.77
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 6,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500370",
+          "examples": [
+            {
+              "x": 497.208,
+              "y": 225.11,
+              "z": -166.528
+            },
+            {
+              "x": 221.8,
+              "y": 202.909,
+              "z": 49.07
+            },
+            {
+              "x": 381.57,
+              "y": 224.844,
+              "z": -121.63
+            }
+          ]
+        }
+      ],
+      "capture_count": 7,
+      "element": "風、雷",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "手工"
+    },
+    "74": {
+      "number": "74",
+      "name": "噼啪丁",
+      "name_simplified": "噼啪丁",
+      "id": "500819",
+      "image": "pets/74.webp",
+      "icon": "pets/icons/74.png",
+      "wiki_url": "https://promilia.wiki/pet/500819",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500819",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 9,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500819",
+          "examples": [
+            {
+              "x": -316.61,
+              "y": 203.445,
+              "z": -17.7
+            },
+            {
+              "x": -400.37,
+              "y": 169.02,
+              "z": 159.41
+            },
+            {
+              "x": -288.27,
+              "y": 194.685,
+              "z": 196.735
+            }
+          ]
+        }
+      ],
+      "capture_count": 9,
+      "element": "雷",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "澆水、元素"
+    },
+    "75": {
+      "number": "75",
+      "name": "雷雷雲",
+      "name_simplified": "雷雷云",
+      "id": "500820",
+      "image": "pets/75.webp",
+      "icon": "pets/icons/75.png",
+      "wiki_url": "https://promilia.wiki/pet/500820",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500820",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 5,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500820",
+          "examples": [
+            {
+              "x": -498.761,
+              "y": 139.3,
+              "z": 154.943
+            },
+            {
+              "x": -316.61,
+              "y": 203.445,
+              "z": -17.7
+            },
+            {
+              "x": -238.348,
+              "y": 246.3,
+              "z": 173.65
+            }
+          ]
+        }
+      ],
+      "capture_count": 5,
+      "element": "雷",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "澆水、元素"
+    },
+    "76": {
+      "number": "76",
+      "name": "啵啵丁",
+      "name_simplified": "啵啵丁",
+      "id": "500357",
+      "image": "pets/76.webp",
+      "icon": "pets/icons/76.png",
+      "wiki_url": "https://promilia.wiki/pet/500357",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500357",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 59,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500357",
+          "examples": [
+            {
+              "x": -355.327,
+              "y": 263.313,
+              "z": 764.342
+            },
+            {
+              "x": 232.314,
+              "y": 218.596,
+              "z": 321.81
+            },
+            {
+              "x": 183.231,
+              "y": 225.886,
+              "z": 276.011
+            }
+          ]
+        }
+      ],
+      "capture_count": 59,
+      "element": "風、木",
+      "role": "恢復",
+      "stage": "幼年期",
+      "work": "耕作"
+    },
+    "77": {
+      "number": "77",
+      "name": "絨絨雲",
+      "name_simplified": "绒绒云",
+      "id": "500358",
+      "image": "pets/77.webp",
+      "icon": "pets/icons/77.png",
+      "wiki_url": "https://promilia.wiki/pet/500358",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500358",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 30,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500358",
+          "examples": [
+            {
+              "x": -338.636,
+              "y": 262.613,
+              "z": 756.822
+            },
+            {
+              "x": 183.231,
+              "y": 225.886,
+              "z": 276.011
+            },
+            {
+              "x": -332.31,
+              "y": 224.475,
+              "z": -226.446
+            }
+          ]
+        }
+      ],
+      "capture_count": 30,
+      "element": "風、木",
+      "role": "恢復",
+      "stage": "成熟期",
+      "work": "耕作"
+    },
+    "78": {
+      "number": "78",
+      "name": "焰羊羊",
+      "name_simplified": "焰羊羊",
+      "id": "500037",
+      "image": "pets/78.webp",
+      "icon": "pets/icons/78.png",
+      "wiki_url": "https://promilia.wiki/pet/500037",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500037",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 10,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500037",
+          "examples": [
+            {
+              "x": 457.44,
+              "y": 105.666,
+              "z": -114.461
+            },
+            {
+              "x": 460.564,
+              "y": 150.469,
+              "z": -256.912
+            },
+            {
+              "x": -5.58,
+              "y": 121.562,
+              "z": -393.51
+            }
+          ]
+        }
+      ],
+      "capture_count": 10,
+      "element": "火",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "燃火"
+    },
+    "79": {
+      "number": "79",
+      "name": "尾火羊",
+      "name_simplified": "尾火羊",
+      "id": "500038",
+      "image": "pets/79.webp",
+      "icon": "pets/icons/79.png",
+      "wiki_url": "https://promilia.wiki/pet/500038",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500038",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 10,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500038",
+          "examples": [
+            {
+              "x": 471.6,
+              "y": 105.724,
+              "z": -114.71
+            },
+            {
+              "x": 448.07,
+              "y": 149.716,
+              "z": -310.732
+            },
+            {
+              "x": 217.89,
+              "y": 187.881,
+              "z": -508.12
+            }
+          ]
+        }
+      ],
+      "capture_count": 10,
+      "element": "火",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "燃火"
+    },
+    "80": {
+      "number": "80",
+      "name": "炎灼角羊",
+      "name_simplified": "炎灼角羊",
+      "id": "500039",
+      "image": "pets/80.webp",
+      "icon": "pets/icons/80.png",
+      "wiki_url": "https://promilia.wiki/pet/500039",
+      "map_url": "https://promilia.wiki/pet/500039",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "火",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "燃火"
+    },
+    "81": {
+      "number": "81",
+      "name": "小雪狼",
+      "name_simplified": "小雪狼",
+      "id": "500020",
+      "image": "pets/81.webp",
+      "icon": "pets/icons/81.png",
+      "wiki_url": "https://promilia.wiki/pet/500020",
+      "map_url": "https://promilia.wiki/pet/500020",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "冰",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "伐木"
+    },
+    "82": {
+      "number": "82",
+      "name": "冰速狼",
+      "name_simplified": "冰速狼",
+      "id": "500021",
+      "image": "pets/82.webp",
+      "icon": "pets/icons/82.png",
+      "wiki_url": "https://promilia.wiki/pet/500021",
+      "map_url": "https://promilia.wiki/pet/500021",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "冰",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "伐木"
+    },
+    "83": {
+      "number": "83",
+      "name": "霜刃狼",
+      "name_simplified": "霜刃狼",
+      "id": "500022",
+      "image": "pets/83.webp",
+      "icon": "pets/icons/83.png",
+      "wiki_url": "https://promilia.wiki/pet/500022",
+      "map_url": "https://promilia.wiki/pet/500022",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "冰",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "伐木"
+    },
+    "83A": {
+      "number": "83A",
+      "name": "烏爾",
+      "name_simplified": "乌尔",
+      "id": "500072",
+      "image": "pets/83A.webp",
+      "icon": "pets/icons/83A.png",
+      "wiki_url": "https://promilia.wiki/pet/500072",
+      "map_url": "https://promilia.wiki/pet/500072",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "冰",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "伐木"
+    },
+    "83B": {
+      "number": "83B",
+      "name": "烏爾·狼神降臨",
+      "name_simplified": "乌尔·狼神降临",
+      "id": "500356",
+      "image": "pets/83B.webp",
+      "icon": "pets/icons/83B.png",
+      "wiki_url": "https://promilia.wiki/pet/500356",
+      "map_url": "https://promilia.wiki/pet/500356",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "冰",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "伐木"
+    },
+    "84": {
+      "number": "84",
+      "name": "小巖蹄",
+      "name_simplified": "小岩蹄",
+      "id": "500467",
+      "image": "pets/84.webp",
+      "icon": "pets/icons/84.png",
+      "wiki_url": "https://promilia.wiki/pet/500467",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500467",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 26,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500467",
+          "examples": [
+            {
+              "x": 617.613,
+              "y": 214.783,
+              "z": 188.124
+            },
+            {
+              "x": 367.68,
+              "y": 302.831,
+              "z": -25.67
+            },
+            {
+              "x": 378.421,
+              "y": 296.856,
+              "z": -3.012
+            }
+          ]
+        }
+      ],
+      "capture_count": 26,
+      "element": "地",
+      "role": "擊破",
+      "stage": "幼年期",
+      "work": "耕作"
+    },
+    "85": {
+      "number": "85",
+      "name": "重巖蹄",
+      "name_simplified": "重岩蹄",
+      "id": "500468",
+      "image": "pets/85.webp",
+      "icon": "pets/icons/85.png",
+      "wiki_url": "https://promilia.wiki/pet/500468",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500468",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 15,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500468",
+          "examples": [
+            {
+              "x": 617.613,
+              "y": 214.783,
+              "z": 188.124
+            },
+            {
+              "x": 367.68,
+              "y": 302.831,
+              "z": -25.67
+            },
+            {
+              "x": -425.84,
+              "y": 252.363,
+              "z": -99.21
+            }
+          ]
+        }
+      ],
+      "capture_count": 15,
+      "element": "地",
+      "role": "擊破",
+      "stage": "成熟期",
+      "work": "耕作"
+    },
+    "86": {
+      "number": "86",
+      "name": "摩空球",
+      "name_simplified": "摩空球",
+      "id": "500371",
+      "image": "pets/86.webp",
+      "icon": "pets/icons/86.png",
+      "wiki_url": "https://promilia.wiki/pet/500371",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500371",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 17,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500371",
+          "examples": [
+            {
+              "x": 152.248,
+              "y": 208.133,
+              "z": 160.472
+            },
+            {
+              "x": 244.94,
+              "y": 204.959,
+              "z": 186.99
+            },
+            {
+              "x": -281.87,
+              "y": 344.157,
+              "z": 404.894
+            }
+          ]
+        }
+      ],
+      "capture_count": 17,
+      "element": "風",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "照料"
+    },
+    "87": {
+      "number": "87",
+      "name": "焰翎龍",
+      "name_simplified": "焰翎龙",
+      "id": "500058",
+      "image": "pets/87.webp",
+      "icon": "pets/icons/87.png",
+      "wiki_url": "https://promilia.wiki/pet/500058",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500058",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500058",
+          "examples": [
+            {
+              "x": -364.72,
+              "y": 118.505,
+              "z": -446.76
+            },
+            {
+              "x": 97.386,
+              "y": 128.614,
+              "z": -689.59
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500058",
+          "examples": [
+            {
+              "x": 716.7,
+              "y": 208.322,
+              "z": 212.4
+            },
+            {
+              "x": 490.891,
+              "y": 234.445,
+              "z": 72.315
+            }
+          ]
+        }
+      ],
+      "capture_count": 4,
+      "element": "火",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "燃火"
+    },
+    "88": {
+      "number": "88",
+      "name": "長尾啾",
+      "name_simplified": "长尾啾",
+      "id": "500605",
+      "image": "pets/88.webp",
+      "icon": "pets/icons/88.png",
+      "wiki_url": "https://promilia.wiki/pet/500605",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500605",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 34,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500605",
+          "examples": [
+            {
+              "x": -268.19,
+              "y": 281.179,
+              "z": 578.53
+            },
+            {
+              "x": -247.404,
+              "y": 280.273,
+              "z": 611.755
+            },
+            {
+              "x": 374.151,
+              "y": 295.068,
+              "z": 31.61
+            }
+          ]
+        }
+      ],
+      "capture_count": 34,
+      "element": "風",
+      "role": "恢復",
+      "stage": "幼年期",
+      "work": "照料、耕作"
+    },
+    "89": {
+      "number": "89",
+      "name": "飛信雀",
+      "name_simplified": "飞信雀",
+      "id": "500606",
+      "image": "pets/89.webp",
+      "icon": "pets/icons/89.png",
+      "wiki_url": "https://promilia.wiki/pet/500606",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500606",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 27,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500606",
+          "examples": [
+            {
+              "x": -268.19,
+              "y": 281.179,
+              "z": 578.53
+            },
+            {
+              "x": 162.627,
+              "y": 250.278,
+              "z": 304.22
+            },
+            {
+              "x": -292.347,
+              "y": 285.725,
+              "z": 624.876
+            }
+          ]
+        }
+      ],
+      "capture_count": 27,
+      "element": "風",
+      "role": "恢復",
+      "stage": "成熟期",
+      "work": "照料、耕作"
+    },
+    "90": {
+      "number": "90",
+      "name": "跳跳稻草人",
+      "name_simplified": "跳跳稻草人",
+      "id": "500469",
+      "image": "pets/90.webp",
+      "icon": "pets/icons/90.png",
+      "wiki_url": "https://promilia.wiki/pet/500469",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500469",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 12,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500469",
+          "examples": [
+            {
+              "x": 179.555,
+              "y": 244.058,
+              "z": 1050.01
+            },
+            {
+              "x": 131.459,
+              "y": 248.902,
+              "z": 966.381
+            },
+            {
+              "x": 106.319,
+              "y": 249.894,
+              "z": 966.523
+            }
+          ]
+        }
+      ],
+      "capture_count": 12,
+      "element": "地",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "手工、鍛造、耕作"
+    },
+    "91": {
+      "number": "91",
+      "name": "秋日守望者",
+      "name_simplified": "秋日守望者",
+      "id": "500470",
+      "image": "pets/91.webp",
+      "icon": "pets/icons/91.png",
+      "wiki_url": "https://promilia.wiki/pet/500470",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500470",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 9,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500470",
+          "examples": [
+            {
+              "x": 179.555,
+              "y": 244.058,
+              "z": 1050.01
+            },
+            {
+              "x": 139.701,
+              "y": 250.111,
+              "z": 938.099
+            },
+            {
+              "x": 98.964,
+              "y": 252.236,
+              "z": 962.362
+            }
+          ]
+        }
+      ],
+      "capture_count": 9,
+      "element": "地",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "手工、鍛造、耕作"
+    },
+    "92": {
+      "number": "92",
+      "name": "幽幽稻草人",
+      "name_simplified": "幽幽稻草人",
+      "id": "500815",
+      "image": "pets/92.webp",
+      "icon": "pets/icons/92.png",
+      "wiki_url": "https://promilia.wiki/pet/500815",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500815",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 9,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500815",
+          "examples": [
+            {
+              "x": 106.319,
+              "y": 249.894,
+              "z": 966.523
+            },
+            {
+              "x": 426.434,
+              "y": 214.884,
+              "z": 520.116
+            },
+            {
+              "x": 132.131,
+              "y": 248.771,
+              "z": 834.76
+            }
+          ]
+        }
+      ],
+      "capture_count": 9,
+      "element": "暗、地",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "手工、鍛造、元素"
+    },
+    "93": {
+      "number": "93",
+      "name": "暗夜守望者",
+      "name_simplified": "暗夜守望者",
+      "id": "500816",
+      "image": "pets/93.webp",
+      "icon": "pets/icons/93.png",
+      "wiki_url": "https://promilia.wiki/pet/500816",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500816",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 9,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500816",
+          "examples": [
+            {
+              "x": -138.52,
+              "y": 265.519,
+              "z": 1313.14
+            },
+            {
+              "x": 139.701,
+              "y": 250.111,
+              "z": 938.099
+            },
+            {
+              "x": 98.964,
+              "y": 252.236,
+              "z": 962.362
+            }
+          ]
+        }
+      ],
+      "capture_count": 9,
+      "element": "暗、地",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "手工、鍛造、元素"
+    },
+    "94": {
+      "number": "94",
+      "name": "寶箱怪",
+      "name_simplified": "宝箱怪",
+      "id": "500602",
+      "image": "pets/94.webp",
+      "icon": "pets/icons/94.png",
+      "wiki_url": "https://promilia.wiki/pet/500602",
+      "map_url": "https://promilia.wiki/pet/500602",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "暗",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "手工"
+    },
+    "95": {
+      "number": "95",
+      "name": "茸茸鼠",
+      "name_simplified": "茸茸鼠",
+      "id": "500247",
+      "image": "pets/95.webp",
+      "icon": "pets/icons/95.png",
+      "wiki_url": "https://promilia.wiki/pet/500247",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500247",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 7,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500247",
+          "examples": [
+            {
+              "x": -52.311,
+              "y": 241.459,
+              "z": 462.051
+            },
+            {
+              "x": -152.939,
+              "y": 248.388,
+              "z": 449.043
+            },
+            {
+              "x": 341.8,
+              "y": 214.041,
+              "z": 132.08
+            }
+          ]
+        }
+      ],
+      "capture_count": 7,
+      "element": "雷",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "手工"
+    },
+    "96": {
+      "number": "96",
+      "name": "球飛鼠",
+      "name_simplified": "球飞鼠",
+      "id": "500248",
+      "image": "pets/96.webp",
+      "icon": "pets/icons/96.png",
+      "wiki_url": "https://promilia.wiki/pet/500248",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500248",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 8,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500248",
+          "examples": [
+            {
+              "x": -52.61,
+              "y": 241.173,
+              "z": 470.14
+            },
+            {
+              "x": 397.56,
+              "y": 224.127,
+              "z": 143.2
+            },
+            {
+              "x": 145.019,
+              "y": 226.11,
+              "z": 260.119
+            }
+          ]
+        }
+      ],
+      "capture_count": 8,
+      "element": "雷",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "手工"
+    },
+    "97": {
+      "number": "97",
+      "name": "絨翼鼠",
+      "name_simplified": "绒翼鼠",
+      "id": "500249",
+      "image": "pets/97.webp",
+      "icon": "pets/icons/97.png",
+      "wiki_url": "https://promilia.wiki/pet/500249",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500249",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 5,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500249",
+          "examples": [
+            {
+              "x": -271.983,
+              "y": 237.9,
+              "z": 184.341
+            },
+            {
+              "x": 397.56,
+              "y": 224.127,
+              "z": 143.2
+            },
+            {
+              "x": 62.471,
+              "y": 241.72,
+              "z": 364.783
+            }
+          ]
+        }
+      ],
+      "capture_count": 5,
+      "element": "雷",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "手工"
+    },
+    "98": {
+      "number": "98",
+      "name": "普隆",
+      "name_simplified": "普隆",
+      "id": "500135",
+      "image": "pets/98.webp",
+      "icon": "pets/icons/98.png",
+      "wiki_url": "https://promilia.wiki/pet/500135",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500135",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500135",
+          "examples": [
+            {
+              "x": -259.001,
+              "y": 152.479,
+              "z": 340.555
+            }
+          ]
+        }
+      ],
+      "capture_count": 1,
+      "element": "地",
+      "role": "擊破",
+      "stage": "幼年期",
+      "work": "伐木"
+    },
+    "99": {
+      "number": "99",
+      "name": "磐甲獸",
+      "name_simplified": "磐甲兽",
+      "id": "500137",
+      "image": "pets/99.webp",
+      "icon": "pets/icons/99.png",
+      "wiki_url": "https://promilia.wiki/pet/500137",
+      "map_url": "https://promilia.wiki/pet/500137",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "地",
+      "role": "擊破",
+      "stage": "成熟期",
+      "work": "伐木"
+    },
+    "100": {
+      "number": "100",
+      "name": "滾地犰",
+      "name_simplified": "滚地犰",
+      "id": "500083",
+      "image": "pets/100.webp",
+      "icon": "pets/icons/100.png",
+      "wiki_url": "https://promilia.wiki/pet/500083",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500083",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 3,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500083",
+          "examples": [
+            {
+              "x": 181.27,
+              "y": 187.473,
+              "z": -509.39
+            },
+            {
+              "x": -3.569,
+              "y": 137.993,
+              "z": -273.972
+            },
+            {
+              "x": -299.304,
+              "y": 148.888,
+              "z": -122.917
+            }
+          ]
+        }
+      ],
+      "capture_count": 3,
+      "element": "火、地",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "燃火"
+    },
+    "101": {
+      "number": "101",
+      "name": "覆甲犰",
+      "name_simplified": "覆甲犰",
+      "id": "500084",
+      "image": "pets/101.webp",
+      "icon": "pets/icons/101.png",
+      "wiki_url": "https://promilia.wiki/pet/500084",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500084",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 7,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500084",
+          "examples": [
+            {
+              "x": 329.794,
+              "y": 138.588,
+              "z": -303.53
+            },
+            {
+              "x": 174.32,
+              "y": 189.68,
+              "z": -520.44
+            },
+            {
+              "x": 29.195,
+              "y": 151.304,
+              "z": -259.17
+            }
+          ]
+        }
+      ],
+      "capture_count": 7,
+      "element": "火、地",
+      "role": "輔助",
+      "stage": "成長期",
+      "work": "燃火"
+    },
+    "102": {
+      "number": "102",
+      "name": "熔岩犰",
+      "name_simplified": "熔岩犰",
+      "id": "500085",
+      "image": "pets/102.webp",
+      "icon": "pets/icons/102.png",
+      "wiki_url": "https://promilia.wiki/pet/500085",
+      "map_url": "https://promilia.wiki/pet/500085",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "火、地",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "燃火"
+    },
+    "103": {
+      "number": "103",
+      "name": "巖甲蜥",
+      "name_simplified": "岩甲蜥",
+      "id": "500051",
+      "image": "pets/103.webp",
+      "icon": "pets/icons/103.png",
+      "wiki_url": "https://promilia.wiki/pet/500051",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500051",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 12,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500051",
+          "examples": [
+            {
+              "x": 387.343,
+              "y": 149.655,
+              "z": -213.99
+            },
+            {
+              "x": 410.35,
+              "y": 150.361,
+              "z": -199.839
+            },
+            {
+              "x": 415.431,
+              "y": 149.79,
+              "z": -22.156
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 7,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500051",
+          "examples": [
+            {
+              "x": -383.79,
+              "y": 257.958,
+              "z": 226.25
+            },
+            {
+              "x": -282.408,
+              "y": 307.607,
+              "z": 488.735
+            },
+            {
+              "x": 1035.981,
+              "y": 176.906,
+              "z": 1117.813
+            }
+          ]
+        }
+      ],
+      "capture_count": 19,
+      "element": "地",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "採礦"
+    },
+    "104": {
+      "number": "104",
+      "name": "穿甲蜥",
+      "name_simplified": "穿甲蜥",
+      "id": "500052",
+      "image": "pets/104.webp",
+      "icon": "pets/icons/104.png",
+      "wiki_url": "https://promilia.wiki/pet/500052",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500052",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 7,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500052",
+          "examples": [
+            {
+              "x": 410.35,
+              "y": 150.361,
+              "z": -199.839
+            },
+            {
+              "x": 391.23,
+              "y": 219.762,
+              "z": 153.789
+            },
+            {
+              "x": 468.02,
+              "y": 209.722,
+              "z": 162.44
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 8,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500052",
+          "examples": [
+            {
+              "x": -449.87,
+              "y": 242.246,
+              "z": -135.3
+            },
+            {
+              "x": -280.4,
+              "y": 301.963,
+              "z": 503.9
+            },
+            {
+              "x": -383.79,
+              "y": 257.958,
+              "z": 226.25
+            }
+          ]
+        }
+      ],
+      "capture_count": 15,
+      "element": "地",
+      "role": "輔助",
+      "stage": "成長期",
+      "work": "採礦"
+    },
+    "105": {
+      "number": "105",
+      "name": "鑽山蜥",
+      "name_simplified": "钻山蜥",
+      "id": "500053",
+      "image": "pets/105.webp",
+      "icon": "pets/icons/105.png",
+      "wiki_url": "https://promilia.wiki/pet/500053",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500053",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500053",
+          "examples": [
+            {
+              "x": 307.314,
+              "y": 103.66,
+              "z": -139.681
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500053",
+          "examples": [
+            {
+              "x": -364.86,
+              "y": 270.066,
+              "z": 316.46
+            },
+            {
+              "x": 1080.032,
+              "y": 188.721,
+              "z": 1149.799
+            }
+          ]
+        }
+      ],
+      "capture_count": 3,
+      "element": "地",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "採礦"
+    },
+    "106": {
+      "number": "106",
+      "name": "紅寶蟲",
+      "name_simplified": "红宝虫",
+      "id": "500138",
+      "image": "pets/106.webp",
+      "icon": "pets/icons/106.png",
+      "wiki_url": "https://promilia.wiki/pet/500138",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500138",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 10,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500138",
+          "examples": [
+            {
+              "x": -263.12,
+              "y": 124.157,
+              "z": -483.27
+            },
+            {
+              "x": -269.94,
+              "y": 125.162,
+              "z": -473.878
+            },
+            {
+              "x": 476.672,
+              "y": 118.346,
+              "z": -176.135
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 3,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500138",
+          "examples": [
+            {
+              "x": 686.87,
+              "y": 220.198,
+              "z": 152.598
+            },
+            {
+              "x": 737.181,
+              "y": 221.251,
+              "z": 140.747
+            },
+            {
+              "x": 741.75,
+              "y": 220.238,
+              "z": 118.077
+            }
+          ]
+        }
+      ],
+      "capture_count": 13,
+      "element": "火、地",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "採礦、燃火"
+    },
+    "107": {
+      "number": "107",
+      "name": "赤晶甲",
+      "name_simplified": "赤晶甲",
+      "id": "500139",
+      "image": "pets/107.webp",
+      "icon": "pets/icons/107.png",
+      "wiki_url": "https://promilia.wiki/pet/500139",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500139",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 9,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500139",
+          "examples": [
+            {
+              "x": -310.511,
+              "y": 123.998,
+              "z": -460.268
+            },
+            {
+              "x": 541.97,
+              "y": 122.834,
+              "z": -221.008
+            },
+            {
+              "x": 632.899,
+              "y": 108.171,
+              "z": -153.799
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500139",
+          "examples": [
+            {
+              "x": 777.854,
+              "y": 222.26,
+              "z": 115.845
+            },
+            {
+              "x": 789.79,
+              "y": 222.522,
+              "z": 83.668
+            }
+          ]
+        }
+      ],
+      "capture_count": 11,
+      "element": "火、地",
+      "role": "輔助",
+      "stage": "成長期",
+      "work": "採礦、燃火"
+    },
+    "108": {
+      "number": "108",
+      "name": "炎晶甲",
+      "name_simplified": "炎晶甲",
+      "id": "500140",
+      "image": "pets/108.webp",
+      "icon": "pets/icons/108.png",
+      "wiki_url": "https://promilia.wiki/pet/500140",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500140",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500140",
+          "examples": [
+            {
+              "x": 618.2,
+              "y": 193.19,
+              "z": -141.538
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500140",
+          "examples": [
+            {
+              "x": 782.564,
+              "y": 221.86,
+              "z": 104.504
+            }
+          ]
+        }
+      ],
+      "capture_count": 2,
+      "element": "火、地",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "採礦、燃火"
+    },
+    "109": {
+      "number": "109",
+      "name": "藍寶刺",
+      "name_simplified": "蓝宝刺",
+      "id": "500713",
+      "image": "pets/109.webp",
+      "icon": "pets/icons/109.png",
+      "wiki_url": "https://promilia.wiki/pet/500713",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500713",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 3,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500713",
+          "examples": [
+            {
+              "x": 458.61,
+              "y": 251.482,
+              "z": 1443.108
+            },
+            {
+              "x": 937.29,
+              "y": 190.295,
+              "z": 1501.21
+            },
+            {
+              "x": 764.78,
+              "y": 200.617,
+              "z": 1019.943
+            }
+          ]
+        }
+      ],
+      "capture_count": 3,
+      "element": "冰、地",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "採礦"
+    },
+    "110": {
+      "number": "110",
+      "name": "藍角刺",
+      "name_simplified": "蓝角刺",
+      "id": "500714",
+      "image": "pets/110.webp",
+      "icon": "pets/icons/110.png",
+      "wiki_url": "https://promilia.wiki/pet/500714",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500714",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 10,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500714",
+          "examples": [
+            {
+              "x": 458.61,
+              "y": 251.482,
+              "z": 1443.108
+            },
+            {
+              "x": 937.29,
+              "y": 190.295,
+              "z": 1501.21
+            },
+            {
+              "x": 559.1,
+              "y": 260.922,
+              "z": 1126.79
+            }
+          ]
+        }
+      ],
+      "capture_count": 10,
+      "element": "冰、地",
+      "role": "輔助",
+      "stage": "成長期",
+      "work": "採礦"
+    },
+    "111": {
+      "number": "111",
+      "name": "藍晶刺",
+      "name_simplified": "蓝晶刺",
+      "id": "500715",
+      "image": "pets/111.webp",
+      "icon": "pets/icons/111.png",
+      "wiki_url": "https://promilia.wiki/pet/500715",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500715",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500715",
+          "examples": [
+            {
+              "x": 508.53,
+              "y": 225.026,
+              "z": -146.1
+            },
+            {
+              "x": 900.189,
+              "y": 187.656,
+              "z": 1121.925
+            }
+          ]
+        }
+      ],
+      "capture_count": 2,
+      "element": "冰、地",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "採礦"
+    },
+    "112": {
+      "number": "112",
+      "name": "兔耳鰩",
+      "name_simplified": "兔耳鳐",
+      "id": "500066",
+      "image": "pets/112.webp",
+      "icon": "pets/icons/112.png",
+      "wiki_url": "https://promilia.wiki/pet/500066",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500066",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 5,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500066",
+          "examples": [
+            {
+              "x": -263.15,
+              "y": 127.17,
+              "z": -549.83
+            },
+            {
+              "x": -305.99,
+              "y": 125.8,
+              "z": -522.65
+            },
+            {
+              "x": -333.43,
+              "y": 126.59,
+              "z": -509.9
+            }
+          ]
+        }
+      ],
+      "capture_count": 5,
+      "element": "水",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "澆水"
+    },
+    "113": {
+      "number": "113",
+      "name": "飛鰩",
+      "name_simplified": "飞鳐",
+      "id": "500067",
+      "image": "pets/113.webp",
+      "icon": "pets/icons/113.png",
+      "wiki_url": "https://promilia.wiki/pet/500067",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500067",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 8,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500067",
+          "examples": [
+            {
+              "x": -285.834,
+              "y": 126.91,
+              "z": -563.499
+            },
+            {
+              "x": -305.99,
+              "y": 125.8,
+              "z": -522.65
+            },
+            {
+              "x": -333.43,
+              "y": 126.59,
+              "z": -509.9
+            }
+          ]
+        }
+      ],
+      "capture_count": 8,
+      "element": "水",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "澆水"
+    },
+    "114": {
+      "number": "114",
+      "name": "星鰩",
+      "name_simplified": "星鳐",
+      "id": "500068",
+      "image": "pets/114.webp",
+      "icon": "pets/icons/114.png",
+      "wiki_url": "https://promilia.wiki/pet/500068",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500068",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500068",
+          "examples": [
+            {
+              "x": -89.97,
+              "y": 125.22,
+              "z": 819.89
+            },
+            {
+              "x": -125.63,
+              "y": 101.95,
+              "z": -238.03
+            }
+          ]
+        }
+      ],
+      "capture_count": 2,
+      "element": "水",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "澆水"
+    },
+    "115": {
+      "number": "115",
+      "name": "小星喵",
+      "name_simplified": "小星喵",
+      "id": "500117",
+      "image": "pets/115.webp",
+      "icon": "pets/icons/115.png",
+      "wiki_url": "https://promilia.wiki/pet/500117",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500117",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 5,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500117",
+          "examples": [
+            {
+              "x": 839.481,
+              "y": 224.913,
+              "z": 61.01
+            },
+            {
+              "x": 739.789,
+              "y": 215.524,
+              "z": 185.6
+            },
+            {
+              "x": 733.19,
+              "y": 205.597,
+              "z": 264.69
+            }
+          ]
+        }
+      ],
+      "capture_count": 5,
+      "element": "光",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "照料"
+    },
+    "116": {
+      "number": "116",
+      "name": "落星貓",
+      "name_simplified": "落星猫",
+      "id": "500118",
+      "image": "pets/116.webp",
+      "icon": "pets/icons/116.png",
+      "wiki_url": "https://promilia.wiki/pet/500118",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500118",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500118",
+          "examples": [
+            {
+              "x": 839.481,
+              "y": 224.913,
+              "z": 61.01
+            },
+            {
+              "x": 658.607,
+              "y": 237.056,
+              "z": 12.574
+            }
+          ]
+        }
+      ],
+      "capture_count": 2,
+      "element": "光",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "照料"
+    },
+    "116A": {
+      "number": "116A",
+      "name": "流光燼滅星喵",
+      "name_simplified": "流光烬灭星喵",
+      "id": "500753",
+      "image": "pets/116A.webp",
+      "icon": "pets/icons/116A.png",
+      "wiki_url": "https://promilia.wiki/pet/500753",
+      "map_url": "https://promilia.wiki/pet/500753",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "暗、火",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "燃火"
+    },
+    "117": {
+      "number": "117",
+      "name": "小暮鴞",
+      "name_simplified": "小暮鸮",
+      "id": "500354",
+      "image": "pets/117.webp",
+      "icon": "pets/icons/117.png",
+      "wiki_url": "https://promilia.wiki/pet/500354",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500354",
+      "regions": [
+        "新芽山谷",
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 7,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500354",
+          "examples": [
+            {
+              "x": 216.578,
+              "y": 140.193,
+              "z": -448.443
+            },
+            {
+              "x": 216.27,
+              "y": 132.85,
+              "z": -457.69
+            },
+            {
+              "x": 148.33,
+              "y": 128.475,
+              "z": -400.86
+            }
+          ]
+        },
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 3,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500354",
+          "examples": [
+            {
+              "x": -406.371,
+              "y": 243.105,
+              "z": 587.424
+            },
+            {
+              "x": -126.28,
+              "y": 255.515,
+              "z": 40.65
+            },
+            {
+              "x": 452.223,
+              "y": 241.471,
+              "z": 1100.16
+            }
+          ]
+        }
+      ],
+      "capture_count": 10,
+      "element": "暗",
+      "role": "擊破",
+      "stage": "幼年期",
+      "work": "耕作"
+    },
+    "118": {
+      "number": "118",
+      "name": "夜貓鴞",
+      "name_simplified": "夜猫鸮",
+      "id": "500355",
+      "image": "pets/118.webp",
+      "icon": "pets/icons/118.png",
+      "wiki_url": "https://promilia.wiki/pet/500355",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500355",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500355",
+          "examples": [
+            {
+              "x": 531.57,
+              "y": 203.024,
+              "z": 296.19
+            },
+            {
+              "x": 593.78,
+              "y": 203.29,
+              "z": 268.33
+            }
+          ]
+        }
+      ],
+      "capture_count": 2,
+      "element": "暗",
+      "role": "擊破",
+      "stage": "成熟期",
+      "work": "耕作"
+    },
+    "119": {
+      "number": "119",
+      "name": "豎耳蝠",
+      "name_simplified": "竖耳蝠",
+      "id": "500179",
+      "image": "pets/119.webp",
+      "icon": "pets/icons/119.png",
+      "wiki_url": "https://promilia.wiki/pet/500179",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500179",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500179",
+          "examples": [
+            {
+              "x": 607.33,
+              "y": 235.06,
+              "z": -90.327
+            }
+          ]
+        }
+      ],
+      "capture_count": 1,
+      "element": "暗",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "手工、鍛造"
+    },
+    "120": {
+      "number": "120",
+      "name": "嘻哈蝠",
+      "name_simplified": "嘻哈蝠",
+      "id": "500180",
+      "image": "pets/120.webp",
+      "icon": "pets/icons/120.png",
+      "wiki_url": "https://promilia.wiki/pet/500180",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500180",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 3,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500180",
+          "examples": [
+            {
+              "x": 607.33,
+              "y": 235.06,
+              "z": -90.327
+            },
+            {
+              "x": 696.89,
+              "y": 240.246,
+              "z": 7.858
+            },
+            {
+              "x": 753.317,
+              "y": 209.74,
+              "z": 237.321
+            }
+          ]
+        }
+      ],
+      "capture_count": 3,
+      "element": "暗",
+      "role": "輔助",
+      "stage": "成長期",
+      "work": "手工、鍛造"
+    },
+    "121": {
+      "number": "121",
+      "name": "笑面蝠",
+      "name_simplified": "笑面蝠",
+      "id": "500181",
+      "image": "pets/121.webp",
+      "icon": "pets/icons/121.png",
+      "wiki_url": "https://promilia.wiki/pet/500181",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500181",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500181",
+          "examples": [
+            {
+              "x": 696.89,
+              "y": 240.246,
+              "z": 7.858
+            }
+          ]
+        }
+      ],
+      "capture_count": 1,
+      "element": "暗",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "手工、鍛造"
+    },
+    "122": {
+      "number": "122",
+      "name": "小黑小白",
+      "name_simplified": "小黑小白",
+      "id": "500557",
+      "image": "pets/122.webp",
+      "icon": "pets/icons/122.png",
+      "wiki_url": "https://promilia.wiki/pet/500557",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500557",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 6,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500557",
+          "examples": [
+            {
+              "x": 660.819,
+              "y": 228.508,
+              "z": 938.519
+            },
+            {
+              "x": 641.425,
+              "y": 228.521,
+              "z": 947.366
+            },
+            {
+              "x": 762.57,
+              "y": 198.321,
+              "z": 1000.66
+            }
+          ]
+        }
+      ],
+      "capture_count": 6,
+      "element": "暗",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "手工、元素"
+    },
+    "122A": {
+      "number": "122A",
+      "name": "大白大黑",
+      "name_simplified": "大白大黑",
+      "id": "500750",
+      "image": "pets/122A.webp",
+      "icon": "pets/icons/122A.png",
+      "wiki_url": "https://promilia.wiki/pet/500750",
+      "map_url": "https://promilia.wiki/pet/500750",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "暗",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "手工、元素"
+    },
+    "123": {
+      "number": "123",
+      "name": "黑白無安",
+      "name_simplified": "黑白无安",
+      "id": "500558",
+      "image": "pets/123.webp",
+      "icon": "pets/icons/123.png",
+      "wiki_url": "https://promilia.wiki/pet/500558",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500558",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500558",
+          "examples": [
+            {
+              "x": 762.57,
+              "y": 198.321,
+              "z": 1000.66
+            },
+            {
+              "x": 764.19,
+              "y": 200.398,
+              "z": 1019.47
+            }
+          ]
+        }
+      ],
+      "capture_count": 2,
+      "element": "暗",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "手工、元素"
+    },
+    "124": {
+      "number": "124",
+      "name": "燃喵",
+      "name_simplified": "燃喵",
+      "id": "500214",
+      "image": "pets/124.webp",
+      "icon": "pets/icons/124.png",
+      "wiki_url": "https://promilia.wiki/pet/500214",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500214",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 6,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500214",
+          "examples": [
+            {
+              "x": 155.22,
+              "y": 214.888,
+              "z": 222.706
+            },
+            {
+              "x": 28.024,
+              "y": 244.883,
+              "z": 122.191
+            },
+            {
+              "x": 448.15,
+              "y": 225.897,
+              "z": 155.514
+            }
+          ]
+        }
+      ],
+      "capture_count": 6,
+      "element": "火",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "燃火"
+    },
+    "125": {
+      "number": "125",
+      "name": "炎豹",
+      "name_simplified": "炎豹",
+      "id": "500215",
+      "image": "pets/125.webp",
+      "icon": "pets/icons/125.png",
+      "wiki_url": "https://promilia.wiki/pet/500215",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500215",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 6,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500215",
+          "examples": [
+            {
+              "x": 431.42,
+              "y": 216.034,
+              "z": 178.91
+            },
+            {
+              "x": 469.07,
+              "y": 225.361,
+              "z": 150.6
+            },
+            {
+              "x": 28.024,
+              "y": 244.883,
+              "z": 122.191
+            }
+          ]
+        }
+      ],
+      "capture_count": 6,
+      "element": "火",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "燃火"
+    },
+    "126": {
+      "number": "126",
+      "name": "烈豹",
+      "name_simplified": "烈豹",
+      "id": "500216",
+      "image": "pets/126.webp",
+      "icon": "pets/icons/126.png",
+      "wiki_url": "https://promilia.wiki/pet/500216",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500216",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 3,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500216",
+          "examples": [
+            {
+              "x": 442.58,
+              "y": 226.542,
+              "z": 154.99
+            },
+            {
+              "x": -239.57,
+              "y": 267.42,
+              "z": 368.12
+            },
+            {
+              "x": 100.88,
+              "y": 222.101,
+              "z": 84.06
+            }
+          ]
+        }
+      ],
+      "capture_count": 3,
+      "element": "火",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "燃火"
+    },
+    "127": {
+      "number": "127",
+      "name": "浮雲",
+      "name_simplified": "浮云",
+      "id": "500399",
+      "image": "pets/127.webp",
+      "icon": "pets/icons/127.png",
+      "wiki_url": "https://promilia.wiki/pet/500399",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500399",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 36,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500399",
+          "examples": [
+            {
+              "x": 39.622,
+              "y": 245.648,
+              "z": 1070.56
+            },
+            {
+              "x": 540.921,
+              "y": 219.24,
+              "z": 730.434
+            },
+            {
+              "x": 599,
+              "y": 220.88,
+              "z": 781.81
+            }
+          ]
+        }
+      ],
+      "capture_count": 36,
+      "element": "水",
+      "role": "恢復",
+      "stage": "成熟期",
+      "work": "照料、澆水"
+    },
+    "127A": {
+      "number": "127A",
+      "name": "蓋婭",
+      "name_simplified": "盖娅",
+      "id": "500752",
+      "image": "pets/127A.webp",
+      "icon": "pets/icons/127A.png",
+      "wiki_url": "https://promilia.wiki/pet/500752",
+      "map_url": "https://promilia.wiki/pet/500752",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "水",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "澆水"
+    },
+    "128": {
+      "number": "128",
+      "name": "咩嗷仔",
+      "name_simplified": "咩嗷仔",
+      "id": "500599",
+      "image": "pets/128.webp",
+      "icon": "pets/icons/128.png",
+      "wiki_url": "https://promilia.wiki/pet/500599",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500599",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 9,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500599",
+          "examples": [
+            {
+              "x": 696.023,
+              "y": 204.633,
+              "z": 366.807
+            },
+            {
+              "x": -103.41,
+              "y": 318.069,
+              "z": 1052.29
+            },
+            {
+              "x": -48.522,
+              "y": 235.55,
+              "z": 585.043
+            }
+          ]
+        }
+      ],
+      "capture_count": 9,
+      "element": "地",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "耕作"
+    },
+    "129": {
+      "number": "129",
+      "name": "咩嗚狼",
+      "name_simplified": "咩呜狼",
+      "id": "500600",
+      "image": "pets/129.webp",
+      "icon": "pets/icons/129.png",
+      "wiki_url": "https://promilia.wiki/pet/500600",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500600",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 12,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500600",
+          "examples": [
+            {
+              "x": 738.335,
+              "y": 202.572,
+              "z": 451.124
+            },
+            {
+              "x": 583.849,
+              "y": 221.502,
+              "z": 743.631
+            },
+            {
+              "x": 617.032,
+              "y": 202.962,
+              "z": 395.126
+            }
+          ]
+        }
+      ],
+      "capture_count": 12,
+      "element": "地",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "耕作"
+    },
+    "130": {
+      "number": "130",
+      "name": "羊面悍狼",
+      "name_simplified": "羊面悍狼",
+      "id": "500601",
+      "image": "pets/130.webp",
+      "icon": "pets/icons/130.png",
+      "wiki_url": "https://promilia.wiki/pet/500601",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500601",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500601",
+          "examples": [
+            {
+              "x": 659.14,
+              "y": 233.382,
+              "z": 866.55
+            },
+            {
+              "x": 421.459,
+              "y": 203.044,
+              "z": 382.474
+            }
+          ]
+        }
+      ],
+      "capture_count": 2,
+      "element": "地",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "耕作"
+    },
+    "131": {
+      "number": "131",
+      "name": "火巖靈",
+      "name_simplified": "火岩灵",
+      "id": "500211",
+      "image": "pets/131.webp",
+      "icon": "pets/icons/131.png",
+      "wiki_url": "https://promilia.wiki/pet/500211",
+      "map_url": "https://promilia.wiki/pet/500211",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "火",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "燃火、元素"
+    },
+    "132": {
+      "number": "132",
+      "name": "火巖衛",
+      "name_simplified": "火岩卫",
+      "id": "500212",
+      "image": "pets/132.webp",
+      "icon": "pets/icons/132.png",
+      "wiki_url": "https://promilia.wiki/pet/500212",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500212",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500212",
+          "examples": [
+            {
+              "x": 424.71,
+              "y": 304.524,
+              "z": 334.04
+            }
+          ]
+        }
+      ],
+      "capture_count": 1,
+      "element": "火",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "燃火、元素"
+    },
+    "133": {
+      "number": "133",
+      "name": "水巖靈",
+      "name_simplified": "水岩灵",
+      "id": "500097",
+      "image": "pets/133.webp",
+      "icon": "pets/icons/133.png",
+      "wiki_url": "https://promilia.wiki/pet/500097",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500097",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 6,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500097",
+          "examples": [
+            {
+              "x": 601.2,
+              "y": 225.379,
+              "z": -116
+            },
+            {
+              "x": 757.25,
+              "y": 230.33,
+              "z": 64.959
+            },
+            {
+              "x": 576.702,
+              "y": 225.242,
+              "z": -171.4
+            }
+          ]
+        }
+      ],
+      "capture_count": 6,
+      "element": "水",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "元素、澆水"
+    },
+    "134": {
+      "number": "134",
+      "name": "水巖衛",
+      "name_simplified": "水岩卫",
+      "id": "500098",
+      "image": "pets/134.webp",
+      "icon": "pets/icons/134.png",
+      "wiki_url": "https://promilia.wiki/pet/500098",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500098",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500098",
+          "examples": [
+            {
+              "x": 601.2,
+              "y": 225.379,
+              "z": -116
+            },
+            {
+              "x": 675.29,
+              "y": 203.949,
+              "z": 183.762
+            }
+          ]
+        }
+      ],
+      "capture_count": 2,
+      "element": "水",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "元素、澆水"
+    },
+    "135": {
+      "number": "135",
+      "name": "耶羅達",
+      "name_simplified": "耶罗达",
+      "id": "500932",
+      "image": "pets/135.webp",
+      "icon": "pets/icons/135.png",
+      "wiki_url": "https://promilia.wiki/pet/500932",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500932",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 6,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500932",
+          "examples": [
+            {
+              "x": -201.656,
+              "y": 120.958,
+              "z": -483.436
+            },
+            {
+              "x": -145.369,
+              "y": 120.702,
+              "z": -476.828
+            },
+            {
+              "x": -309.46,
+              "y": 118.57,
+              "z": -200.26
+            }
+          ]
+        }
+      ],
+      "capture_count": 6,
+      "element": "光",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "手工、元素、澆水"
+    },
+    "136": {
+      "number": "136",
+      "name": "黃羽阿爾比",
+      "name_simplified": "黄羽阿尔比",
+      "id": "500933",
+      "image": "pets/136.webp",
+      "icon": "pets/icons/136.png",
+      "wiki_url": "https://promilia.wiki/pet/500933",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500933",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 4,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500933",
+          "examples": [
+            {
+              "x": -641.51,
+              "y": 119.58,
+              "z": -267.18
+            },
+            {
+              "x": -29.4,
+              "y": 122.68,
+              "z": -598.29
+            },
+            {
+              "x": -336.66,
+              "y": 106.45,
+              "z": -270.07
+            }
+          ]
+        }
+      ],
+      "capture_count": 4,
+      "element": "光",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "手工、元素、澆水"
+    },
+    "137": {
+      "number": "137",
+      "name": "布魯達",
+      "name_simplified": "布鲁达",
+      "id": "500186",
+      "image": "pets/137.webp",
+      "icon": "pets/icons/137.png",
+      "wiki_url": "https://promilia.wiki/pet/500186",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500186",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 31,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500186",
+          "examples": [
+            {
+              "x": -448.629,
+              "y": 223.471,
+              "z": -279.867
+            },
+            {
+              "x": -88.522,
+              "y": 236.107,
+              "z": 558.318
+            },
+            {
+              "x": -417.531,
+              "y": 223.561,
+              "z": -277.487
+            }
+          ]
+        }
+      ],
+      "capture_count": 31,
+      "element": "水",
+      "role": "擊破",
+      "stage": "幼年期",
+      "work": "澆水"
+    },
+    "138": {
+      "number": "138",
+      "name": "藍羽西格尼",
+      "name_simplified": "蓝羽西格尼",
+      "id": "500187",
+      "image": "pets/138.webp",
+      "icon": "pets/icons/138.png",
+      "wiki_url": "https://promilia.wiki/pet/500187",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500187",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 27,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500187",
+          "examples": [
+            {
+              "x": 19.61,
+              "y": 257.325,
+              "z": 308.78
+            },
+            {
+              "x": -448.629,
+              "y": 223.471,
+              "z": -279.867
+            },
+            {
+              "x": -88.522,
+              "y": 236.107,
+              "z": 558.318
+            }
+          ]
+        }
+      ],
+      "capture_count": 27,
+      "element": "水",
+      "role": "擊破",
+      "stage": "成熟期",
+      "work": "澆水"
+    },
+    "139": {
+      "number": "139",
+      "name": "粒粒蜥",
+      "name_simplified": "粒粒蜥",
+      "id": "500419",
+      "image": "pets/139.webp",
+      "icon": "pets/icons/139.png",
+      "wiki_url": "https://promilia.wiki/pet/500419",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500419",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 8,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500419",
+          "examples": [
+            {
+              "x": 99.999,
+              "y": 244.006,
+              "z": 1045.392
+            },
+            {
+              "x": 151.616,
+              "y": 246.87,
+              "z": 889.271
+            },
+            {
+              "x": 519.093,
+              "y": 228.371,
+              "z": 754.61
+            }
+          ]
+        }
+      ],
+      "capture_count": 8,
+      "element": "木、地",
+      "role": "恢復",
+      "stage": "幼年期",
+      "work": "耕作"
+    },
+    "140": {
+      "number": "140",
+      "name": "粒扎德",
+      "name_simplified": "粒扎德",
+      "id": "500420",
+      "image": "pets/140.webp",
+      "icon": "pets/icons/140.png",
+      "wiki_url": "https://promilia.wiki/pet/500420",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500420",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 7,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500420",
+          "examples": [
+            {
+              "x": 117.355,
+              "y": 247.397,
+              "z": 1060.148
+            },
+            {
+              "x": 594.083,
+              "y": 208.849,
+              "z": 614.004
+            },
+            {
+              "x": 760.302,
+              "y": 207.906,
+              "z": 368.729
+            }
+          ]
+        }
+      ],
+      "capture_count": 7,
+      "element": "木、地",
+      "role": "恢復",
+      "stage": "成長期",
+      "work": "耕作"
+    },
+    "141": {
+      "number": "141",
+      "name": "粒粒大王",
+      "name_simplified": "粒粒大王",
+      "id": "500421",
+      "image": "pets/141.webp",
+      "icon": "pets/icons/141.png",
+      "wiki_url": "https://promilia.wiki/pet/500421",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500421",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500421",
+          "examples": [
+            {
+              "x": 401.095,
+              "y": 232.803,
+              "z": 599.062
+            },
+            {
+              "x": 445.883,
+              "y": 242.541,
+              "z": 803.811
+            }
+          ]
+        }
+      ],
+      "capture_count": 2,
+      "element": "木、地",
+      "role": "恢復",
+      "stage": "成熟期",
+      "work": "耕作"
+    },
+    "142": {
+      "number": "142",
+      "name": "稚牙虎",
+      "name_simplified": "稚牙虎",
+      "id": "500254",
+      "image": "pets/142.webp",
+      "icon": "pets/icons/142.png",
+      "wiki_url": "https://promilia.wiki/pet/500254",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500254",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 6,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500254",
+          "examples": [
+            {
+              "x": 881,
+              "y": 171.626,
+              "z": 1285.09
+            },
+            {
+              "x": 934.5,
+              "y": 172.715,
+              "z": 1216.04
+            },
+            {
+              "x": 979.55,
+              "y": 173.112,
+              "z": 1202.3
+            }
+          ]
+        }
+      ],
+      "capture_count": 6,
+      "element": "冰",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "元素"
+    },
+    "143": {
+      "number": "143",
+      "name": "尖牙虎",
+      "name_simplified": "尖牙虎",
+      "id": "500255",
+      "image": "pets/143.webp",
+      "icon": "pets/icons/143.png",
+      "wiki_url": "https://promilia.wiki/pet/500255",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500255",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 5,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500255",
+          "examples": [
+            {
+              "x": 881,
+              "y": 171.626,
+              "z": 1285.09
+            },
+            {
+              "x": 934.5,
+              "y": 172.715,
+              "z": 1216.04
+            },
+            {
+              "x": 893.87,
+              "y": 176.266,
+              "z": 1419.85
+            }
+          ]
+        }
+      ],
+      "capture_count": 5,
+      "element": "冰",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "元素"
+    },
+    "144": {
+      "number": "144",
+      "name": "利牙虎",
+      "name_simplified": "利牙虎",
+      "id": "500256",
+      "image": "pets/144.webp",
+      "icon": "pets/icons/144.png",
+      "wiki_url": "https://promilia.wiki/pet/500256",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500256",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500256",
+          "examples": [
+            {
+              "x": 891.93,
+              "y": 172.538,
+              "z": 1251.09
+            },
+            {
+              "x": 988.892,
+              "y": 171.739,
+              "z": 1364.009
+            }
+          ]
+        }
+      ],
+      "capture_count": 2,
+      "element": "冰",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "元素"
+    },
+    "145": {
+      "number": "145",
+      "name": "豬古力",
+      "name_simplified": "猪古力",
+      "id": "500057",
+      "image": "pets/145.webp",
+      "icon": "pets/icons/145.png",
+      "wiki_url": "https://promilia.wiki/pet/500057",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500057",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 5,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500057",
+          "examples": [
+            {
+              "x": -151.57,
+              "y": 104.753,
+              "z": -336.73
+            },
+            {
+              "x": -197.91,
+              "y": 109.007,
+              "z": -393.179
+            },
+            {
+              "x": -137.837,
+              "y": 114.363,
+              "z": -422.87
+            }
+          ]
+        }
+      ],
+      "capture_count": 5,
+      "element": "雷、地",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "耕作"
+    },
+    "145A": {
+      "number": "145A",
+      "name": "拱拱",
+      "name_simplified": "拱拱",
+      "id": "500091",
+      "image": "pets/145A.webp",
+      "icon": "pets/icons/145A.png",
+      "wiki_url": "https://promilia.wiki/pet/500091",
+      "map_url": "https://promilia.wiki/pet/500091",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "雷、地",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "耕作"
+    },
+    "146": {
+      "number": "146",
+      "name": "拉加野豬",
+      "name_simplified": "拉加野猪",
+      "id": "500025",
+      "image": "pets/146.webp",
+      "icon": "pets/icons/146.png",
+      "wiki_url": "https://promilia.wiki/pet/500025",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500025",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 3,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500025",
+          "examples": [
+            {
+              "x": -197.91,
+              "y": 109.007,
+              "z": -393.179
+            },
+            {
+              "x": -125.56,
+              "y": 103.483,
+              "z": -322.48
+            },
+            {
+              "x": -225.84,
+              "y": 104.269,
+              "z": -337.172
+            }
+          ]
+        }
+      ],
+      "capture_count": 3,
+      "element": "雷、地",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "耕作"
+    },
+    "147": {
+      "number": "147",
+      "name": "鐵鬃霸主",
+      "name_simplified": "铁鬃霸主",
+      "id": "500231",
+      "image": "pets/147.webp",
+      "icon": "pets/icons/147.png",
+      "wiki_url": "https://promilia.wiki/pet/500231",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500231",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500231",
+          "examples": [
+            {
+              "x": -154.11,
+              "y": 103.613,
+              "z": -326.54
+            }
+          ]
+        }
+      ],
+      "capture_count": 1,
+      "element": "雷、地",
+      "role": "輔助",
+      "stage": "超限體",
+      "work": "耕作"
+    },
+    "148": {
+      "number": "148",
+      "name": "豬勇力",
+      "name_simplified": "猪勇力",
+      "id": "500812",
+      "image": "pets/148.webp",
+      "icon": "pets/icons/148.png",
+      "wiki_url": "https://promilia.wiki/pet/500812",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500812",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 4,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500812",
+          "examples": [
+            {
+              "x": 522.862,
+              "y": 233.84,
+              "z": 48.137
+            },
+            {
+              "x": 444.76,
+              "y": 187.989,
+              "z": 211.34
+            },
+            {
+              "x": 489.17,
+              "y": 228.323,
+              "z": -22
+            }
+          ]
+        }
+      ],
+      "capture_count": 4,
+      "element": "火、地",
+      "role": "擊破",
+      "stage": "幼年期",
+      "work": "燃火"
+    },
+    "149": {
+      "number": "149",
+      "name": "灼加野豬",
+      "name_simplified": "灼加野猪",
+      "id": "500813",
+      "image": "pets/149.webp",
+      "icon": "pets/icons/149.png",
+      "wiki_url": "https://promilia.wiki/pet/500813",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500813",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 3,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500813",
+          "examples": [
+            {
+              "x": 522.862,
+              "y": 233.84,
+              "z": 48.137
+            },
+            {
+              "x": 483.94,
+              "y": 228.468,
+              "z": -3.384
+            },
+            {
+              "x": 536.36,
+              "y": 204.302,
+              "z": 205.572
+            }
+          ]
+        }
+      ],
+      "capture_count": 3,
+      "element": "火、地",
+      "role": "擊破",
+      "stage": "成熟期",
+      "work": "燃火"
+    },
+    "150": {
+      "number": "150",
+      "name": "炎鬃霸主",
+      "name_simplified": "炎鬃霸主",
+      "id": "500814",
+      "image": "pets/150.webp",
+      "icon": "pets/icons/150.png",
+      "wiki_url": "https://promilia.wiki/pet/500814",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500814",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500814",
+          "examples": [
+            {
+              "x": 551.7,
+              "y": 232.71,
+              "z": 115.1
+            }
+          ]
+        }
+      ],
+      "capture_count": 1,
+      "element": "火、地",
+      "role": "擊破",
+      "stage": "超限體",
+      "work": "燃火"
+    },
+    "151": {
+      "number": "151",
+      "name": "木兜兜",
+      "name_simplified": "木兜兜",
+      "id": "500516",
+      "image": "pets/151.webp",
+      "icon": "pets/icons/151.png",
+      "wiki_url": "https://promilia.wiki/pet/500516",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500516",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 25,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500516",
+          "examples": [
+            {
+              "x": 295.605,
+              "y": 205.237,
+              "z": 136.557
+            },
+            {
+              "x": 122.6,
+              "y": 222.57,
+              "z": 71.28
+            },
+            {
+              "x": -315.878,
+              "y": 219.33,
+              "z": -131.666
+            }
+          ]
+        }
+      ],
+      "capture_count": 25,
+      "element": "木",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "手工、耕作"
+    },
+    "152": {
+      "number": "152",
+      "name": "林蓬蓬",
+      "name_simplified": "林蓬蓬",
+      "id": "500517",
+      "image": "pets/152.webp",
+      "icon": "pets/icons/152.png",
+      "wiki_url": "https://promilia.wiki/pet/500517",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500517",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 13,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500517",
+          "examples": [
+            {
+              "x": 295.605,
+              "y": 205.237,
+              "z": 136.557
+            },
+            {
+              "x": 254.103,
+              "y": 202.852,
+              "z": 114.738
+            },
+            {
+              "x": -131.391,
+              "y": 262.215,
+              "z": -2.546
+            }
+          ]
+        }
+      ],
+      "capture_count": 13,
+      "element": "木",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "手工、耕作"
+    },
+    "153": {
+      "number": "153",
+      "name": "森浮浮",
+      "name_simplified": "森浮浮",
+      "id": "500518",
+      "image": "pets/153.webp",
+      "icon": "pets/icons/153.png",
+      "wiki_url": "https://promilia.wiki/pet/500518",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500518",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 9,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500518",
+          "examples": [
+            {
+              "x": 254.103,
+              "y": 202.852,
+              "z": 114.738
+            },
+            {
+              "x": -113.4,
+              "y": 245.098,
+              "z": 106.5
+            },
+            {
+              "x": -133.153,
+              "y": 245.37,
+              "z": 119.641
+            }
+          ]
+        }
+      ],
+      "capture_count": 9,
+      "element": "木",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "手工、耕作"
+    },
+    "154": {
+      "number": "154",
+      "name": "爆爆鯊",
+      "name_simplified": "爆爆鲨",
+      "id": "500293",
+      "image": "pets/154.webp",
+      "icon": "pets/icons/154.png",
+      "wiki_url": "https://promilia.wiki/pet/500293",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500293",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 7,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500293",
+          "examples": [
+            {
+              "x": 404.8,
+              "y": 241.218,
+              "z": 1422.6
+            },
+            {
+              "x": 247.03,
+              "y": 241.203,
+              "z": 1396.55
+            },
+            {
+              "x": 325,
+              "y": 241.118,
+              "z": 1270.1
+            }
+          ]
+        }
+      ],
+      "capture_count": 7,
+      "element": "水、火",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "澆水、燃火"
+    },
+    "155": {
+      "number": "155",
+      "name": "烈猛鯊",
+      "name_simplified": "烈猛鲨",
+      "id": "500294",
+      "image": "pets/155.webp",
+      "icon": "pets/icons/155.png",
+      "wiki_url": "https://promilia.wiki/pet/500294",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500294",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 9,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500294",
+          "examples": [
+            {
+              "x": 404.8,
+              "y": 241.218,
+              "z": 1422.6
+            },
+            {
+              "x": 368.5,
+              "y": 241.227,
+              "z": 1456.8
+            },
+            {
+              "x": 247.03,
+              "y": 241.203,
+              "z": 1396.55
+            }
+          ]
+        }
+      ],
+      "capture_count": 9,
+      "element": "水、火",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "澆水、燃火"
+    },
+    "156": {
+      "number": "156",
+      "name": "獵燃狂鯊",
+      "name_simplified": "猎燃狂鲨",
+      "id": "500295",
+      "image": "pets/156.webp",
+      "icon": "pets/icons/156.png",
+      "wiki_url": "https://promilia.wiki/pet/500295",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500295",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500295",
+          "examples": [
+            {
+              "x": 303.4,
+              "y": 241.58,
+              "z": 1475.53
+            },
+            {
+              "x": 353.75,
+              "y": 241.156,
+              "z": 1329.3
+            }
+          ]
+        }
+      ],
+      "capture_count": 2,
+      "element": "水、火",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "澆水、燃火"
+    },
+    "157": {
+      "number": "157",
+      "name": "笑般若",
+      "name_simplified": "笑般若",
+      "id": "500319",
+      "image": "pets/157.webp",
+      "icon": "pets/icons/157.png",
+      "wiki_url": "https://promilia.wiki/pet/500319",
+      "map_url": "https://promilia.wiki/pet/500319",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "暗、火",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "鍛造、元素"
+    },
+    "158": {
+      "number": "158",
+      "name": "嗔怨坊",
+      "name_simplified": "嗔怨坊",
+      "id": "500320",
+      "image": "pets/158.webp",
+      "icon": "pets/icons/158.png",
+      "wiki_url": "https://promilia.wiki/pet/500320",
+      "map_url": "https://promilia.wiki/pet/500320",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "暗、火",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "鍛造、元素"
+    },
+    "159": {
+      "number": "159",
+      "name": "獄鬼面",
+      "name_simplified": "狱鬼面",
+      "id": "500321",
+      "image": "pets/159.webp",
+      "icon": "pets/icons/159.png",
+      "wiki_url": "https://promilia.wiki/pet/500321",
+      "map_url": "https://promilia.wiki/pet/500321",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "暗、火",
+      "role": "擊破",
+      "stage": "成熟期",
+      "work": "鍛造、元素"
+    },
+    "160": {
+      "number": "160",
+      "name": "鐵球蜥",
+      "name_simplified": "铁球蜥",
+      "id": "500040",
+      "image": "pets/160.webp",
+      "icon": "pets/icons/160.png",
+      "wiki_url": "https://promilia.wiki/pet/500040",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500040",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 8,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500040",
+          "examples": [
+            {
+              "x": 266.3,
+              "y": 147.433,
+              "z": -288.64
+            },
+            {
+              "x": 322.219,
+              "y": 137.607,
+              "z": -440.925
+            },
+            {
+              "x": 282.119,
+              "y": 144.622,
+              "z": -438.487
+            }
+          ]
+        }
+      ],
+      "capture_count": 8,
+      "element": "地",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "採礦、伐木"
+    },
+    "161": {
+      "number": "161",
+      "name": "三角蜥",
+      "name_simplified": "三角蜥",
+      "id": "500041",
+      "image": "pets/161.webp",
+      "icon": "pets/icons/161.png",
+      "wiki_url": "https://promilia.wiki/pet/500041",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500041",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 2,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500041",
+          "examples": [
+            {
+              "x": 272.531,
+              "y": 151.942,
+              "z": -456.743
+            },
+            {
+              "x": -17.351,
+              "y": 134.689,
+              "z": -336.899
+            }
+          ]
+        }
+      ],
+      "capture_count": 2,
+      "element": "地",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "採礦、伐木"
+    },
+    "162": {
+      "number": "162",
+      "name": "角鬥蜥",
+      "name_simplified": "角斗蜥",
+      "id": "500042",
+      "image": "pets/162.webp",
+      "icon": "pets/icons/162.png",
+      "wiki_url": "https://promilia.wiki/pet/500042",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500042",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500042",
+          "examples": [
+            {
+              "x": 92.286,
+              "y": 133.338,
+              "z": -477.743
+            }
+          ]
+        }
+      ],
+      "capture_count": 1,
+      "element": "地",
+      "role": "輸出",
+      "stage": "超限體",
+      "work": "採礦、伐木"
+    },
+    "163": {
+      "number": "163",
+      "name": "雷咚咚",
+      "name_simplified": "雷咚咚",
+      "id": "500576",
+      "image": "pets/163.webp",
+      "icon": "pets/icons/163.png",
+      "wiki_url": "https://promilia.wiki/pet/500576",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500576",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 26,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500576",
+          "examples": [
+            {
+              "x": 554.3,
+              "y": 245.393,
+              "z": 1291.35
+            },
+            {
+              "x": 1030.814,
+              "y": 172.392,
+              "z": 1283.816
+            },
+            {
+              "x": 134.114,
+              "y": 242.496,
+              "z": 1360.101
+            }
+          ]
+        }
+      ],
+      "capture_count": 26,
+      "element": "雷、地",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "伐木、採礦"
+    },
+    "164": {
+      "number": "164",
+      "name": "雷冠犛",
+      "name_simplified": "雷冠牦",
+      "id": "500082",
+      "image": "pets/164.webp",
+      "icon": "pets/icons/164.png",
+      "wiki_url": "https://promilia.wiki/pet/500082",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500082",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500082",
+          "examples": [
+            {
+              "x": 980.685,
+              "y": 176.24,
+              "z": 1595.889
+            }
+          ]
+        }
+      ],
+      "capture_count": 1,
+      "element": "雷、地",
+      "role": "輸出",
+      "stage": "超限體",
+      "work": "採礦、伐木"
+    },
+    "165A": {
+      "number": "165A",
+      "name": "洛伊萊",
+      "name_simplified": "洛伊莱",
+      "id": "500309",
+      "image": "pets/165A.webp",
+      "icon": "pets/icons/165A.png",
+      "wiki_url": "https://promilia.wiki/pet/500309",
+      "map_url": "https://promilia.wiki/pet/500309",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "光",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "元素"
+    },
+    "166": {
+      "number": "166",
+      "name": "幼雷爪翼",
+      "name_simplified": "幼雷爪翼",
+      "id": "500167",
+      "image": "pets/166.webp",
+      "icon": "pets/icons/166.png",
+      "wiki_url": "https://promilia.wiki/pet/500167",
+      "map_url": "https://promilia.wiki/pet/500167",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "雷",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "元素、採礦"
+    },
+    "166A": {
+      "number": "166A",
+      "name": "阿茲萊霆",
+      "name_simplified": "阿兹莱霆",
+      "id": "500490",
+      "image": "pets/166A.webp",
+      "icon": "pets/icons/166A.png",
+      "wiki_url": "https://promilia.wiki/pet/500490",
+      "map_url": "https://promilia.wiki/pet/500490",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "雷",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "元素、採礦"
+    },
+    "167": {
+      "number": "167",
+      "name": "霆羽獸",
+      "name_simplified": "霆羽兽",
+      "id": "500168",
+      "image": "pets/167.webp",
+      "icon": "pets/icons/167.png",
+      "wiki_url": "https://promilia.wiki/pet/500168",
+      "map_url": "https://promilia.wiki/pet/500168",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "雷",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "元素、採礦"
+    },
+    "168": {
+      "number": "168",
+      "name": "小浮蝶",
+      "name_simplified": "小浮蝶",
+      "id": "500043",
+      "image": "pets/168.webp",
+      "icon": "pets/icons/168.png",
+      "wiki_url": "https://promilia.wiki/pet/500043",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500043",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 8,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500043",
+          "examples": [
+            {
+              "x": -352.614,
+              "y": 154.278,
+              "z": 58.399
+            },
+            {
+              "x": -277,
+              "y": 171.81,
+              "z": 60.05
+            },
+            {
+              "x": -539.74,
+              "y": 140.48,
+              "z": 21.26
+            }
+          ]
+        }
+      ],
+      "capture_count": 8,
+      "element": "風、光",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "手工、照料"
+    },
+    "169": {
+      "number": "169",
+      "name": "浮蝶",
+      "name_simplified": "浮蝶",
+      "id": "500044",
+      "image": "pets/169.webp",
+      "icon": "pets/icons/169.png",
+      "wiki_url": "https://promilia.wiki/pet/500044",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500044",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 9,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500044",
+          "examples": [
+            {
+              "x": -533.056,
+              "y": 146.416,
+              "z": -188.37
+            },
+            {
+              "x": -570.666,
+              "y": 130.566,
+              "z": -184.729
+            },
+            {
+              "x": -489.449,
+              "y": 166.281,
+              "z": 10
+            }
+          ]
+        }
+      ],
+      "capture_count": 9,
+      "element": "風、光",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "手工、照料"
+    },
+    "170": {
+      "number": "170",
+      "name": "幻蝶",
+      "name_simplified": "幻蝶",
+      "id": "500045",
+      "image": "pets/170.webp",
+      "icon": "pets/icons/170.png",
+      "wiki_url": "https://promilia.wiki/pet/500045",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500045",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 5,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500045",
+          "examples": [
+            {
+              "x": -352.614,
+              "y": 154.278,
+              "z": 58.399
+            },
+            {
+              "x": -539.74,
+              "y": 140.48,
+              "z": 21.26
+            },
+            {
+              "x": -300.998,
+              "y": 160.083,
+              "z": 32.385
+            }
+          ]
+        }
+      ],
+      "capture_count": 5,
+      "element": "風、光",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "手工、照料"
+    },
+    "171": {
+      "number": "171",
+      "name": "森彩靈蝶",
+      "name_simplified": "森彩灵蝶",
+      "id": "500185",
+      "image": "pets/171.webp",
+      "icon": "pets/icons/171.png",
+      "wiki_url": "https://promilia.wiki/pet/500185",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500185",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500185",
+          "examples": [
+            {
+              "x": -301.52,
+              "y": 157.443,
+              "z": 167.34
+            }
+          ]
+        }
+      ],
+      "capture_count": 1,
+      "element": "風、光",
+      "role": "輸出",
+      "stage": "超限體",
+      "work": "鍛造"
+    },
+    "172": {
+      "number": "172",
+      "name": "小夜蝠",
+      "name_simplified": "小夜蝠",
+      "id": "500573",
+      "image": "pets/172.webp",
+      "icon": "pets/icons/172.png",
+      "wiki_url": "https://promilia.wiki/pet/500573",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500573",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 6,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500573",
+          "examples": [
+            {
+              "x": -692.64,
+              "y": 162.925,
+              "z": -15.57
+            },
+            {
+              "x": -693.634,
+              "y": 162.707,
+              "z": -7.586
+            },
+            {
+              "x": -751.518,
+              "y": 119.727,
+              "z": 8.436
+            }
+          ]
+        }
+      ],
+      "capture_count": 6,
+      "element": "暗、風",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "鍛造"
+    },
+    "173": {
+      "number": "173",
+      "name": "夜蝠",
+      "name_simplified": "夜蝠",
+      "id": "500574",
+      "image": "pets/173.webp",
+      "icon": "pets/icons/173.png",
+      "wiki_url": "https://promilia.wiki/pet/500574",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500574",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 3,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500574",
+          "examples": [
+            {
+              "x": -730.802,
+              "y": 102.599,
+              "z": 237.243
+            },
+            {
+              "x": -730.455,
+              "y": 101.729,
+              "z": 199.176
+            },
+            {
+              "x": -644.955,
+              "y": 101.5,
+              "z": 210.18
+            }
+          ]
+        }
+      ],
+      "capture_count": 3,
+      "element": "暗、風",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "鍛造"
+    },
+    "174": {
+      "number": "174",
+      "name": "影蝠",
+      "name_simplified": "影蝠",
+      "id": "500575",
+      "image": "pets/174.webp",
+      "icon": "pets/icons/174.png",
+      "wiki_url": "https://promilia.wiki/pet/500575",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500575",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500575",
+          "examples": [
+            {
+              "x": -718.99,
+              "y": 101.508,
+              "z": 223.04
+            }
+          ]
+        }
+      ],
+      "capture_count": 1,
+      "element": "暗、風",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "鍛造"
+    },
+    "175": {
+      "number": "175",
+      "name": "怯影之翼",
+      "name_simplified": "怯影之翼",
+      "id": "500360",
+      "image": "pets/175.webp",
+      "icon": "pets/icons/175.png",
+      "wiki_url": "https://promilia.wiki/pet/500360",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500360",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 1,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500360",
+          "examples": [
+            {
+              "x": -700,
+              "y": 101.538,
+              "z": 196
+            }
+          ]
+        }
+      ],
+      "capture_count": 1,
+      "element": "暗、風",
+      "role": "輸出",
+      "stage": "超限體",
+      "work": "手工、鍛造"
+    },
+    "176": {
+      "number": "176",
+      "name": "導電螳",
+      "name_simplified": "导电螳",
+      "id": "500069",
+      "image": "pets/176.webp",
+      "icon": "pets/icons/176.png",
+      "wiki_url": "https://promilia.wiki/pet/500069",
+      "map_url": "https://promilia.wiki/pet/500069",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "雷、光",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "元素、伐木"
+    },
+    "177": {
+      "number": "177",
+      "name": "電鋸螳",
+      "name_simplified": "电锯螳",
+      "id": "500070",
+      "image": "pets/177.webp",
+      "icon": "pets/icons/177.png",
+      "wiki_url": "https://promilia.wiki/pet/500070",
+      "map_url": "https://promilia.wiki/pet/500070",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "雷、光",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "元素、伐木"
+    },
+    "178": {
+      "number": "178",
+      "name": "雪球",
+      "name_simplified": "雪球",
+      "id": "500079",
+      "image": "pets/178.webp",
+      "icon": "pets/icons/178.png",
+      "wiki_url": "https://promilia.wiki/pet/500079",
+      "map_url": "https://promilia.wiki/pet/500079",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "冰",
+      "role": "擊破",
+      "stage": "幼年期",
+      "work": "元素"
+    },
+    "179": {
+      "number": "179",
+      "name": "絨耳",
+      "name_simplified": "绒耳",
+      "id": "500080",
+      "image": "pets/179.webp",
+      "icon": "pets/icons/179.png",
+      "wiki_url": "https://promilia.wiki/pet/500080",
+      "map_url": "https://promilia.wiki/pet/500080",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "冰",
+      "role": "擊破",
+      "stage": "成長期",
+      "work": "元素、手工"
+    },
+    "180": {
+      "number": "180",
+      "name": "碎冰兔",
+      "name_simplified": "碎冰兔",
+      "id": "500081",
+      "image": "pets/180.webp",
+      "icon": "pets/icons/180.png",
+      "wiki_url": "https://promilia.wiki/pet/500081",
+      "map_url": "https://promilia.wiki/pet/500081",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "冰",
+      "role": "擊破",
+      "stage": "成熟期",
+      "work": "元素、手工"
+    },
+    "181": {
+      "number": "181",
+      "name": "青華幼狐",
+      "name_simplified": "青华幼狐",
+      "id": "500609",
+      "image": "pets/181.webp",
+      "icon": "pets/icons/181.png",
+      "wiki_url": "https://promilia.wiki/pet/500609",
+      "map_url": "https://promilia.wiki/pet/500609",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "火、風",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "燃火"
+    },
+    "182": {
+      "number": "182",
+      "name": "綺華靈狐",
+      "name_simplified": "绮华灵狐",
+      "id": "500610",
+      "image": "pets/182.webp",
+      "icon": "pets/icons/182.png",
+      "wiki_url": "https://promilia.wiki/pet/500610",
+      "map_url": "https://promilia.wiki/pet/500610",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "火、風",
+      "role": "輔助",
+      "stage": "成長期",
+      "work": "燃火"
+    },
+    "183": {
+      "number": "183",
+      "name": "夢華九尾",
+      "name_simplified": "梦华九尾",
+      "id": "500611",
+      "image": "pets/183.webp",
+      "icon": "pets/icons/183.png",
+      "wiki_url": "https://promilia.wiki/pet/500611",
+      "map_url": "https://promilia.wiki/pet/500611",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "火、風",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "燃火"
+    },
+    "184": {
+      "number": "184",
+      "name": "鷹嘴獸",
+      "name_simplified": "鹰嘴兽",
+      "id": "500054",
+      "image": "pets/184.webp",
+      "icon": "pets/icons/184.png",
+      "wiki_url": "https://promilia.wiki/pet/500054",
+      "map_url": "https://promilia.wiki/pet/500054",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "風、光",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "照料"
+    },
+    "184A": {
+      "number": "184A",
+      "name": "雪絨花",
+      "name_simplified": "雪绒花",
+      "id": "500544",
+      "image": "pets/184A.webp",
+      "icon": "pets/icons/184A.png",
+      "wiki_url": "https://promilia.wiki/pet/500544",
+      "map_url": "https://promilia.wiki/pet/500544",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "風、光",
+      "role": "輔助",
+      "stage": "幼年期",
+      "work": "照料"
+    },
+    "185": {
+      "number": "185",
+      "name": "小獅鷲",
+      "name_simplified": "小狮鹫",
+      "id": "500055",
+      "image": "pets/185.webp",
+      "icon": "pets/icons/185.png",
+      "wiki_url": "https://promilia.wiki/pet/500055",
+      "map_url": "https://promilia.wiki/pet/500055",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "風、光",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "照料"
+    },
+    "186": {
+      "number": "186",
+      "name": "風翼獅鷲",
+      "name_simplified": "风翼狮鹫",
+      "id": "500056",
+      "image": "pets/186.webp",
+      "icon": "pets/icons/186.png",
+      "wiki_url": "https://promilia.wiki/pet/500056",
+      "map_url": "https://promilia.wiki/pet/500056",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "風、光",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "照料"
+    },
+    "187": {
+      "number": "187",
+      "name": "庫庫",
+      "name_simplified": "库库",
+      "id": "500304",
+      "image": "pets/187.webp",
+      "icon": "pets/icons/187.png",
+      "wiki_url": "https://promilia.wiki/pet/500304",
+      "map_url": "https://promilia.wiki/pet/500304",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "風、水",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "鍛造"
+    },
+    "188": {
+      "number": "188",
+      "name": "庫庫爾",
+      "name_simplified": "库库尔",
+      "id": "500305",
+      "image": "pets/188.webp",
+      "icon": "pets/icons/188.png",
+      "wiki_url": "https://promilia.wiki/pet/500305",
+      "map_url": "https://promilia.wiki/pet/500305",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "風、水",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "鍛造"
+    },
+    "189": {
+      "number": "189",
+      "name": "庫庫爾克",
+      "name_simplified": "库库尔克",
+      "id": "500306",
+      "image": "pets/189.webp",
+      "icon": "pets/icons/189.png",
+      "wiki_url": "https://promilia.wiki/pet/500306",
+      "map_url": "https://promilia.wiki/pet/500306",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "風、水",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "鍛造"
+    },
+    "190": {
+      "number": "190",
+      "name": "寶藍雛龍",
+      "name_simplified": "宝蓝雏龙",
+      "id": "500110",
+      "image": "pets/190.webp",
+      "icon": "pets/icons/190.png",
+      "wiki_url": "https://promilia.wiki/pet/500110",
+      "map_url": "https://promilia.wiki/pet/500110",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "水、木",
+      "role": "擊破",
+      "stage": "幼年期",
+      "work": "澆水、耕作"
+    },
+    "191": {
+      "number": "191",
+      "name": "碧空幼龍",
+      "name_simplified": "碧空幼龙",
+      "id": "500111",
+      "image": "pets/191.webp",
+      "icon": "pets/icons/191.png",
+      "wiki_url": "https://promilia.wiki/pet/500111",
+      "map_url": "https://promilia.wiki/pet/500111",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "水、木",
+      "role": "擊破",
+      "stage": "成長期",
+      "work": "澆水、耕作"
+    },
+    "192": {
+      "number": "192",
+      "name": "碧羽靈龍",
+      "name_simplified": "碧羽灵龙",
+      "id": "500026",
+      "image": "pets/192.webp",
+      "icon": "pets/icons/192.png",
+      "wiki_url": "https://promilia.wiki/pet/500026",
+      "map_url": "https://promilia.wiki/pet/500026",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "水、木",
+      "role": "擊破",
+      "stage": "成熟期",
+      "work": "澆水、耕作"
+    },
+    "193": {
+      "number": "193",
+      "name": "熾龍仔",
+      "name_simplified": "炽龙仔",
+      "id": "500764",
+      "image": "pets/193.webp",
+      "icon": "pets/icons/193.png",
+      "wiki_url": "https://promilia.wiki/pet/500764",
+      "map_url": "https://promilia.wiki/pet/500764",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "火",
+      "role": "輸出",
+      "stage": "幼年期",
+      "work": "鍛造、採礦"
+    },
+    "194": {
+      "number": "194",
+      "name": "熾煌龍",
+      "name_simplified": "炽煌龙",
+      "id": "500765",
+      "image": "pets/194.webp",
+      "icon": "pets/icons/194.png",
+      "wiki_url": "https://promilia.wiki/pet/500765",
+      "map_url": "https://promilia.wiki/pet/500765",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "火",
+      "role": "輸出",
+      "stage": "成長期",
+      "work": "鍛造、採礦"
+    },
+    "195": {
+      "number": "195",
+      "name": "燎焰熾龍",
+      "name_simplified": "燎焰炽龙",
+      "id": "500766",
+      "image": "pets/195.webp",
+      "icon": "pets/icons/195.png",
+      "wiki_url": "https://promilia.wiki/pet/500766",
+      "map_url": "https://promilia.wiki/pet/500766",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "火",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "鍛造、採礦"
+    },
+    "196": {
+      "number": "196",
+      "name": "柯瑞夏",
+      "name_simplified": "柯瑞夏",
+      "id": "500537",
+      "image": "pets/196.webp",
+      "icon": "pets/icons/196.png",
+      "wiki_url": "https://promilia.wiki/pet/500537",
+      "map_url": "https://promilia.wiki/pet/500537",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "木、光",
+      "role": "恢復",
+      "stage": "超限體",
+      "work": "手工、耕作"
+    },
+    "197": {
+      "number": "197",
+      "name": "阿瑪爾蒂亞",
+      "name_simplified": "阿玛尔蒂亚",
+      "id": "500364",
+      "image": "pets/197.webp",
+      "icon": "pets/icons/197.png",
+      "wiki_url": "https://promilia.wiki/pet/500364",
+      "map_url": "https://promilia.wiki/pet/500364",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "水、光",
+      "role": "輔助",
+      "stage": "超限體",
+      "work": "澆水、耕作"
+    },
+    "198": {
+      "number": "198",
+      "name": "玉鱗玄龍",
+      "name_simplified": "玉鳞玄龙",
+      "id": "500871",
+      "image": "pets/198.webp",
+      "icon": "pets/icons/198.png",
+      "wiki_url": "https://promilia.wiki/pet/500871",
+      "map_url": "https://promilia.wiki/pet/500871",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "冰",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "澆水、元素"
+    },
+    "199": {
+      "number": "199",
+      "name": "星雲伊歐",
+      "name_simplified": "星云伊欧",
+      "id": "500220",
+      "image": "pets/199.webp",
+      "icon": "pets/icons/199.png",
+      "wiki_url": "https://promilia.wiki/pet/500220",
+      "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500220",
+      "regions": [
+        "新芽山谷"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-100000",
+          "map_name": "新芽山谷",
+          "count": 10,
+          "map_url": "https://promilia.wiki/map?map=tc-100000&pet=500220",
+          "examples": [
+            {
+              "x": -231.33,
+              "y": 102.23,
+              "z": -248.83
+            },
+            {
+              "x": 4.38,
+              "y": 139.14,
+              "z": -278.07
+            },
+            {
+              "x": -280.59,
+              "y": 169.63,
+              "z": 52.09
+            }
+          ]
+        }
+      ],
+      "capture_count": 10,
+      "element": "暗、雷",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "元素、採礦、鍛造"
+    },
+    "200": {
+      "number": "200",
+      "name": "絨心布里尼",
+      "name_simplified": "绒心布里尼",
+      "id": "500313",
+      "image": "pets/200.webp",
+      "icon": "pets/icons/200.png",
+      "wiki_url": "https://promilia.wiki/pet/500313",
+      "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500313",
+      "regions": [
+        "弗利斯"
+      ],
+      "locations": [
+        {
+          "map_id": "tc-101000",
+          "map_name": "弗利斯",
+          "count": 7,
+          "map_url": "https://promilia.wiki/map?map=tc-101000&pet=500313",
+          "examples": [
+            {
+              "x": 371.23,
+              "y": 226.96,
+              "z": 552.39
+            },
+            {
+              "x": 218.63,
+              "y": 251.67,
+              "z": 1157.43
+            },
+            {
+              "x": 550.88,
+              "y": 245.15,
+              "z": 1310.74
+            }
+          ]
+        }
+      ],
+      "capture_count": 7,
+      "element": "光、火",
+      "role": "輔助",
+      "stage": "成熟期",
+      "work": "手工、鍛造"
+    },
+    "200A": {
+      "number": "200A",
+      "name": "絲絨",
+      "name_simplified": "丝绒",
+      "id": "500755",
+      "image": "pets/200A.webp",
+      "icon": "pets/icons/200A.png",
+      "wiki_url": "https://promilia.wiki/pet/500755",
+      "map_url": "https://promilia.wiki/pet/500755",
+      "regions": [],
+      "locations": [],
+      "capture_count": 0,
+      "element": "光、火",
+      "role": "輸出",
+      "stage": "成熟期",
+      "work": "手工、鍛造"
+    }
+  }
+}

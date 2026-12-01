@@ -1,0 +1,23 @@
+# Runtime data and personal game progress
+data/
+_tmp/
+*.log
+*.bak
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local secrets / tooling
+_secret/
+.env
+.env.*
+*.pem
+*.key
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

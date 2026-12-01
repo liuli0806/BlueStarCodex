@@ -1,0 +1,108 @@
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+from PIL import Image
+
+from star_codex.ocr import OcrLine, parse_name, parse_number, parse_remaining, parse_tasks
+from star_codex.store import CodexStore
+from star_codex.models import PetRecord
+from star_codex.vision import classify_screen, is_locked_card
+from star_codex.wiki import WikiLibrary
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class ParsingTests(unittest.TestCase):
+    def test_number(self):
+        cases = {
+            "NO.I 小 芽 狐": "1",
+            "NO.IO 嘟 嚕": "10",
+            "No. 10 IB": "10",
+            "no.10 嘟嚕": "10",
+            "NO.11A": "11A",
+            "NO.12A": "12A",
+            "N0.10": "10",
+            "NO.1O": "10",
+            "NO.1011hVll": "",
+        }
+        for text, expected in cases.items():
+            with self.subTest(text=text):
+                self.assertEqual(parse_number(text), expected)
+
+    def test_name(self):
+        self.assertEqual(parse_name("NO.I 小 芽 狐", "1"), "小芽狐")
+        self.assertEqual(parse_name("NO.IO 嘟 嚕", "10"), "嘟嚕")
+        self.assertEqual(parse_name("No.10 嘟嚕", "10"), "嘟嚕")
+        self.assertEqual(parse_name("NO.11A", "11A"), "")
+
+    def test_remaining(self):
+        self.assertEqual(parse_remaining("星結成功可獲得 · 還可獲得4次數獎勵一"), (4, False))
+        self.assertEqual(parse_remaining("星結獎勵已全部領取完畢"), (0, True))
+        self.assertEqual(parse_remaining("星結成功可獲得 X50"), (None, False))
+        self.assertEqual(parse_remaining("還可獲得 3 次數獎勵"), (3, False))
+
+    def test_tasks(self):
+        lines = [
+            OcrLine("累 計 施 放 小 芽 狐 主 動 戰 鬥 技 能 3 次", y=10),
+            OcrLine("50 / 60", y=50),
+            OcrLine("將 小 芽 狐 的 六 維 潛 能 全 部 提 升 至 A 級", y=80),
+            OcrLine("5 / 6", y=120),
+        ]
+        tasks = parse_tasks(lines)
+        self.assertEqual(len(tasks), 2)
+        self.assertEqual((tasks[0].current, tasks[0].target), (50, 60))
+        self.assertIn("六", tasks[1].text)
+
+
+class VisionTests(unittest.TestCase):
+    def test_screen_states(self):
+        self.assertEqual(classify_screen(Image.open(ROOT / "samples" / "grid.png")).state, "grid")
+        self.assertEqual(classify_screen(Image.open(ROOT / "samples" / "pet1.png")).state, "detail")
+        self.assertEqual(classify_screen(Image.open(ROOT / "samples" / "pet10.png")).state, "detail")
+
+    def test_locked_cards(self):
+        grid = Image.open(ROOT / "samples" / "grid.png")
+        expected = [
+            (0, 2), (0, 4), (0, 5), (1, 0), (1, 2), (1, 6),
+        ]
+        for row in range(3):
+            for col in range(8):
+                with self.subTest(row=row, col=col):
+                    self.assertEqual(is_locked_card(grid, row, col), (row, col) in expected)
+
+
+class WikiTests(unittest.TestCase):
+    def test_library(self):
+        wiki = WikiLibrary()
+        self.assertGreaterEqual(len(wiki), 200)
+        self.assertEqual(wiki.get("1").name, "小芽狐")
+        ten = wiki.get("10")
+        self.assertIsNotNone(ten)
+        self.assertEqual(ten.name, "嘟嚕")
+        self.assertTrue(ten.icon_path and ten.icon_path.exists())
+        self.assertIn("新芽山谷", ten.regions)
+        self.assertGreaterEqual(ten.capture_count, 1)
+        self.assertIn("promilia.wiki/map", ten.map_url)
+        self.assertEqual(wiki.get("010").name, "嘟嚕")
+        maps = sum(1 for pet in wiki.pets.values() if pet.locations)
+        self.assertGreater(maps, 100)
+
+
+class StoreTests(unittest.TestCase):
+    def test_failed_scan_does_not_erase_known_value(self):
+        store = CodexStore(Path(__file__).parent / "_test_codex.json")
+        store.clear()
+        store.merge(PetRecord(number="1", name="小芽狐", remaining=4))
+        store.merge(PetRecord(number="1", name="小芽狐", remaining=None))
+        self.assertEqual(store.get("1").remaining, 4)
+        store.clear()
+        try:
+            store.path.unlink()
+        except OSError:
+            pass
+
+
+if __name__ == "__main__":
+    unittest.main()
