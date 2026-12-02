@@ -1,8 +1,9 @@
 # APbetterMap integration
 
-Status: implementation blocked by the Windows shell failure (`0xC0000142`).
-This file records the agreed architecture so work can resume immediately after
-the machine is restarted.
+Status: implemented in `star_codex/map_panel.py` and the vendored APbetterMap
+source. The packaged EXE passes a smoke test for map loading, scan pause, the
+kibo filter, and progress loading. This file records the architecture for
+future maintenance.
 
 ## Goal
 
