@@ -41,7 +41,7 @@ GROUPS = (
 CATEGORIES = {label: (icon, color, enabled)
               for icon, color, enabled, labels in GROUPS for label in labels.split()}
 FALLBACK = ("other-play", "#586577", False)
-LANDMARKS = {"boss", "teleport-star", "custom"}
+LANDMARKS = {"boss", "teleport-star", "custom", "kibo"}
 CELL = 256
 
 

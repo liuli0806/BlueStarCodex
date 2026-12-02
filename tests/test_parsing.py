@@ -99,6 +99,29 @@ class WikiTests(unittest.TestCase):
         self.assertEqual(ordered[2 * 24 + 18], "61A")
 
 
+class BridgeTests(unittest.TestCase):
+    def test_caught_and_completed_are_exported_separately(self):
+        from star_codex import bridge
+
+        path = Path(__file__).parent / "_test_star_progress.json"
+        old = bridge.PROGRESS_FILE
+        bridge.PROGRESS_FILE = path
+        try:
+            store = CodexStore(Path(__file__).parent / "_test_bridge_codex.json")
+            store.clear()
+            store.merge(PetRecord(number="1", name="小芽狐", remaining=4))
+            store.merge(PetRecord(number="10", name="嘟嚕", remaining=0, claimed=True))
+            payload = bridge.export_progress(store)
+            self.assertEqual(len(payload["caught"]), 2)
+            self.assertEqual(len(payload["completed"]), 1)
+            self.assertIn("小芽狐", payload["caught_names"])
+            self.assertIsNotNone(bridge.PROGRESS_FILE)
+        finally:
+            bridge.PROGRESS_FILE = old
+            path.unlink(missing_ok=True)
+            (Path(__file__).parent / "_test_bridge_codex.json").unlink(missing_ok=True)
+
+
 class StoreTests(unittest.TestCase):
     def test_failed_scan_does_not_erase_known_value(self):
         store = CodexStore(Path(__file__).parent / "_test_codex.json")

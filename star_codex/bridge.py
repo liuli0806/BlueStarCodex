@@ -140,23 +140,49 @@ def completed_pets(pets: list[PetRecord] | dict[str, PetRecord]) -> list[PetReco
 
 
 def export_progress(store: Any) -> dict[str, Any]:
-    """Write the shared progress file from a CodexStore-like object."""
-    pets = completed_pets(getattr(store, "pets", {}))
+    """Write both the caught roster and the star-bond-completed subset.
+
+    The map needs to distinguish "not caught yet" from "caught but star bond
+    still has rewards". The old bridge exported only the latter, so the map
+    could not reflect the codex scan accurately.
+    """
+    all_pets = sorted(
+        getattr(store, "pets", {}).values(), key=lambda p: (p.number or "")
+    )
+    pets = completed_pets(all_pets)
+    caught = [
+        {
+            "number": pet.number,
+            "name": pet.name,
+            "remaining": pet.remaining,
+            "claimed": bool(pet.claimed),
+        }
+        for pet in all_pets
+    ]
     completed = [
         {"number": pet.number, "name": pet.name}
-        for pet in sorted(pets, key=lambda p: (p.number or ""))
+        for pet in pets
     ]
-    names = [pet.name for pet in pets if pet.name.strip()]
-    simplified = [to_simplified(name) for name in names]
+    caught_names = [pet.name for pet in all_pets if pet.name.strip()]
+    completed_names = [pet.name for pet in pets if pet.name.strip()]
+    caught_simplified = [to_simplified(name) for name in caught_names]
+    completed_simplified = [to_simplified(name) for name in completed_names]
     payload = {
-        "version": 1,
+        "version": 2,
         "updated_at": now_iso(),
+        "caught": caught,
+        "caught_names": caught_names,
+        "caught_simplified": caught_simplified,
+        "caught_normalized": sorted(
+            {normalize_name(name) for name in caught_names}
+            | {normalize_name(name) for name in caught_simplified}
+        ),
         "completed": completed,
-        "completed_names": names,
-        "completed_simplified": simplified,
+        "completed_names": completed_names,
+        "completed_simplified": completed_simplified,
         "completed_normalized": sorted(
-            {normalize_name(name) for name in names}
-            | {normalize_name(name) for name in simplified}
+            {normalize_name(name) for name in completed_names}
+            | {normalize_name(name) for name in completed_simplified}
         ),
     }
     _atomic_json(PROGRESS_FILE, payload)

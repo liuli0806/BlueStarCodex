@@ -3,7 +3,7 @@ from functools import lru_cache
 import math
 
 import cv2
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 from .mapdata import SIZE
 from .poi import CATEGORIES, FALLBACK, ICONS
@@ -64,6 +64,36 @@ def pin(category, done=False):
     else:
         draw.line((13, 21, 29, 21), fill="white", width=3)
         draw.line((21, 13, 21, 29), fill="white", width=3)
+    return disk.resize((21, 21), Image.Resampling.LANCZOS)
+
+
+@lru_cache(maxsize=512)
+def portrait_pin(path, caught=True, done=False):
+    """Circular pet portrait used instead of the generic kibo glyph."""
+    ring = "#D89A4E" if done else ("#2C9C8C" if caught else "#8A9A96")
+    disk = Image.new("RGBA", (42, 42), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(disk)
+    draw.ellipse((1, 1, 40, 40), fill="#F7FAF6", outline=ring, width=4)
+    try:
+        with Image.open(path) as source:
+            avatar = ImageOps.fit(
+                source.convert("RGBA"), (32, 32), method=Image.Resampling.LANCZOS,
+                centering=(0.5, 0.42),
+            )
+    except (OSError, ValueError):
+        return pin("可捕捉奇波", done)
+    if not caught:
+        # Keep the portrait readable; the grey ring is enough to signal
+        # "not caught yet" without turning every uncaught pet into a blob.
+        avatar.putalpha(avatar.getchannel("A").point(lambda value: value * 90 // 100))
+    mask = Image.new("L", (32, 32), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, 31, 31), fill=255)
+    avatar.putalpha(mask)
+    disk.alpha_composite(avatar, (5, 5))
+    if done:
+        draw.ellipse((29, 29, 39, 39), fill="#D89A4E", outline="#F7FAF6", width=2)
+        draw.line((31, 34, 34, 37), fill="white", width=2)
+        draw.line((34, 37, 38, 31), fill="white", width=2)
     return disk.resize((21, 21), Image.Resampling.LANCZOS)
 
 

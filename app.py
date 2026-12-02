@@ -341,12 +341,21 @@ class Inspector:
                 name = str(location.get("map_name") or "捕捉地圖")
                 tk.Label(row, text=name, bg=theme.CARD, fg=theme.INK_SOFT, font=f(8.8, "bold"), anchor="w").pack(side="left")
                 tk.Label(row, text=f"{count} 點", bg=theme.CARD, fg=theme.MUTED_LIGHT, font=f(8)).pack(side="left", padx=(s(6), 0))
-                url = str(location.get("map_url") or "")
+                url = str(location.get("map_url") or wiki_pet.wiki_url or "")
+                actions = tk.Frame(row, bg=theme.CARD)
+                actions.pack(side="right")
                 if url:
                     PillButton(
-                        row, "地圖", lambda u=url: self.app.open_url(u),
-                        variant="secondary", height=26, font_size=8, parent_bg=theme.CARD, padx=10,
-                    ).pack(side="right")
+                        actions, "Wiki", lambda u=url: self.app.open_url(u),
+                        variant="secondary", height=26, font_size=7.8,
+                        parent_bg=theme.CARD, padx=8,
+                    ).pack(side="left", padx=(0, s(4)))
+                PillButton(
+                    actions, "我們的地圖",
+                    lambda p=pet, loc=dict(location): self.app.open_map_for_pet(p, loc),
+                    variant="primary", height=26, font_size=7.8,
+                    parent_bg=theme.CARD, padx=8,
+                ).pack(side="left")
             source = "圖片／地圖：promilia.wiki"
             tk.Label(self.map_host, text=source, bg=theme.CARD, fg=theme.MUTED_LIGHT, font=f(7.5), anchor="w").pack(fill="x", pady=(s(1), 0))
         elif wiki_pet:
@@ -898,6 +907,11 @@ class StarCodexApp(tk.Tk):
 
     def pet_name(self, pet: PetRecord) -> str:
         return self.wiki.name(pet.number) or pet.display_name
+
+    def open_map_for_pet(self, pet: PetRecord, location: dict[str, object]) -> None:
+        """Open the embedded map and jump to this pet's spawn point."""
+        self.show_page("map")
+        self.map_panel.focus_pet(pet.number, location)
 
     def open_url(self, url: str) -> None:
         if not url or not url.startswith(("https://", "http://")):
@@ -2096,6 +2110,7 @@ def main() -> None:
                 break
         window = app.map_panel.window
         pause_ok = filter_ok = progress_ok = None
+        focus_ok = portrait_ok = False
         if window is not None:
             app.map_panel.pause()
             pause_ok = bool(app.map_panel.worker and app.map_panel.worker.pause.is_set())
@@ -2103,6 +2118,17 @@ def main() -> None:
             window.toggle_kibo_filter()
             filter_ok = bool(window.only_unfinished_kibo.get())
             progress_ok = app.map_panel.worker is not None and window.star_progress.available
+            pet = app.store.get("10")
+            wiki_pet = app.wiki.get("10")
+            if pet is not None and wiki_pet and wiki_pet.locations:
+                app.open_map_for_pet(pet, dict(wiki_pet.locations[0]))
+                focus_deadline = time.time() + 5
+                while time.time() < focus_deadline and window.selected is None:
+                    app.update()
+                    time.sleep(0.05)
+                focus_ok = window.selected is not None
+                if window.selected is not None:
+                    portrait_ok = bool(app.map_panel._portrait_for_point(window.selected))
         result = {
             "map_loaded": window is not None,
             "status": app.map_panel.status_var.get(),
@@ -2110,6 +2136,8 @@ def main() -> None:
             "pause_ok": pause_ok,
             "kibo_filter_ok": filter_ok,
             "progress_loaded": progress_ok,
+            "focus_ok": focus_ok,
+            "portrait_ok": portrait_ok,
             "progress_file": str(bridge.PROGRESS_FILE),
         }
         try:

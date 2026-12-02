@@ -1,8 +1,9 @@
-"""Read BlueStarCodex's completed-pet bridge file.
+"""Read BlueStarCodex's caught/completed pet bridge file.
 
-BlueStarCodex writes ``%LOCALAPPDATA%\\BlueStarCodex\\star_progress.json``
-whenever its codex data changes. APbetterMap only needs the normalized names
-to hide completed ``kibo`` pins; other POI categories are never touched.
+BlueStarCodex writes ``star_progress.json`` beside its data whenever the
+codex changes. APbetterMap uses the caught roster for the "uncaught only"
+filter and for the portrait pin state; ``completed`` remains the subset whose
+star-bond rewards are finished. Other POI categories are never touched.
 """
 from __future__ import annotations
 
@@ -24,10 +25,22 @@ def normalize_name(name: str) -> str:
     return re.sub(r"[\s\u3000·・:：,，.。()（）\[\]【】\-—_/]+", "", text)
 
 
+def _parts(name: str) -> list[str]:
+    return [part for part in re.split(r"[、，,/／]+", name or "") if part.strip()]
+
+
+def _normalized_names(payload: dict, key: str, fallback: str) -> set[str]:
+    values = payload.get(key)
+    if not isinstance(values, list):
+        values = [normalize_name(str(name)) for name in payload.get(fallback, [])]
+    return {str(value) for value in values if value}
+
+
 class StarProgress:
     def __init__(self) -> None:
         self._mtime = None
-        self._names: set[str] = set()
+        self._caught: set[str] = set()
+        self._completed: set[str] = set()
         self.available = False
         self.refresh()
 
@@ -36,7 +49,8 @@ class StarProgress:
             mtime = BRIDGE.stat().st_mtime_ns
         except OSError:
             self.available = False
-            self._names = set()
+            self._caught = set()
+            self._completed = set()
             return
         if mtime == self._mtime:
             return
@@ -45,12 +59,25 @@ class StarProgress:
             payload = json.loads(BRIDGE.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             return
-        names = payload.get("completed_normalized")
-        if not isinstance(names, list):
-            names = [normalize_name(str(name)) for name in payload.get("completed_names", [])]
-        self._names = {str(name) for name in names if name}
+        self._completed = _normalized_names(payload, "completed_normalized", "completed_names")
+        self._caught = _normalized_names(payload, "caught_normalized", "caught_names")
+        if not self._caught:
+            # Backward compatibility with the old bridge: at least the
+            # star-completed subset was caught.
+            self._caught = set(self._completed)
         self.available = True
 
-    def is_completed(self, name: str) -> bool:
+    def _matches(self, names: set[str], name: str) -> bool:
         self.refresh()
-        return normalize_name(name) in self._names
+        return any(normalize_name(part) in names for part in _parts(name))
+
+    def is_caught(self, name: str) -> bool:
+        return self._matches(self._caught, name)
+
+    def is_completed(self, name: str) -> bool:
+        return self._matches(self._completed, name)
+
+    @property
+    def caught_count(self) -> int:
+        self.refresh()
+        return len(self._caught)

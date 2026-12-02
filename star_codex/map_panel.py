@@ -7,6 +7,7 @@ the frame, so the complete map UI lives inside our tab.
 from __future__ import annotations
 
 import importlib.util
+import re
 import sys
 import threading
 import tkinter as tk
@@ -51,6 +52,9 @@ class MapPanel(tk.Frame):
         self._thread: threading.Thread | None = None
         self._started = False
         self._error: str | None = None
+        self._focus_pending: tuple[str, dict[str, Any]] | None = None
+        self._name_numbers: dict[str, str] | None = None
+        self._portrait_cache: dict[str, str | None] = {}
 
         self.header = tk.Frame(self, bg=theme.BG)
         self.header.pack(fill="x", padx=s(24), pady=(s(14), s(8)))
@@ -149,6 +153,28 @@ class MapPanel(tk.Frame):
             finally:
                 map_ui.set_palette = original_palette
             self.window.store.data["theme"] = "starlight"
+            self.window.portrait_provider = self._portrait_for_point
+            self.window.caught_provider = self._is_point_caught
+            # The upstream defaults hide the kibo layers. The integrated map
+            # is a kibo location map, so turn those labels on explicitly.
+            try:
+                from bsm.poi import CATEGORIES
+
+                filters = self.window.store.data["filters"]
+                for label, (_icon, _color, _enabled) in CATEGORIES.items():
+                    # "可捕捉奇波" is the actual capture-point layer. The
+                    # candidate/ordinary-biological layers contain hundreds of
+                    # duplicate spawn paths; leave those opt-in.
+                    filters[label] = label == "可捕捉奇波"
+            except Exception:
+                pass
+            # Show the full kibo map by default; caught pets are still
+            # visually distinguishable (portrait ring + optional filter).
+            self.window.only_unfinished_kibo.set(False)
+            self.window.store.data["only_unfinished_kibo"] = False
+            self.window.update_kibo_filter_label()
+            self.window.layers_changed()
+            self.window.request_draw()
             # Status updates are frequent; convert at the source so the user
             # never sees a Simplified flash before the periodic localize pass.
             original_status_set = self.window.status.set
@@ -174,6 +200,8 @@ class MapPanel(tk.Frame):
             self.status_var.set("地圖已載入")
             if hasattr(self, "map_status_var"):
                 self.map_status_var.set("已就緒")
+            if self._focus_pending is not None:
+                self.after(250, self._apply_focus)
         except Exception as exc:  # noqa: BLE001 - show the map error, keep the app alive
             self._error = str(exc)
             self.status_var.set("地圖載入失敗")
@@ -219,7 +247,7 @@ class MapPanel(tk.Frame):
         )
         self.points_btn.pack(side="left", padx=(0, s(6)))
         self.kibo_btn = PillButton(
-            inner, "未滿奇波", self._toggle_kibo, variant="secondary",
+            inner, "未捕捉", self._toggle_kibo, variant="secondary",
             height=30, font_size=8.5, parent_bg=theme.CARD,
         )
         self.kibo_btn.pack(side="left", padx=(0, s(6)))
@@ -285,7 +313,139 @@ class MapPanel(tk.Frame):
         if self.window is None:
             return
         self.window.toggle_kibo_filter()
-        self.kibo_btn.set_text("未滿奇波 ✓" if self.window.only_unfinished_kibo.get() else "未滿奇波")
+        self.kibo_btn.set_text("未捕捉 ✓" if self.window.only_unfinished_kibo.get() else "未捕捉")
+
+    def _normalize_name(self, text: str) -> str:
+        text = (text or "").strip().casefold()
+        return re.sub(r"[\s\u3000・·:：,，.。()（）\[\]【】\-—_/、]+", "", text)
+
+    def _name_index(self) -> dict[str, str]:
+        if self._name_numbers is not None:
+            return self._name_numbers
+        try:
+            from opencc import OpenCC
+
+            converter = OpenCC("t2s")
+        except Exception:
+            converter = None
+        index: dict[str, str] = {}
+        for number, pet in getattr(self.app_root, "wiki", None).pets.items():
+            names = [pet.name]
+            if converter is not None:
+                names.append(converter.convert(pet.name))
+            for name in names:
+                for part in re.split(r"[、，,/／]+", name):
+                    key = self._normalize_name(part)
+                    if key:
+                        index.setdefault(key, number)
+        self._name_numbers = index
+        return index
+
+    def _point_numbers(self, point: Any) -> list[str]:
+        index = self._name_index()
+        numbers: list[str] = []
+        for part in re.split(r"[、，,/／]+", getattr(point, "name", "") or ""):
+            number = index.get(self._normalize_name(part))
+            if number and number not in numbers:
+                numbers.append(number)
+        return numbers
+
+    def _portrait_for_point(self, point: Any) -> str | None:
+        try:
+            from bsm.poi import CATEGORIES, FALLBACK
+
+            if CATEGORIES.get(point.category, FALLBACK)[0] != "kibo":
+                return None
+        except Exception:
+            return None
+        key = getattr(point, "name", "")
+        if key in self._portrait_cache:
+            return self._portrait_cache[key]
+        result = None
+        wiki = getattr(self.app_root, "wiki", None)
+        for number in self._point_numbers(point):
+            path = wiki.portrait_path(number) if wiki else None
+            if path is not None and path.exists():
+                result = str(path)
+                break
+        self._portrait_cache[key] = result
+        return result
+
+    def _is_point_caught(self, point: Any) -> bool:
+        try:
+            return bool(self.window and self.window.star_progress.is_caught(point.name))
+        except Exception:
+            return False
+
+    def focus_pet(self, number: str, location: dict[str, Any] | None = None) -> None:
+        """Jump the embedded map to a pet's spawn point."""
+        self._focus_pending = (str(number), dict(location or {}))
+        if self.window is not None:
+            self.after(60, self._apply_focus)
+        else:
+            self.start()
+
+    def _apply_focus(self) -> None:
+        if self.window is None:
+            if self._focus_pending is not None:
+                self.after(150, self._apply_focus)
+            return
+        pending = self._focus_pending
+        if pending is None:
+            return
+        self._focus_pending = None
+        number, location = pending
+        wiki = getattr(self.app_root, "wiki", None)
+        pet = wiki.get(number) if wiki else None
+        if not pet:
+            self.status_var.set("地圖找不到此星寵資料")
+            return
+        aliases = {self._normalize_name(part) for part in re.split(r"[、，,/／]+", pet.name)}
+        try:
+            from opencc import OpenCC
+
+            alias_names = [pet.name, OpenCC("t2s").convert(pet.name)]
+        except Exception:
+            alias_names = [pet.name]
+        aliases |= {
+            self._normalize_name(part)
+            for name in alias_names
+            for part in re.split(r"[、，,/／]+", name)
+        }
+        region_by_map = {"tc-100000": "xysg", "tc-101000": "fls", "tc-200000": "xll"}
+        preferred = region_by_map.get(str(location.get("map_id") or ""))
+        regions = [preferred] if preferred else []
+        regions.extend(region for region in ("xysg", "fls", "xll") if region not in regions)
+        try:
+            from bsm.poi import CATEGORIES, FALLBACK, POIIndex
+
+            best = None
+            best_score = -1
+            for region in regions:
+                index = POIIndex.load(region)
+                for point in index.points:
+                    if CATEGORIES.get(point.category, FALLBACK)[0] != "kibo":
+                        continue
+                    parts = {self._normalize_name(part) for part in re.split(r"[、，,/／]+", point.name)}
+                    if not (parts & aliases):
+                        continue
+                    score = 3 if point.category == "可捕捉奇波" else (2 if point.category == "普通生物" else 1)
+                    if score > best_score:
+                        best = region, point
+                        best_score = score
+            if best is None:
+                self.status_var.set(f"地圖上找不到 NO.{number} 的位置")
+                return
+            region, point = best
+            self.window.choice = region
+            self.window.set_region(region)
+            self.window.jump(point)
+            self.window.zoom = max(self.window.zoom, 0.5)
+            self.window.select_point(point)
+            self.window.request_draw()
+            self.status_var.set(f"已定位 NO.{number} · {point.name}")
+        except Exception as exc:  # noqa: BLE001 - map location must not crash the app
+            self.status_var.set(f"定位失敗：{exc}")
 
     def _fit_map(self) -> None:
         if self.window is None:

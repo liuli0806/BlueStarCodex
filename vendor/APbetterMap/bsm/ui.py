@@ -22,8 +22,8 @@ from .mapdata import clear_tiles, REGIONS, SIZE
 from . import migrate
 from .overlay import OverlayWindow, WARNING
 from .poi import CATEGORIES, FALLBACK, Point, enabled
-from .render import (METERS_PER_PIXEL, pin, player_marker, scale_pill, screen_point,
-                     viewport_image)
+from .render import (METERS_PER_PIXEL, pin, player_marker, portrait_pin, scale_pill,
+                     screen_point, viewport_image)
 from .star_sync import StarProgress
 from .store import DRAW_COLORS, MAX_STROKES, ROUTE_LIMIT_NOTICE, UserStore, overlay_defaults
 from .drawing import new_stroke
@@ -127,6 +127,9 @@ class MapWindow:
         # 启动时优先用当前区域自己记住的缩放（下面 store 建好后再读）
         self.map_cache = None
         self.pin_images = {}
+        self.portrait_images = {}
+        self.portrait_provider = None
+        self.caught_provider = None
         self.pin_items = {}
         self.marker_view = None
         self.draw_pending = False
@@ -347,7 +350,7 @@ class MapWindow:
         self.explore_clear = Pill(self.layers, self.reset_explore, "清空本图扫图记录", compact=True)
         self.explore_clear.pack(anchor="w", pady=(0, 6))
         self.kibo_filter = Pill(self.layers, self.toggle_kibo_filter,
-                                "只顯示未滿星結奇波", compact=True)
+                                "只顯示未捕捉奇波", compact=True)
         self.kibo_filter.pack(anchor="w", pady=(0, 6))
         self.update_kibo_filter_label()
         self.filters = DarkList(self.layers, self.click_filter, self.pin_image)
@@ -425,6 +428,35 @@ class MapWindow:
             self.pin_images[key] = ImageTk.PhotoImage(image, master=self.root)
         return self.pin_images[key]
 
+    def pin_image_point(self, point, done=False):
+        """Use the pet portrait for kibo points, with a caught/completed ring."""
+        path = None
+        provider = getattr(self, "portrait_provider", None)
+        if callable(provider):
+            try:
+                path = provider(point)
+            except Exception:
+                path = None
+        if not path:
+            return self.pin_image(point.category, done)
+        caught_provider = getattr(self, "caught_provider", None)
+        if callable(caught_provider):
+            try:
+                caught = bool(caught_provider(point))
+            except Exception:
+                caught = self.star_progress.is_caught(point.name)
+        else:
+            caught = self.star_progress.is_caught(point.name)
+        completed = self.star_progress.is_completed(point.name)
+        key = path, caught, done, completed
+        if key not in self.portrait_images:
+            image = portrait_pin(path, caught=caught, done=bool(done or completed))
+            if widgets.SCALE > 1.05:
+                size = round(image.width * widgets.SCALE)
+                image = image.resize((size, size), resample=3)
+            self.portrait_images[key] = ImageTk.PhotoImage(image, master=self.root)
+        return self.portrait_images[key]
+
     def make_list(self, parent):
         listing = DarkList(parent, lambda i: self.jump(listing.points[i]), self.pin_image)
         return listing
@@ -480,7 +512,7 @@ class MapWindow:
 
     def update_kibo_filter_label(self):
         if getattr(self, "kibo_filter", None) is not None:
-            self.kibo_filter.update_label("只顯示未滿星結奇波", self.only_unfinished_kibo.get())
+            self.kibo_filter.update_label("只顯示未捕捉奇波", self.only_unfinished_kibo.get())
 
     def click_filter(self, index):
         categories = self.filter_actions[index]
@@ -908,7 +940,7 @@ class MapWindow:
             self.detail.set("点击地图上的点位查看详情；双击或右键可直接标记完成")
         else:
             is_done = point.id in self.done
-            self.detail_icon.configure(image=self.pin_image(point.category, is_done))
+            self.detail_icon.configure(image=self.pin_image_point(point, is_done))
             self.detail_icon.pack(side="left", anchor="n", padx=(0, 8), before=self.detail_title)
             self.detail_title.configure(text=point.name)
             lines = [point.category + ("  ·  已完成" if is_done else "")]
@@ -2069,6 +2101,7 @@ class MapWindow:
                         self.lan.refresh_tiles()
                         self.lan.refresh_icons()
                     self.pin_images.clear()
+                    self.portrait_images.clear()
                     self.dirty_layers = True
                     self.request_draw()
                 elif event == "maps":
@@ -2470,6 +2503,20 @@ class MapWindow:
                                    self.hide_done.get(), extras, selected)
         else:
             points = [p for p in extras if enabled(p.category, filters) or p == selected]
+        # At overview zoom hundreds of spawn-path duplicates would bury the
+        # map. Show one portrait per species there; zoom in to see every
+        # individual spawn point.
+        if zoom < 0.35:
+            seen_kibo = set()
+            compact = []
+            for point in points:
+                if CATEGORIES.get(point.category, FALLBACK)[0] == "kibo":
+                    key = point.name.strip().casefold()
+                    if key in seen_kibo:
+                        continue
+                    seen_kibo.add(key)
+                compact.append(point)
+            points = compact
         if getattr(self, "only_unfinished_kibo", None) is not None and self.only_unfinished_kibo.get():
             # categoryLabel is the source label (可捕捉奇波/普通生物/...), not
             # the icon id "kibo". Use the category table so eggs, puzzles,
@@ -2479,7 +2526,7 @@ class MapWindow:
 
             points = [
                 p for p in points
-                if p == selected or not is_kibo(p) or not self.star_progress.is_completed(p.name)
+                if p == selected or not is_kibo(p) or not self.star_progress.is_caught(p.name)
             ]
         return points, done
 
@@ -2489,7 +2536,7 @@ class MapWindow:
         existing = {p.id: item for item, p in self.pin_items.items()}
         self.pin_items = {}
         for p in points:
-            photo = self.pin_image(p.category, p.id in done)
+            photo = self.pin_image_point(p, p.id in done)
             item = existing.pop(p.id, None)
             x, y = screen(p.x, p.y)
             if item is None:
