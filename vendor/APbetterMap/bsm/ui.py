@@ -100,6 +100,8 @@ class MapWindow:
         self.overlay = OverlayWindow(root, self.store.data["overlay"], self.overlay_changed)
         self.overlay.lines = lambda region: self.store.data["drawings"].get(region, ())
         self.overlay.coverage = self.visible_coverage
+        self.overlay.pin_provider = self.overlay_pin
+        self.overlay.state_provider = self.overlay_state_key
         self.overlay_snapshot = (None, None, None)
         self.overlay_revision = 0
         self.draw_mode = None          # None / "pen" / "eraser"：画线模式
@@ -428,6 +430,44 @@ class MapWindow:
             self.pin_images[key] = ImageTk.PhotoImage(image, master=self.root)
         return self.pin_images[key]
 
+    def _pin_pil(self, point, done=False):
+        path = None
+        provider = getattr(self, "portrait_provider", None)
+        if callable(provider):
+            try:
+                path = provider(point)
+            except Exception:
+                path = None
+        if not path:
+            return pin(point.category, done)
+        caught_provider = getattr(self, "caught_provider", None)
+        if callable(caught_provider):
+            try:
+                caught = bool(caught_provider(point))
+            except Exception:
+                caught = self.star_progress.is_caught(point.name)
+        else:
+            caught = self.star_progress.is_caught(point.name)
+        completed = self.star_progress.is_completed(point.name)
+        image = portrait_pin(path, caught=caught, done=bool(done or completed))
+        if widgets.SCALE > 1.05:
+            size = round(image.width * widgets.SCALE)
+            image = image.resize((size, size), resample=3)
+        return image
+
+    def overlay_pin(self, point, done=False):
+        """PIL pin for the separate overlay canvas."""
+        return self._pin_pil(point, done)
+
+    def overlay_state_key(self):
+        return (
+            tuple(sorted(self.store.data["filters"].items())),
+            bool(self.hide_done.get()),
+            bool(self.only_unfinished_kibo.get()),
+            self.star_progress.caught_count,
+            len(self.done),
+        )
+
     def pin_image_point(self, point, done=False):
         """Use the pet portrait for kibo points, with a caught/completed ring."""
         path = None
@@ -450,11 +490,9 @@ class MapWindow:
         completed = self.star_progress.is_completed(point.name)
         key = path, caught, done, completed
         if key not in self.portrait_images:
-            image = portrait_pin(path, caught=caught, done=bool(done or completed))
-            if widgets.SCALE > 1.05:
-                size = round(image.width * widgets.SCALE)
-                image = image.resize((size, size), resample=3)
-            self.portrait_images[key] = ImageTk.PhotoImage(image, master=self.root)
+            self.portrait_images[key] = ImageTk.PhotoImage(
+                self._pin_pil(point, done), master=self.root
+            )
         return self.portrait_images[key]
 
     def make_list(self, parent):

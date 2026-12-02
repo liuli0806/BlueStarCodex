@@ -28,7 +28,7 @@ except Exception:
     pass
 
 
-from star_codex import __version__, bridge, theme
+from star_codex import __version__, bridge, theme, updater
 from star_codex.automation import (
     AutomationError,
     GameSource,
@@ -481,6 +481,10 @@ class StarCodexApp(tk.Tk):
         self._overview_dirty = True
         self._responsive_job = None
         self._responsive_narrow: bool | None = None
+        self._update_busy = False
+        self._update_cancel = None
+        self._update_thread: threading.Thread | None = None
+        self.update_status_var = tk.StringVar(value="")
         self.overview_page = 0
         self.overview_page_size = 30
         self._filtered_total = 0
@@ -596,10 +600,22 @@ class StarCodexApp(tk.Tk):
         refresh.pack(anchor="w", padx=s(12), pady=(s(3), s(6)))
         refresh.bind("<ButtonRelease-1>", lambda e: self.refresh_windows(select_default=True, announce=True))
 
+        update_row = tk.Frame(self.sidebar, bg=theme.SIDEBAR)
+        update_row.pack(fill="x", padx=s(20), pady=(0, s(4)))
         tk.Label(
-            self.sidebar, text="Windows OCR  ·  v" + __version__,
+            update_row, text="Windows OCR  ·  v" + __version__,
             bg=theme.SIDEBAR, fg="#5E8378", font=f(7.5),
-        ).pack(anchor="w", padx=s(20), pady=(0, s(14)))
+        ).pack(side="left")
+        update_link = tk.Label(
+            update_row, text="檢查更新", bg=theme.SIDEBAR, fg=theme.TEAL_MID,
+            font=f(7.5, "bold"), cursor="hand2",
+        )
+        update_link.pack(side="right")
+        update_link.bind("<ButtonRelease-1>", lambda _e: self.check_updates())
+        tk.Label(
+            self.sidebar, textvariable=self.update_status_var,
+            bg=theme.SIDEBAR, fg=theme.SIDEBAR_MUTED, font=f(7),
+        ).pack(anchor="w", padx=s(20), pady=(0, s(10)))
 
     def show_page(self, key: str) -> None:
         for name, page in self.pages.items():
@@ -1130,6 +1146,112 @@ class StarCodexApp(tk.Tk):
             webbrowser.open(url)
         except Exception as exc:  # noqa: BLE001 - browser problems must not crash the app
             self.toast(f"無法開啟連結：{exc}")
+
+    # ------------------------------------------------------------------
+    # update download
+    # ------------------------------------------------------------------
+    def check_updates(self) -> None:
+        if self._update_busy:
+            self.toast("更新檢查／下載進行中")
+            return
+        self._update_busy = True
+        self.update_status_var.set("檢查更新中…")
+        self._update_thread = threading.Thread(
+            target=self._update_check_worker, daemon=True, name="starcodex-update-check",
+        )
+        self._update_thread.start()
+
+    def _update_check_worker(self) -> None:
+        try:
+            release = updater.fetch_latest()
+            self.after(0, lambda: self._on_update_checked(release, None))
+        except Exception as exc:  # noqa: BLE001 - network/API errors are user-visible
+            self.after(0, lambda: self._on_update_checked(None, str(exc)))
+
+    def _on_update_checked(self, release: updater.Release | None, error: str | None) -> None:
+        if error or release is None:
+            self._update_busy = False
+            self.update_status_var.set("檢查更新失敗")
+            if messagebox.askyesno(
+                "無法檢查更新",
+                f"{error or '未知錯誤'}\n\n要開啟 GitHub Releases 手動下載嗎？",
+                parent=self,
+            ):
+                self.open_url(updater.RELEASES_PAGE)
+            return
+        if not updater.is_newer(release.version, __version__):
+            self._update_busy = False
+            self.update_status_var.set(f"已是最新 v{__version__}")
+            messagebox.showinfo("檢查更新", f"目前 v{__version__} 已是最新版本。", parent=self)
+            return
+        size = release.asset_size / 1024 / 1024 if release.asset_size else 0
+        size_text = f"{size:.1f} MB" if size else "未知大小"
+        details = _safe_trim(release.body, 260)
+        if not messagebox.askyesno(
+            "發現新版本",
+            f"目前版本：v{__version__}\n最新版本：v{release.version}\n\n"
+            f"下載：{release.asset_name}（{size_text}）\n\n"
+            f"{details}\n\n要直接下載到更新資料夾嗎？",
+            parent=self,
+        ):
+            self._update_busy = False
+            self.update_status_var.set("已取消更新")
+            return
+        self._start_update_download(release)
+
+    def _start_update_download(self, release: updater.Release) -> None:
+        self._update_cancel = threading.Event()
+        self.update_status_var.set(f"下載 v{release.version}…")
+
+        def worker() -> None:
+            try:
+                path = updater.download_release(
+                    release,
+                    progress=lambda done, total: self.after(
+                        0, self._update_progress, done, total
+                    ),
+                    cancel=self._update_cancel,
+                )
+                self.after(0, lambda: self._on_update_downloaded(path))
+            except Exception as exc:  # noqa: BLE001
+                self.after(0, lambda: self._on_update_failed(str(exc)))
+
+        self._update_thread = threading.Thread(
+            target=worker, daemon=True, name="starcodex-update-download",
+        )
+        self._update_thread.start()
+
+    def _update_progress(self, done: int, total: int) -> None:
+        if total:
+            percent = min(100, int(done * 100 / total))
+            self.update_status_var.set(f"下載更新 {percent}%")
+        else:
+            self.update_status_var.set(f"下載更新 {done // (1024 * 1024)} MB")
+
+    def _on_update_downloaded(self, path: Path) -> None:
+        self._update_busy = False
+        self.update_status_var.set("更新已下載")
+        try:
+            os.startfile(updater.UPDATE_DIR)
+        except OSError:
+            pass
+        messagebox.showinfo(
+            "更新下載完成",
+            f"已下載：{path.name}\n\n"
+            "請關閉助手，解壓縮覆蓋目前程式資料夾即可。\n"
+            "更新前請保留 data/ 資料夾；地圖快取可重新建立。",
+            parent=self,
+        )
+
+    def _on_update_failed(self, error: str) -> None:
+        self._update_busy = False
+        self.update_status_var.set("更新下載失敗")
+        if messagebox.askyesno(
+            "更新下載失敗",
+            f"{error}\n\n要開啟 GitHub Releases 手動下載嗎？",
+            parent=self,
+        ):
+            self.open_url(updater.RELEASES_PAGE)
 
     def portrait_for(self, pet: PetRecord, size: int, *, bg: str = theme.CARD, radius: int | None = None) -> ImageTk.PhotoImage:
         key = (pet.number, size, bg, radius)
@@ -1827,7 +1949,22 @@ class StarCodexApp(tk.Tk):
             text=f"星臨圖誌助手 v{__version__} · Windows 內建 OCR（{self.settings.get('ocr_language', 'zh-Hant-HK')}）\n"
                  "只讀取螢幕並模擬滑鼠點擊，不修改遊戲資料。使用自動操作前請自行評估風險。",
             bg=theme.CARD_SOFT, fg=theme.MUTED, font=f(8.2), justify="left",
-        ).pack(anchor="w", padx=s(16), pady=(0, s(14)))
+        ).pack(anchor="w", padx=s(16), pady=(0, s(8)))
+        update_actions = tk.Frame(ab, bg=theme.CARD_SOFT)
+        update_actions.pack(anchor="w", padx=s(16), pady=(0, s(14)))
+        PillButton(
+            update_actions, "檢查更新", self.check_updates, variant="primary",
+            height=30, font_size=8.5, parent_bg=theme.CARD_SOFT, padx=12,
+        ).pack(side="left", padx=(0, s(6)))
+        PillButton(
+            update_actions, "開啟 Releases", lambda: self.open_url(updater.RELEASES_PAGE),
+            variant="secondary", height=30, font_size=8.5,
+            parent_bg=theme.CARD_SOFT, padx=12,
+        ).pack(side="left", padx=(0, s(8)))
+        tk.Label(
+            update_actions, textvariable=self.update_status_var,
+            bg=theme.CARD_SOFT, fg=theme.MUTED_LIGHT, font=f(7.8),
+        ).pack(side="left")
 
     def _build_map_page(self) -> None:
         page = self.pages["map"]

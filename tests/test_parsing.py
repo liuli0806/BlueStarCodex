@@ -67,6 +67,20 @@ class ParsingTests(unittest.TestCase):
         self.assertIn("六", tasks[1].text)
 
 
+class UpdaterTests(unittest.TestCase):
+    def test_version_and_asset_selection(self):
+        from star_codex import updater
+
+        self.assertTrue(updater.is_newer("v1.2.0", "1.1.2"))
+        self.assertFalse(updater.is_newer("1.1.2", "1.1.2"))
+        self.assertFalse(updater.is_newer("1.0.9", "1.1.2"))
+        asset = updater.pick_asset([
+            {"name": "source.zip", "browser_download_url": "x"},
+            {"name": "BlueStarCodex-v1.2.0-win64.zip", "browser_download_url": "y"},
+        ])
+        self.assertEqual(asset["name"], "BlueStarCodex-v1.2.0-win64.zip")
+
+
 class UncaughtTests(unittest.TestCase):
     def test_wiki_placeholder_is_uncaught(self):
         pet = PetRecord(number="215", name="測試星寵", source="wiki")

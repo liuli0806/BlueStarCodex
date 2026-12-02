@@ -104,6 +104,8 @@ class OverlayWindow:
         self.preview = False  # 主窗口里打开了悬浮窗设置卡片：显示出来方便边看边调
         self.lines = lambda region: ()  # 玩家画的线（由主窗口提供）
         self.coverage = lambda region: (None, None)
+        self.pin_provider = None
+        self.state_provider = lambda: None
         self.hwnd = self.window = self.rect = self.client = self.drag = None
         self.failed = False
         self.overlap = self.affinity_error = False
@@ -415,7 +417,9 @@ class OverlayWindow:
         data = maps.get(region)
         zoom = self.settings["zoom"]
         coverage_version, cells = self.coverage(region)
-        crop_key = (region, center, zoom, width, height, id(data), revision, C.name, coverage_version)
+        state_key = self.state_provider() if callable(self.state_provider) else None
+        crop_key = (region, center, zoom, width, height, id(data), revision, C.name,
+                    coverage_version, state_key)
         key = crop_key, heading, stale
         if key == self.draw_key or now < self.next_draw:
             return
@@ -427,12 +431,14 @@ class OverlayWindow:
                     image, x, y = crop
                     tint_image(image, cells, center, zoom, width, height, (x, y), C.EXPLORED)
                     self.base.paste(image, (x, y))
-                draw_lines(self.base, self.lines(region), center, zoom, width, height)
-                points, done = pins(region, center, zoom, width, height)
-                for p in points:
-                    x, y = screen_point(p.x, p.y, center, zoom, width, height)
-                    icon = pin(p.category, p.id in done)
-                    self.base.alpha_composite(icon, (round(x-icon.width/2), round(y-icon.height/2)))
+            draw_lines(self.base, self.lines(region), center, zoom, width, height)
+            points, done = pins(region, center, zoom, width, height)
+            for p in points:
+                x, y = screen_point(p.x, p.y, center, zoom, width, height)
+                provider = getattr(self, "pin_provider", None)
+                icon = (provider(p, p.id in done) if callable(provider)
+                        else pin(p.category, p.id in done))
+                self.base.alpha_composite(icon, (round(x-icon.width/2), round(y-icon.height/2)))
             self.crop_key = crop_key
         image = self.base.copy()
         if center is not None:
