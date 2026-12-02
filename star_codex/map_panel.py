@@ -11,10 +11,11 @@ import sys
 import threading
 import tkinter as tk
 from pathlib import Path
+from tkinter import ttk
 from typing import Any, Callable
 
 from . import theme
-from .widgets import s, f
+from .widgets import PillButton, f, s
 
 APP_DIR = Path(__file__).resolve().parents[1]
 BUNDLE = Path(getattr(sys, "_MEIPASS", APP_DIR))
@@ -23,7 +24,7 @@ VENDOR = BUNDLE / "vendor" / "APbetterMap"
 
 class MapHost(tk.Frame):
     def __init__(self, master: tk.Misc, app_root: tk.Misc) -> None:
-        super().__init__(master, bg="#111820")
+        super().__init__(master, bg=theme.BG)
         self.app_root = app_root
         self.title = lambda *a, **k: None
         self.geometry = lambda *a, **k: None
@@ -64,22 +65,25 @@ class MapPanel(tk.Frame):
             bg=theme.BG, fg=theme.MUTED, font=f(9.5),
         ).pack(anchor="w", pady=(s(2), 0))
         self.status_var = tk.StringVar(value="尚未啟動")
-        tk.Label(
+        self.header_status = tk.Label(
             self.header, textvariable=self.status_var, bg=theme.BG, fg=theme.MUTED,
             font=f(8.5),
-        ).pack(side="left", padx=(s(16), 0), anchor="s", pady=(0, s(4)))
+        )
+        self.header_status.pack(side="left", padx=(s(16), 0), anchor="s", pady=(0, s(4)))
         tk.Label(
             self.header, text="APbetterMap · 非官方 · 個人非商業使用", bg=theme.BG,
             fg=theme.MUTED_LIGHT, font=f(7.8),
         ).pack(side="right", anchor="s", pady=(0, s(4)))
 
-        self.body = tk.Frame(self, bg="#111820", highlightthickness=0)
+        self.body = tk.Frame(
+            self, bg=theme.BG, highlightbackground=theme.LINE, highlightthickness=1,
+        )
         self.body.pack(fill="both", expand=True, padx=s(24), pady=(0, s(18)))
 
         self.loading = tk.Label(
             self.body,
             text="按一下「載入地圖」開始\n第一次載入會建立地圖快取，可能需要幾秒。",
-            bg="#111820", fg="#A8B7C7", font=f(11), justify="center",
+            bg=theme.BG, fg=theme.MUTED, font=f(11), justify="center",
         )
         self.loading.place(relx=0.5, rely=0.5, anchor="center")
         self.load_button = tk.Button(
@@ -89,6 +93,8 @@ class MapPanel(tk.Frame):
             font=f(9.5, "bold"), padx=s(20), pady=s(8), cursor="hand2",
         )
         self.load_button.place(relx=0.5, y=s(260), anchor="center")
+        self._localize_job = None
+        self._toolbar = None
 
     def start(self) -> None:
         if self._started:
@@ -143,15 +149,159 @@ class MapPanel(tk.Frame):
             finally:
                 map_ui.set_palette = original_palette
             self.window.store.data["theme"] = "starlight"
+            # Replace APbetterMap's dense toolbar/status with the app's own
+            # compact toolbar, and start with the POI sidebar collapsed.
+            try:
+                self.window.top.pack_forget()
+                self.window.status_bar.pack_forget()
+            except (AttributeError, tk.TclError):
+                pass
+            self.window.store.data["collapsed"] = True
+            self.window.layout_sidebar()
+            self._build_toolbar()
             self._localize(self.host)
-            self.after(300, lambda: self._localize(self.host))
+            self._localize_job = self.after(300, self._localize_loop)
+            self.after(300, self._fit_map)
             self.loading.place_forget()
             self.status_var.set("地圖已載入")
+            if hasattr(self, "map_status_var"):
+                self.map_status_var.set("已就緒")
         except Exception as exc:  # noqa: BLE001 - show the map error, keep the app alive
             self._error = str(exc)
             self.status_var.set("地圖載入失敗")
             self.loading.configure(text=f"地圖載入失敗\n{exc}")
             self.loading.place(relx=0.5, rely=0.5, anchor="center")
+
+    def _build_toolbar(self) -> None:
+        if self._toolbar is not None or self.window is None:
+            return
+        if hasattr(self, "header_status"):
+            self.header_status.pack_forget()
+        bar = self._toolbar = tk.Frame(
+            self, bg=theme.CARD, highlightbackground=theme.LINE, highlightthickness=1,
+        )
+        bar.pack(fill="x", padx=s(24), pady=(0, s(8)), before=self.body)
+        inner = tk.Frame(bar, bg=theme.CARD)
+        inner.pack(fill="x", padx=s(10), pady=s(7))
+
+        tk.Label(inner, text="區域", bg=theme.CARD, fg=theme.MUTED, font=f(8.2)).pack(side="left")
+        choices = {"auto": "自動", "xysg": "新芽山谷", "fls": "弗利斯城邦", "xll": "夏露露村"}
+        self.region_var = tk.StringVar(value=choices.get(self.window.choice, "自動"))
+        region = ttk.Combobox(
+            inner, textvariable=self.region_var, values=list(choices.values()),
+            state="readonly", width=10, font=f(8.5),
+        )
+        region.pack(side="left", padx=(s(6), s(12)))
+        reverse = {label: key for key, label in choices.items()}
+        region.bind("<<ComboboxSelected>>", lambda _e: self.window.choose(reverse.get(self.region_var.get(), "auto")))
+
+        self.follow_btn = PillButton(
+            inner, "跟隨中" if self.window.follow else "已暫停跟隨",
+            self._toggle_follow, variant="secondary", height=30, font_size=8.5,
+            parent_bg=theme.CARD,
+        )
+        self.follow_btn.pack(side="left", padx=(0, s(6)))
+        PillButton(
+            inner, "回到位置", self.window.recenter, variant="secondary",
+            height=30, font_size=8.5, parent_bg=theme.CARD,
+        ).pack(side="left", padx=(0, s(6)))
+        self.points_btn = PillButton(
+            inner, "顯示點位", self._toggle_sidebar, variant="secondary",
+            height=30, font_size=8.5, parent_bg=theme.CARD,
+        )
+        self.points_btn.pack(side="left", padx=(0, s(6)))
+        self.kibo_btn = PillButton(
+            inner, "未滿奇波", self._toggle_kibo, variant="secondary",
+            height=30, font_size=8.5, parent_bg=theme.CARD,
+        )
+        self.kibo_btn.pack(side="left", padx=(0, s(6)))
+
+        more = tk.Menu(
+            self, tearoff=0, bg=theme.CARD, fg=theme.INK,
+            activebackground=theme.TEAL_SOFT, activeforeground=theme.INK,
+            relief="flat", bd=1,
+        )
+        more.add_command(label="懸浮小地圖", command=self.window.open_overlay_card)
+        more.add_command(label="畫線", command=self.window.toggle_draw_mode)
+        more.add_separator()
+        more.add_command(label="存檔 / 匯出", command=lambda: self.window.toggle_quick_card("save"))
+        more.add_command(label="快捷鍵", command=lambda: self.window.toggle_quick_card("keys"))
+        more.add_command(label="手機同步", command=self.window.toggle_lan)
+
+        def open_more() -> None:
+            try:
+                x = more_btn.winfo_rootx()
+                y = more_btn.winfo_rooty() + more_btn.winfo_height()
+                more.tk_popup(x, y)
+            finally:
+                more.grab_release()
+
+        more_btn = PillButton(
+            inner, "更多", open_more, variant="secondary", height=30,
+            font_size=8.5, parent_bg=theme.CARD,
+        )
+        more_btn.pack(side="left")
+
+        self.map_status_var = tk.StringVar(value=self.status_var.get())
+        tk.Label(
+            inner, textvariable=self.map_status_var, bg=theme.CARD, fg=theme.MUTED,
+            font=f(8.2),
+        ).pack(side="right")
+        self.window.status.trace_add(
+            "write", lambda *_: self.map_status_var.set(self._to_traditional(self.window.status.get()))
+        )
+
+    def _to_traditional(self, text: str) -> str:
+        try:
+            from opencc import OpenCC
+
+            if not hasattr(self, "_opencc"):
+                self._opencc = OpenCC("s2t")
+            return self._opencc.convert(text)
+        except Exception:
+            return text
+
+    def _toggle_follow(self) -> None:
+        if self.window is None:
+            return
+        self.window.toggle_follow()
+        self.follow_btn.set_text("跟隨中" if self.window.follow else "已暫停跟隨")
+
+    def _toggle_sidebar(self) -> None:
+        if self.window is None:
+            return
+        self.window.toggle_sidebar()
+        self.points_btn.set_text("隱藏點位" if not self.window.store.data.get("collapsed") else "顯示點位")
+
+    def _toggle_kibo(self) -> None:
+        if self.window is None:
+            return
+        self.window.toggle_kibo_filter()
+        self.kibo_btn.set_text("未滿奇波 ✓" if self.window.only_unfinished_kibo.get() else "未滿奇波")
+
+    def _fit_map(self) -> None:
+        if self.window is None:
+            return
+        try:
+            from bsm.mapdata import SIZE
+
+            width = self.window.canvas.winfo_width()
+            if width > 200:
+                target = max(0.08, min(0.22, (width - 36) / SIZE))
+                if target > self.window.zoom:
+                    self.window.zoom = target
+                if self.window.fix is None:
+                    self.window.preview_zoom = max(self.window.preview_zoom or 0, target)
+                self.window.request_draw()
+        except Exception:
+            pass
+
+    def _localize_loop(self) -> None:
+        self._localize_job = None
+        if self.window is None:
+            return
+        self._localize(self.host)
+        self._localize_job = self.after(800, self._localize_loop)
 
     def _localize(self, widget: tk.Misc) -> None:
         """Convert the upstream Simplified UI labels to Traditional."""
@@ -237,6 +387,12 @@ class MapPanel(tk.Frame):
         # the app's root.destroy() would then try to destroy that Tcl command
         # set a second time. Stop the worker/hotkeys and let root.destroy()
         # tear down the embedded widgets once.
+        if self._localize_job is not None:
+            try:
+                self.after_cancel(self._localize_job)
+            except tk.TclError:
+                pass
+            self._localize_job = None
         try:
             if self.worker is not None:
                 self.worker.stop.set()

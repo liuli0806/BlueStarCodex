@@ -1,4 +1,4 @@
-﻿from collections import Counter, deque
+from collections import Counter, deque
 from concurrent.futures import Future
 from itertools import chain
 import logging
@@ -156,7 +156,7 @@ class MapWindow:
             root.geometry("840x650-30+80")
         root.minsize(330, 250)
         root.wm_attributes("-topmost", self.store.data["main_topmost"])
-        top = ttk.Frame(root, padding=(8, 7, 8, 6))
+        top = self.top = ttk.Frame(root, padding=(8, 7, 8, 6))
         top.pack(fill="x")
         self.sidebar_button = Pill(top, self.toggle_sidebar, compact=True)
         self.region_picker = Segmented(top, CHOICES.items(), self.choose, self.choice)
@@ -237,7 +237,7 @@ class MapWindow:
         self.done_feedback.trace_add("write", update_status)
         self.startup_hotkey_hint.trace_add("write", update_status)
         self.migration_notice.trace_add("write", update_status)
-        status_bar = tk.Frame(root, bg=C.STATUS)
+        status_bar = self.status_bar = tk.Frame(root, bg=C.STATUS)
         status_bar.pack(side="bottom", fill="x")
         tk.Frame(status_bar, height=1, bg=C.BORDER).pack(fill="x")
         ttk.Label(status_bar, textvariable=display, padding=(10, 4), style="Status.TLabel").pack(
