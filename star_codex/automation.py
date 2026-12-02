@@ -515,6 +515,8 @@ class ScanEngine:
         raise AutomationError("無法從總圖鑑進入詳細頁；請確認圖鑑頁沒有被遮住。")
 
     def ensure_grid(self) -> Image.Image:
+        if hasattr(self.source, "activate"):
+            self.source.activate()
         img, info = self._capture()
         if isinstance(self.source, MockSource):
             if info.state == "grid":

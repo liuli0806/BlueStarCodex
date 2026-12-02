@@ -42,7 +42,7 @@ _root.withdraw()
 from star_codex.automation import GameSource, ScanEngine, find_game_window
 from star_codex.config import load_settings
 from star_codex.store import CodexStore
-from star_codex.vision import GRID_LEFT, classify_screen, fingerprint_diff, grid_fingerprint
+from star_codex.vision import classify_screen
 
 try:
     settings = load_settings()
@@ -69,20 +69,10 @@ try:
         log("ABORT_NOT_GRID: 請先切到キボ図鑑的圖鑑選擇頁")
         raise SystemExit(3)
 
-    # Rewind to page 1. On page 1 the left arrow is absent and the fingerprint
-    # does not change.
-    for attempt in range(8):
-        before = grid_fingerprint(image)
-        source.click_ratio(*GRID_LEFT)
-        time.sleep(0.35)
-        image = source.capture()
-        if classify_screen(image).state != "grid":
-            log("ABORT_BAD_STATE while rewinding")
-            raise SystemExit(4)
-        changed = fingerprint_diff(before, grid_fingerprint(image))
-        log(f"REWIND {attempt} {changed:.2f}")
-        if changed < 1.0:
-            break
+    # Do not click the left margin on page 1: there is no arrow there, and a
+    # stray click can steal foreground from the game. The batch tells the user
+    # to leave the total codex on page 1.
+    log("PAGE1 assumed; skip rewind click")
 
     store = CodexStore(OUT / "codex.json", data_dir=OUT / "data")
     store.clear()
