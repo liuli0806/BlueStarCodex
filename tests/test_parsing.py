@@ -161,6 +161,20 @@ class StoreTests(unittest.TestCase):
         except OSError:
             pass
 
+    def test_manual_value_survives_ocr_unknown(self):
+        path = Path(__file__).parent / "_test_manual_value.json"
+        store = CodexStore(path)
+        store.clear()
+        store.merge(PetRecord(number="7", name="河狸仔", remaining=2, source="manual"))
+        store.merge(PetRecord(number="7", name="河狸仔", remaining=None, source="auto"))
+        pet = store.get("7")
+        self.assertEqual(pet.remaining, 2)
+        self.assertEqual(pet.source, "manual")
+        try:
+            path.unlink()
+        except OSError:
+            pass
+
     def test_missing_banner_removes_stale_value(self):
         path = Path(__file__).parent / "_test_missing_banner.json"
         store = CodexStore(path)

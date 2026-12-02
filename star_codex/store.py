@@ -94,12 +94,19 @@ class CodexStore:
             self.pets[record.number] = record
             return record
 
-        # Never erase a known result with a failed OCR attempt.
+        # Never erase a known/manual result with a failed OCR attempt.
         if record.remaining is None and old.remaining is not None:
             record.remaining = old.remaining
             record.claimed = old.claimed
             if not record.raw_banner:
                 record.raw_banner = old.raw_banner
+        if old.source == "manual":
+            # The user's correction remains the source of truth; a later OCR
+            # miss may not turn it back into an unknown value.
+            record.source = "manual"
+            record.note = old.note or "手動更新"
+            record.page = record.page or old.page
+            record.slot = record.slot or old.slot
         if not record.name or (old.name and len(old.name) > len(record.name)):
             record.name = old.name or record.name
         if not record.tasks and old.tasks:

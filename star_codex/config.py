@@ -25,6 +25,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "game_title_terms": ["藍色星原", "Azur Promilia", "星臨圖誌"],
     "window_title": "",
     "skip_locked": True,
+    "skip_completed": True,
     "auto_next_page": True,
     "max_pages": 20,
     "state_timeout": 3.2,

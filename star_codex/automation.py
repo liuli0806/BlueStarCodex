@@ -431,6 +431,7 @@ class ScanEngine:
         self.timeout = float(settings.get("state_timeout", 3.2))
         self.language = str(settings.get("ocr_language", "zh-Hant-HK"))
         self.skip_locked = bool(settings.get("skip_locked", True))
+        self.skip_completed = bool(settings.get("skip_completed", True))
         self.fast_mode = bool(settings.get("fast_mode", True))
         self.turbo_mode = bool(settings.get("turbo_mode", False))
         self.poll_interval = 0.08 if self.turbo_mode else (0.10 if self.fast_mode else 0.18)
@@ -664,6 +665,13 @@ class ScanEngine:
                     result.skipped_locked += 1
                     locked_slots.append(slot)
                     continue
+                if self.skip_completed:
+                    expected = self._expected_number(page_no, slot)
+                    existing = self.store.get(expected) if expected else None
+                    if (existing is not None and existing.remaining is not None
+                            and existing.remaining <= 0):
+                        self.log(f"第 {slot} 格 NO.{expected} 已領完，跳過。", "info")
+                        continue
                 detail = None
                 for attempt in range(2):
                     self.check_stop()
@@ -923,11 +931,18 @@ class ScanEngine:
 
         # A missing banner is meaningful: NO.12A has no star-bond bar, so an
         # old value previously misread from "0/10" must not survive the merge.
-        clear_numbers = [
-            record.number for record in records
-            if record.remaining is None and not record.raw_banner
-            and "沒有星結橫幅" in (record.note or "")
-        ]
+        clear_numbers = []
+        for record in records:
+            if record.remaining is not None or record.raw_banner:
+                continue
+            if "沒有星結橫幅" not in (record.note or ""):
+                continue
+            existing = self.store.get(record.number)
+            if existing is not None and existing.source == "manual":
+                # A manual progress update is authoritative; an OCR miss must
+                # not erase it.
+                continue
+            clear_numbers.append(record.number)
         if clear_numbers:
             removed = self.store.remove_numbers(clear_numbers)
             if removed:

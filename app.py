@@ -50,7 +50,7 @@ from star_codex.config import (
     save_settings,
 )
 from star_codex.map_panel import MapPanel
-from star_codex.models import PetRecord, pretty_time
+from star_codex.models import PetRecord, now_iso, pretty_time
 from star_codex.store import CodexStore, number_sort_key
 from star_codex.vision import classify_screen, make_overlay
 from star_codex.wiki import WikiLibrary
@@ -294,6 +294,29 @@ class Inspector:
         self.remain_hint = tk.Label(rb, text="", bg=theme.GOLD_SOFT, fg=theme.GOLD_DARK, font=f(8))
         self.remain_hint.grid(row=0, column=1, rowspan=2, sticky="e", padx=(0, s(12)))
 
+        manual = tk.Frame(self.detail, bg=theme.CARD)
+        manual.pack(fill="x", pady=(s(6), 0))
+        tk.Label(manual, text="手動更新剩餘次數", bg=theme.CARD, fg=theme.MUTED, font=f(8)).pack(side="left")
+        self.manual_pet: PetRecord | None = None
+        self.manual_var = tk.StringVar(value="")
+        self.manual_spin = ttk.Spinbox(
+            manual, from_=0, to=20, width=4, textvariable=self.manual_var,
+            style="Codex.TSpinbox", font=f(8.5),
+        )
+        self.manual_spin.pack(side="left", padx=(s(6), s(4)))
+        PillButton(
+            manual, "儲存", self._save_manual_progress, variant="secondary",
+            height=24, font_size=7.6, parent_bg=theme.CARD, padx=7,
+        ).pack(side="left", padx=(0, s(4)))
+        PillButton(
+            manual, "已領完", lambda: self._save_manual_progress(0), variant="ghost",
+            height=24, font_size=7.6, parent_bg=theme.CARD, padx=7,
+        ).pack(side="left")
+        self.manual_hint = tk.Label(
+            manual, text="0 = 已捕捉滿", bg=theme.CARD, fg=theme.MUTED_LIGHT, font=f(7),
+        )
+        self.manual_hint.pack(side="right")
+
         self.map_title = tk.Label(self.detail, text="捕捉地點 · wiki 地圖", bg=theme.CARD, fg=theme.MUTED, font=f(9, "bold"), anchor="w")
         self.map_title.pack(fill="x", pady=(s(10), s(3)))
         self.map_host = tk.Frame(self.detail, bg=theme.CARD)
@@ -312,6 +335,18 @@ class Inspector:
         )
         self.game_button.pack(fill="x")
 
+    def _save_manual_progress(self, value: int | None = None) -> None:
+        if self.manual_pet is None:
+            return
+        if value is None:
+            try:
+                value = int(self.manual_var.get().strip())
+            except (TypeError, ValueError):
+                self.app.toast("請輸入 0–20 的整數")
+                return
+        value = max(0, min(20, int(value)))
+        self.app.update_manual_progress(self.manual_pet.number, value)
+
     def show_empty(self) -> None:
         self.detail.pack_forget()
         self.empty.pack(fill="both", expand=True)
@@ -325,6 +360,8 @@ class Inspector:
         self.photo = self.app.portrait_for(pet, s(96), radius=s(18))
         self.portrait_label.configure(image=self.photo)
         self.no_label.configure(text=pet.number_label)
+        self.manual_pet = pet
+        self.manual_var.set("" if pet.remaining is None else str(pet.remaining))
         wiki_pet = self.app.wiki.get(pet.number)
         self.name_label.configure(text=self.app.pet_name(pet))
         self.meta_label.configure(text=wiki_pet.meta_text if wiki_pet else "")
@@ -1032,6 +1069,42 @@ class StarCodexApp(tk.Tk):
             self.selected_number = None
             self.inspector.show_empty()
 
+    def update_manual_progress(self, number: str, remaining: int) -> None:
+        """Persist a user correction and protect it from later OCR misses."""
+        remaining = max(0, min(20, int(remaining)))
+        wiki_pet = self.wiki.get(number)
+        ordered = list(self.wiki.ordered_numbers())
+        try:
+            index = ordered.index(str(number))
+        except ValueError:
+            index = -1
+        page = index // 24 + 1 if index >= 0 else 1
+        slot = index % 24 + 1 if index >= 0 else 0
+        old = self.store.get(number)
+        record = PetRecord(
+            number=str(number),
+            name=wiki_pet.name if wiki_pet else (old.name if old else ""),
+            remaining=remaining,
+            claimed=remaining <= 0,
+            tasks=list(old.tasks) if old else [],
+            raw_banner=old.raw_banner if old else "",
+            page=page,
+            slot=slot,
+            portrait=old.portrait if old else "",
+            updated_at=now_iso(),
+            note="手動更新",
+            source="manual",
+        )
+        self.store.merge(record)
+        self.store.save()
+        bridge.export_progress(self.store)
+        try:
+            self.map_panel.refresh_progress()
+        except Exception:
+            pass
+        self.refresh_overview()
+        self.toast(f"NO.{number} 已更新為剩餘 {remaining} 次")
+
     def select_pet(self, number: str) -> None:
         if self.selected_number == number:
             return
@@ -1334,7 +1407,7 @@ class StarCodexApp(tk.Tk):
         self.admin_button.grid(row=4, column=0, sticky="ew", padx=s(16), pady=(0, s(10)))
         self.admin_button.grid_remove()
 
-        action_card = RoundedCard(right, fill=theme.CARD, border=theme.LINE, radius=18, shadow=True, height=s(345))
+        action_card = RoundedCard(right, fill=theme.CARD, border=theme.LINE, radius=18, shadow=True, height=s(370))
         action_card.grid(row=1, column=0, sticky="ew", pady=(0, s(12)))
         ab = action_card.body
         ab.grid_columnconfigure(1, weight=1)
@@ -1374,8 +1447,10 @@ class StarCodexApp(tk.Tk):
         toggle_wrap = tk.Frame(ab, bg=theme.CARD)
         toggle_wrap.grid(row=4, column=0, columnspan=2, sticky="ew", padx=s(16))
         self.skip_locked_var = tk.BooleanVar(value=bool(self.settings.get("skip_locked", True)))
+        self.skip_completed_var = tk.BooleanVar(value=bool(self.settings.get("skip_completed", True)))
         self.auto_next_var = tk.BooleanVar(value=bool(self.settings.get("auto_next_page", True)))
         self._toggle_row(toggle_wrap, "跳過未解鎖", self.skip_locked_var, self._save_scan_settings)
+        self._toggle_row(toggle_wrap, "跳過已領完", self.skip_completed_var, self._save_scan_settings)
         self._toggle_row(toggle_wrap, "自動翻頁", self.auto_next_var, self._save_scan_settings)
         self.scan_single_button = PillButton(
             ab, "掃描目前星寵（單隻）", lambda: self.start_scan("single"), variant="secondary",
@@ -1793,6 +1868,8 @@ class StarCodexApp(tk.Tk):
                     self.settings["turbo_mode"] = bool(self.settings_turbo_var.get())
         if hasattr(self, "skip_locked_var"):
             self.settings["skip_locked"] = bool(self.skip_locked_var.get())
+            if hasattr(self, "skip_completed_var"):
+                self.settings["skip_completed"] = bool(self.skip_completed_var.get())
             self.settings["auto_next_page"] = bool(self.auto_next_var.get())
         save_settings(self.settings)
 
@@ -1809,6 +1886,7 @@ class StarCodexApp(tk.Tk):
 
     def _save_scan_settings(self) -> None:
         self.settings["skip_locked"] = bool(self.skip_locked_var.get())
+        self.settings["skip_completed"] = bool(self.skip_completed_var.get())
         self.settings["auto_next_page"] = bool(self.auto_next_var.get())
         if hasattr(self, "language_var"):
             self.settings["ocr_language"] = self._language_choices.get(
@@ -2050,6 +2128,7 @@ class StarCodexApp(tk.Tk):
         page_no = self._page_number()
         self._current_scan_page = page_no
         self.settings["skip_locked"] = bool(self.skip_locked_var.get())
+        self.settings["skip_completed"] = bool(self.skip_completed_var.get())
         self.settings["auto_next_page"] = bool(self.auto_next_var.get())
         self.scanning = True
         self.map_panel.pause()
