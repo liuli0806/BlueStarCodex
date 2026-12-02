@@ -685,15 +685,26 @@ class ScanEngine:
                         if detail[1].state != "detail":
                             detail = self._wait_state("detail", timeout=min(2.0, self.timeout))
                     else:
-                        detail = self._wait_state("detail", timeout=min(2.6, self.timeout))
+                        detail = self._wait_state("detail", timeout=max(4.2, self.timeout))
                     if detail:
                         break
                     current, current_info = self._capture()
                     if current_info.state == "grid":
                         self.log(f"第 {slot} 格沒有開啟詳情，重試一次。", "warn")
                         continue
-                    self.log(f"第 {slot} 格畫面狀態不明，停止以避免誤點。", "error")
-                    raise AutomationError("點擊星寵後沒有進入詳情頁。請確認遊戲畫面沒有被其他視窗遮住。")
+                    # Black/loading frames are common on the first open. Wait
+                    # once more without clicking again; a second click while
+                    # the detail page is animating can close it or hit a tab.
+                    self.log(f"第 {slot} 格仍是 {current_info.state}，再等待載入。", "warn")
+                    detail = self._wait_state("detail", timeout=max(3.0, self.timeout))
+                    if detail:
+                        break
+                    current, current_info = self._capture()
+                    if current_info.state == "grid":
+                        self.log(f"第 {slot} 格仍未開啟，重試一次。", "warn")
+                        continue
+                    self.log(f"第 {slot} 格無法辨識詳情頁（{current_info.state}），跳過此格。", "warn")
+                    break
 
                 if not detail:
                     result.errors.append(f"第 {slot} 格無法開啟詳情")

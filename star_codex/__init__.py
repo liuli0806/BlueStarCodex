@@ -1,3 +1,3 @@
 """星臨圖鑑助手 core package."""
 
-__version__ = "1.5.3"
+__version__ = "1.5.4"
