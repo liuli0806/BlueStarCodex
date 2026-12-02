@@ -214,8 +214,8 @@ def parse_name(text: str, number: str = "") -> str:
             if suffix and t.startswith(suffix):
                 t = t[1:]
     t = t.lstrip(".,:;·-_|/\\()[] ")
-    # The name is the first run of CJK characters. Allow a middle dot.
-    match = re.search(r"[\u3400-\u9fff][\u3400-\u9fff·・]{0,9}", t)
+    # The name is the first run of CJK/kana characters. Allow a middle dot.
+    match = re.search(r"[\u3400-\u9fff\u3040-\u30ff][\u3400-\u9fff\u3040-\u30ff·・]{0,12}", t)
     if not match:
         return ""
     name = match.group(0).strip("·・")
@@ -229,11 +229,22 @@ def parse_remaining(text: str) -> tuple[int | None, bool]:
     t = normalize(text)
     if not t:
         return None, False
-    if re.search(r"(?:星結)?獎勵已全部領取完畢|已全部領取完畢|全部領取完畢", t):
+    if re.search(
+        r"(?:星結)?獎勵已全部領取完畢|已全部領取完畢|全部領取完畢"
+        r"|(?:星絆|星結)?(?:報酬|ボーナス)?(?:は)?すべて受(?:け)?取(?:り)?(?:済み|完了)"
+        r"|受取済み|受け取り済み",
+        t,
+    ):
         return 0, True
     for pattern in (
         r"(?:還|尚|仍)?可獲得([0-9O]{1,2})(?:次數|次)(?:獎勵)?",
         r"([0-9O]{1,2})次數獎勵",
+        r"残[^0-9]{0,6}([0-9O]{1,2})回",
+        r"(?:残り|のこり)(?:あと)?([0-9O]{1,2})回",
+        r"(?:あと|残り)([0-9O]{1,2})回",
+        r"([0-9O]{1,2})回(?:残り|あと)",
+        r"残り(?:回数)?[：:]?([0-9O]{1,2})",
+        r"([0-9O]{1,2})回(?:数)?(?:の)?(?:報酬|ボーナス)?",
     ):
         m = re.search(pattern, t)
         if m:
@@ -252,7 +263,8 @@ def extract_banner(lines: Iterable[OcrLine]) -> str:
     picked: list[str] = []
     for line in lines:
         text = normalize(line.text)
-        if "星結" in text or "次數" in text or "領取完畢" in text:
+        if ("星結" in text or "次數" in text or "領取完畢" in text
+                or "星絆" in text or "残" in text or "受取" in text):
             picked.append(text)
     return " · ".join(picked)[:180]
 

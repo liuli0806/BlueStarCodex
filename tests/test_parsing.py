@@ -42,6 +42,11 @@ class ParsingTests(unittest.TestCase):
         self.assertEqual(parse_remaining("星結獎勵已全部領取完畢"), (0, True))
         self.assertEqual(parse_remaining("星結成功可獲得 X50"), (None, False))
         self.assertEqual(parse_remaining("還可獲得 3 次數獎勵"), (3, False))
+        # Japanese client (AzurPromiliaJP) banner variants.
+        self.assertEqual(parse_remaining("星絆成功ボーナス X50 残りあと4回"), (4, False))
+        self.assertEqual(parse_remaining("星絆成功朮一久,残D4回"), (4, False))
+        self.assertEqual(parse_remaining("星絆成功ボーナス 残り4回"), (4, False))
+        self.assertEqual(parse_remaining("すべて受け取り済み"), (0, True))
 
     def test_tasks(self):
         lines = [

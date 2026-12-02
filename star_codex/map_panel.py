@@ -52,20 +52,26 @@ class MapPanel(tk.Frame):
         self._error: str | None = None
 
         self.header = tk.Frame(self, bg=theme.BG)
-        self.header.pack(fill="x", padx=s(24), pady=(s(18), s(8)))
+        self.header.pack(fill="x", padx=s(24), pady=(s(14), s(8)))
+        title_wrap = tk.Frame(self.header, bg=theme.BG)
+        title_wrap.pack(side="left", anchor="w")
         tk.Label(
-            self.header, text="即時地圖", bg=theme.BG, fg=theme.INK,
-            font=f(17, "bold"),
-        ).pack(side="left")
+            title_wrap, text="即時地圖", bg=theme.BG, fg=theme.INK,
+            font=f(23, "bold"),
+        ).pack(anchor="w")
+        tk.Label(
+            title_wrap, text="即時定位、互動點位、路線與掃圖；星結掃描時會自動暫停。",
+            bg=theme.BG, fg=theme.MUTED, font=f(9.5),
+        ).pack(anchor="w", pady=(s(2), 0))
         self.status_var = tk.StringVar(value="尚未啟動")
         tk.Label(
             self.header, textvariable=self.status_var, bg=theme.BG, fg=theme.MUTED,
             font=f(8.5),
-        ).pack(side="left", padx=(s(12), 0))
+        ).pack(side="left", padx=(s(16), 0), anchor="s", pady=(0, s(4)))
         tk.Label(
             self.header, text="APbetterMap · 非官方 · 個人非商業使用", bg=theme.BG,
             fg=theme.MUTED_LIGHT, font=f(7.8),
-        ).pack(side="right")
+        ).pack(side="right", anchor="s", pady=(0, s(4)))
 
         self.body = tk.Frame(self, bg="#111820", highlightthickness=0)
         self.body.pack(fill="both", expand=True, padx=s(24), pady=(0, s(18)))
@@ -100,7 +106,7 @@ class MapPanel(tk.Frame):
             if str(VENDOR) not in sys.path:
                 sys.path.insert(0, str(VENDOR))
 
-            from bsm import star_sync
+            from bsm import star_sync, ui as map_ui
             from bsm.config import load
             from bsm.hotkey import GlobalHotkey
             from bsm.ui import MapWindow
@@ -127,10 +133,18 @@ class MapPanel(tk.Frame):
             self._thread.start()
             self.hotkey = GlobalHotkey()
             self.done_hotkey = GlobalHotkey(binding_id=2)
-            self.window = MapWindow(
-                self.host, settings, self.worker, lambda maps: None,
-                self.hotkey, self.done_hotkey,
-            )
+            original_palette = map_ui.set_palette
+            map_ui.set_palette = lambda _name: original_palette("starlight")
+            try:
+                self.window = MapWindow(
+                    self.host, settings, self.worker, lambda maps: None,
+                    self.hotkey, self.done_hotkey,
+                )
+            finally:
+                map_ui.set_palette = original_palette
+            self.window.store.data["theme"] = "starlight"
+            self._localize(self.host)
+            self.after(300, lambda: self._localize(self.host))
             self.loading.place_forget()
             self.status_var.set("地圖已載入")
         except Exception as exc:  # noqa: BLE001 - show the map error, keep the app alive
@@ -138,6 +152,75 @@ class MapPanel(tk.Frame):
             self.status_var.set("地圖載入失敗")
             self.loading.configure(text=f"地圖載入失敗\n{exc}")
             self.loading.place(relx=0.5, rely=0.5, anchor="center")
+
+    def _localize(self, widget: tk.Misc) -> None:
+        """Convert the upstream Simplified UI labels to Traditional."""
+        try:
+            from opencc import OpenCC
+
+            converter = OpenCC("s2t")
+        except Exception:
+            return
+
+        def visit(item: tk.Misc) -> None:
+            try:
+                text = item.cget("text")
+            except (tk.TclError, TypeError):
+                text = None
+            if isinstance(text, str) and text.strip():
+                try:
+                    item.configure(text=converter.convert(text))
+                except tk.TclError:
+                    pass
+            try:
+                variable = item.cget("textvariable")
+            except (tk.TclError, TypeError):
+                variable = ""
+            if variable:
+                try:
+                    value = item.getvar(variable)
+                    if isinstance(value, str) and value:
+                        item.setvar(variable, converter.convert(value))
+                except (tk.TclError, TypeError):
+                    pass
+            # APbetterMap's custom Canvas controls cache their labels in
+            # Python attributes; convert those too or paint() will restore
+            # Simplified text on the next hover/resize.
+            for attr in ("label", "text"):
+                value = getattr(item, attr, None)
+                if isinstance(value, str) and value:
+                    setattr(item, attr, converter.convert(value))
+            if item.winfo_class() == "Canvas":
+                for canvas_item in item.find_all():
+                    try:
+                        text = item.itemcget(canvas_item, "text")
+                    except tk.TclError:
+                        continue
+                    if text:
+                        try:
+                            item.itemconfigure(canvas_item, text=converter.convert(text))
+                        except tk.TclError:
+                            pass
+                paint = getattr(item, "paint", None)
+                if callable(paint):
+                    try:
+                        paint()
+                    except tk.TclError:
+                        pass
+            rows = getattr(item, "rows", None)
+            if rows and hasattr(item, "set_rows"):
+                try:
+                    from dataclasses import replace
+                    item.set_rows(
+                        tuple(replace(row, label=converter.convert(row.label)) for row in rows),
+                        getattr(item, "selected", None),
+                    )
+                except (tk.TclError, TypeError):
+                    pass
+            for child in item.winfo_children():
+                visit(child)
+
+        visit(widget)
 
     def pause(self) -> None:
         if self.worker is not None:

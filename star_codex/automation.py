@@ -151,17 +151,26 @@ def list_windows() -> list[WindowInfo]:
 def find_game_window(settings: dict[str, Any]) -> WindowInfo | None:
     windows = list_windows()
     process = str(settings.get("game_process", "AzurPromilia.exe")).lower()
+    process_stem = Path(process).stem if process else ""
     terms = [str(t).lower() for t in settings.get("game_title_terms", []) if str(t).strip()]
     candidates: list[WindowInfo] = []
+    title_candidates: list[WindowInfo] = []
     for window in windows:
-        if process and window.exe.lower() == process:
+        exe_stem = Path(window.exe).stem.lower()
+        if process and (window.exe.lower() == process or exe_stem.startswith(process_stem)):
             candidates.append(window)
         elif any(term in window.title.lower() for term in terms):
-            candidates.append(window)
-    if not candidates:
+            # The assistant's own Tk window also contains "藍色星原"; never
+            # fall back to DeepSeek Harness when the game is not running.
+            if window.exe.lower() not in {"deepseek harness.exe", "python.exe", "pythonw.exe"}:
+                title_candidates.append(window)
+    if candidates:
+        candidates.sort(key=lambda w: (not w.minimized, w.width * w.height), reverse=True)
+        return candidates[0]
+    if not title_candidates:
         return None
-    candidates.sort(key=lambda w: (not w.minimized, w.width * w.height), reverse=True)
-    return candidates[0]
+    title_candidates.sort(key=lambda w: (not w.minimized, w.width * w.height), reverse=True)
+    return title_candidates[0]
 
 
 def hwnd_client_rect(hwnd: int) -> tuple[int, int, int, int]:
@@ -506,7 +515,7 @@ class ScanEngine:
         banner_text = extract_banner(lines)
         note = ""
         if remaining is None:
-            has_banner = any(marker in text for marker in ("星結", "次數", "領取完畢"))
+            has_banner = any(marker in text for marker in ("星結", "星絆", "次數", "領取完畢", "残", "受取"))
             note = "未能辨識星結次數" if has_banner else "此頁沒有星結橫幅（可能尚未開放或不適用）"
         record = PetRecord(
             number=number,
@@ -684,7 +693,7 @@ class ScanEngine:
                 continue
             name = self.wiki.name(number) or parse_name(text, number)
             remaining, claimed = parse_remaining(text)
-            has_banner = any(marker in text for marker in ("星結", "次數", "領取完畢"))
+            has_banner = any(marker in text for marker in ("星結", "星絆", "次數", "領取完畢", "残", "受取"))
             note = ""
             if remaining is None:
                 note = "未能辨識星結次數，已保留上一次結果" if has_banner else "此頁沒有星結橫幅（可能尚未開放或不適用）"

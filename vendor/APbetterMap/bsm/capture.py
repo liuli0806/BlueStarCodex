@@ -1,4 +1,4 @@
-﻿"""游戏窗口定位与只读抓屏。"""
+"""游戏窗口定位与只读抓屏。"""
 from contextlib import contextmanager
 import ctypes as c
 from ctypes import wintypes as w
@@ -117,7 +117,10 @@ def find_game():
                 try:
                     size = w.DWORD(len(path))
                     if process_image(handle, 0, path, c.byref(size)):
-                        game = PureWindowsPath(path.value).name.casefold() == "azurpromilia.exe"
+                        name = PureWindowsPath(path.value).name.casefold()
+                        # Global, JP, TW and other regional clients use
+                        # AzurPromiliaJP.exe / AzurPromiliaTW.exe etc.
+                        game = name.startswith("azurpromilia") and name.endswith(".exe")
                 finally:
                     close_handle(handle)
             checked[pid.value] = game

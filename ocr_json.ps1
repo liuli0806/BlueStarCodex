@@ -26,7 +26,7 @@ function Await($WinRtTask, $ResultType) {
 
 $engine = $null
 $tried = @()
-foreach ($candidate in @($Language, 'zh-Hant-HK', 'zh-Hant-TW', 'zh-Hans-CN', 'en-US')) {
+foreach ($candidate in @($Language, 'zh-Hant-HK', 'zh-Hant-TW', 'zh-Hans-CN', 'ja-JP', 'en-US')) {
     if ([string]::IsNullOrWhiteSpace($candidate) -or $tried -contains $candidate) { continue }
     $tried += $candidate
     try {
@@ -42,7 +42,7 @@ foreach ($candidate in @($Language, 'zh-Hant-HK', 'zh-Hant-TW', 'zh-Hans-CN', 'e
         break
     }
 }
-if ($null -eq $engine) { throw "No OCR engine for $Language (also tried zh-Hant-TW, zh-Hans-CN, en-US)" }
+if ($null -eq $engine) { throw "No OCR engine for $Language (also tried zh-Hant-TW, zh-Hans-CN, ja-JP, en-US)" }
 
 $paths = Get-Content -LiteralPath $PathFile -Raw -Encoding UTF8 | ConvertFrom-Json
 $all = @()
