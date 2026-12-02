@@ -149,6 +149,14 @@ class MapPanel(tk.Frame):
             finally:
                 map_ui.set_palette = original_palette
             self.window.store.data["theme"] = "starlight"
+            # Status updates are frequent; convert at the source so the user
+            # never sees a Simplified flash before the periodic localize pass.
+            original_status_set = self.window.status.set
+
+            def traditional_status(value: Any) -> None:
+                original_status_set(self._to_traditional(str(value)))
+
+            self.window.status.set = traditional_status
             # Replace APbetterMap's dense toolbar/status with the app's own
             # compact toolbar, and start with the POI sidebar collapsed.
             try:
