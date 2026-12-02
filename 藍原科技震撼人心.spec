@@ -15,7 +15,12 @@ hiddenimports += collect_submodules("bsm")
 datas = [
     ("assets", "assets"),
     ("ocr_json.ps1", "."),
-    ("_build/vendor_src/APbetterMap", "vendor/APbetterMap"),
+    # Package the CURRENT APbetterMap runtime. The old _build/vendor_src
+    # copy was stale and caused source-vs-packaged behavior differences.
+    ("vendor/APbetterMap/bsm", "vendor/APbetterMap/bsm"),
+    ("vendor/APbetterMap/assets", "vendor/APbetterMap/assets"),
+    ("vendor/APbetterMap/app.py", "vendor/APbetterMap"),
+    ("vendor/APbetterMap/README.md", "vendor/APbetterMap"),
 ]
 datas += collect_data_files("opencc")
 
