@@ -878,6 +878,18 @@ class ScanEngine:
                     record.raw_banner = extract_banner(banner_lines) or extract_banner(panel_lines)
                     self.log(f"重試成功：NO.{record.number} 剩餘 {remaining} 次。", "ok")
 
+        # A missing banner is meaningful: NO.12A has no star-bond bar, so an
+        # old value previously misread from "0/10" must not survive the merge.
+        clear_numbers = [
+            record.number for record in records
+            if record.remaining is None and not record.raw_banner
+            and "沒有星結橫幅" in (record.note or "")
+        ]
+        if clear_numbers:
+            removed = self.store.remove_numbers(clear_numbers)
+            if removed:
+                self.log(f"清除 {len(removed)} 筆沒有星結橫幅的舊數值。", "warn")
+
         self.store.merge_many(records)
         self.scanned_count += len(records)
         return records

@@ -116,6 +116,16 @@ class CodexStore:
         self.pets[record.number] = record
         return record
 
+    def remove_numbers(self, numbers: Iterable[str]) -> list[PetRecord]:
+        removed: list[PetRecord] = []
+        for number in numbers:
+            pet = self.pets.pop(str(number), None)
+            if pet is not None:
+                removed.append(pet)
+        if removed:
+            self.save()
+        return removed
+
     def remove_slots(self, page: int, slots: Iterable[int]) -> list[PetRecord]:
         """Remove stale records for slots that the latest scan proved locked."""
         wanted = set(int(s) for s in slots)

@@ -141,6 +141,19 @@ class StoreTests(unittest.TestCase):
         except OSError:
             pass
 
+    def test_missing_banner_removes_stale_value(self):
+        path = Path(__file__).parent / "_test_missing_banner.json"
+        store = CodexStore(path)
+        store.clear()
+        store.merge(PetRecord(number="12A", name="苗雞", remaining=10, page=1, slot=13))
+        removed = store.remove_numbers(["12A"])
+        self.assertEqual([pet.number for pet in removed], ["12A"])
+        self.assertIsNone(store.get("12A"))
+        try:
+            path.unlink()
+        except OSError:
+            pass
+
     def test_locked_slot_removes_stale_record(self):
         path = Path(__file__).parent / "_test_locked_slot.json"
         store = CodexStore(path)
