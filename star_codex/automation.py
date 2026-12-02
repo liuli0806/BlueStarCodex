@@ -699,8 +699,31 @@ class ScanEngine:
                 # Let the detail panel finish its short fade-in before OCR crops.
                 self.sleep(self.detail_settle)
                 detail_img = self.source.capture()
-                if classify_screen(detail_img).state != "detail":
-                    raise AutomationError("星寵詳情頁在讀取時消失了，請重試。")
+                detail_state = classify_screen(detail_img).state
+                if detail_state != "detail":
+                    # A few cards (especially the last slot of a page) can
+                    # open and immediately dismiss their detail view. Re-open
+                    # once or twice; never let one slot kill the whole scan.
+                    for retry in range(2):
+                        self.log(f"第 {slot} 格詳細頁消失，重新開啟（{retry + 1}/2）。", "warn")
+                        self.source.click_ratio(rx, ry)
+                        again = self._wait_state("detail", timeout=min(2.0, self.timeout))
+                        if not again:
+                            continue
+                        self.sleep(self.detail_settle)
+                        candidate = self.source.capture()
+                        if classify_screen(candidate).state == "detail":
+                            detail_img = candidate
+                            detail_state = "detail"
+                            break
+                    if detail_state != "detail":
+                        self.log(f"第 {slot} 格詳細頁持續消失，跳過此格。", "error")
+                        result.errors.append(f"第 {slot} 格詳細頁消失")
+                        try:
+                            self.ensure_grid()
+                        except AutomationError:
+                            raise
+                        continue
                 if slot == 1 or slot % 4 == 0:
                     preview = make_overlay(detail_img, classify_screen(detail_img))
                     preview.thumbnail((1280, 720), Image.LANCZOS)
