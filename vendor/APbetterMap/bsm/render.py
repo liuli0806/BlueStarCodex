@@ -34,6 +34,26 @@ def viewport_image(data, center, zoom, width, height):
     return Image.fromarray(cv2.cvtColor(scaled, cv2.COLOR_BGR2RGB)), round((x1-left)*z), round((y1-top)*z)
 
 
+def layer_viewport(image, center, zoom, width, height, source_size=SIZE):
+    """Crop an RGBA world layer (2048px preview of SIZE world) to viewport."""
+    scale = image.width / source_size
+    if scale <= 0:
+        return None
+    left = center[0] - width / (2 * zoom)
+    top = center[1] - height / (2 * zoom)
+    x1 = max(0, math.floor(left * scale))
+    y1 = max(0, math.floor(top * scale))
+    x2 = min(image.width, math.ceil((left + width / zoom) * scale))
+    y2 = min(image.height, math.ceil((top + height / zoom) * scale))
+    if x2 <= x1 or y2 <= y1:
+        return None
+    crop = image.crop((x1, y1, x2, y2))
+    size = (max(1, round((x2 - x1) / scale * zoom)),
+            max(1, round((y2 - y1) / scale * zoom)))
+    crop = crop.resize(size, Image.Resampling.LANCZOS)
+    return crop, round((x1 / scale - left) * zoom), round((y1 / scale - top) * zoom)
+
+
 def screen_point(x, y, center, zoom, width, height):
     return width/2+(x-center[0])*zoom, height/2+(y-center[1])*zoom
 

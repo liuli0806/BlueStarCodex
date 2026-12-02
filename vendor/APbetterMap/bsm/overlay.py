@@ -105,6 +105,7 @@ class OverlayWindow:
         self.lines = lambda region: ()  # 玩家画的线（由主窗口提供）
         self.coverage = lambda region: (None, None)
         self.pin_provider = None
+        self.route_provider = None
         self.state_provider = lambda: None
         self.hwnd = self.window = self.rect = self.client = self.drag = None
         self.failed = False
@@ -431,6 +432,12 @@ class OverlayWindow:
                     image, x, y = crop
                     tint_image(image, cells, center, zoom, width, height, (x, y), C.EXPLORED)
                     self.base.paste(image, (x, y))
+            route_provider = getattr(self, "route_provider", None)
+            if callable(route_provider):
+                route = route_provider(region, center, zoom, width, height)
+                if route:
+                    route_image, route_x, route_y = route
+                    self.base.alpha_composite(route_image, (route_x, route_y))
             draw_lines(self.base, self.lines(region), center, zoom, width, height)
             points, done = pins(region, center, zoom, width, height)
             for p in points:

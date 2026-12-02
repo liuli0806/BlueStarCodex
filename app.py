@@ -1151,6 +1151,9 @@ class StarCodexApp(tk.Tk):
     # update download
     # ------------------------------------------------------------------
     def check_updates(self) -> None:
+        if self.scanning:
+            self.toast("掃描進行中，請先停止掃描再更新")
+            return
         if self._update_busy:
             self.toast("更新檢查／下載進行中")
             return
@@ -1231,6 +1234,25 @@ class StarCodexApp(tk.Tk):
     def _on_update_downloaded(self, path: Path) -> None:
         self._update_busy = False
         self.update_status_var.set("更新已下載")
+        if getattr(sys, "frozen", False) and not self.scanning:
+            if messagebox.askyesno(
+                "更新下載完成",
+                f"已下載：{path.name}\n\n"
+                "要立即關閉助手、安裝更新並自動重啟嗎？\n"
+                "data/ 會保留，不會覆蓋你的掃描紀錄。",
+                parent=self,
+            ):
+                try:
+                    updater.launch_installer(
+                        path,
+                        Path(sys.executable).resolve().parent,
+                        Path(sys.executable).resolve(),
+                        os.getpid(),
+                    )
+                    self._on_close()
+                    return
+                except Exception as exc:  # noqa: BLE001
+                    messagebox.showerror("無法啟動更新", str(exc), parent=self)
         try:
             os.startfile(updater.UPDATE_DIR)
         except OSError:

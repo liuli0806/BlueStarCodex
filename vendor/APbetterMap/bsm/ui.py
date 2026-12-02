@@ -1,16 +1,23 @@
 from collections import Counter, deque
 from concurrent.futures import Future
 from itertools import chain
+import json
 import logging
 import math
+from pathlib import Path
 from queue import Empty
+import sys
 from threading import Thread
 from time import perf_counter, time
 import tkinter as tk
 from tkinter import ttk
+import uuid
 import webbrowser
 
-from PIL import ImageTk
+from PIL import Image, ImageTk
+
+ASSET_ROOT = (Path(sys.executable).resolve().parent if getattr(sys, "frozen", False)
+              else Path(__file__).resolve().parents[3])
 
 from .capture import (ancestor, foreground, is_window, mouse_down, set_foreground, show_window,
                       suppress_startup_activation)
@@ -18,12 +25,12 @@ from .config import save
 from .explore import (MAX_SCAN_METERS, MIN_SCAN_METERS, SAVE_DELAY, SCAN_METERS_STEP,
                       playable_mask, scan_radius, tint_image)
 from .hotkey import GlobalHotkey, event_hotkey, hotkey_hint
-from .mapdata import clear_tiles, REGIONS, SIZE
+from .mapdata import clear_tiles, REGIONS, ROOT, SIZE
 from . import migrate
 from .overlay import OverlayWindow, WARNING
 from .poi import CATEGORIES, FALLBACK, Point, enabled
-from .render import (METERS_PER_PIXEL, pin, player_marker, portrait_pin, scale_pill,
-                     screen_point, viewport_image)
+from .render import (METERS_PER_PIXEL, layer_viewport, pin, player_marker, portrait_pin,
+                     scale_pill, screen_point, viewport_image)
 from .star_sync import StarProgress
 from .store import DRAW_COLORS, MAX_STROKES, ROUTE_LIMIT_NOTICE, UserStore, overlay_defaults
 from .drawing import new_stroke
@@ -31,6 +38,26 @@ from .theme import C, apply_theme, dark_title, recolor, set_noactivate, set_pale
 from . import widgets
 from .widgets import (DarkList, Pill, Row, SearchField, Segmented, StatusChip, layer_groups, rounded,
                       rounded_coords)
+
+ROUTE_OPTIONS = {
+    "fls": [
+        ("", "關閉"),
+        ("fls_route1_full", "掃圖路線"),
+        ("fls_route2_minimal", "極簡掃圖路線"),
+    ],
+    "xysg": [
+        ("", "關閉"),
+        ("xysg_route1_full", "掃圖路線"),
+        ("xysg_route2_minimal", "極簡掃圖路線"),
+        ("xysg_route3_moth", "幻蝶影蝠定向"),
+    ],
+}
+
+
+def route_default(region):
+    options = ROUTE_OPTIONS.get(region, [])
+    return options[1][0] if len(options) > 1 else ""
+
 
 CHOICES = {"auto": "自动", **REGIONS}
 TRAIL_COLORS = ("#5B4A35", "#7D6440", "#A2814B", "#C9A15A", "#EBC57A")
@@ -85,6 +112,12 @@ class MapWindow:
         self.only_unfinished_kibo = tk.BooleanVar(
             value=bool(self.store.data.get("only_unfinished_kibo", False))
         )
+        saved_routes = self.store.data.get("route_choice", {})
+        self.route_choice = tk.StringVar(
+            value=saved_routes.get("xysg", route_default("xysg"))
+            if isinstance(saved_routes, dict) else route_default("xysg")
+        )
+        self._route_images = {}
         self.migration_search = self.migration_card = self.migration_notice_timer = None
         self.migration_manual = False
         self.explore_previous = None
@@ -102,6 +135,7 @@ class MapWindow:
         self.overlay.coverage = self.visible_coverage
         self.overlay.pin_provider = self.overlay_pin
         self.overlay.state_provider = self.overlay_state_key
+        self.overlay.route_provider = self.overlay_route_layer
         self.overlay_snapshot = (None, None, None)
         self.overlay_revision = 0
         self.draw_mode = None          # None / "pen" / "eraser"：画线模式
@@ -458,6 +492,91 @@ class MapWindow:
     def overlay_pin(self, point, done=False):
         """PIL pin for the separate overlay canvas."""
         return self._pin_pil(point, done)
+
+    def route_options(self):
+        return ROUTE_OPTIONS.get(self.region, [("", "關閉")])
+
+    def route_label(self):
+        key = self.route_choice.get()
+        return next((label for value, label in self.route_options() if value == key), "關閉")
+
+    def set_route_choice(self, key, save=True):
+        valid = {value for value, _ in self.route_options()}
+        if key not in valid:
+            key = route_default(self.region)
+        self.route_choice.set(key)
+        if save:
+            saved = self.store.data.setdefault("route_choice", {})
+            saved[self.region] = key
+            self.schedule_save()
+        self._route_images.pop(self.region, None)
+        self.overlay_revision += 1
+        self.request_draw()
+
+    def route_image(self):
+        key = self.route_choice.get()
+        if not key:
+            return None
+        region = self.region
+        image = self._route_images.get(region)
+        if image is None:
+            path = ASSET_ROOT / "assets" / "routes" / f"{key}.png"
+            if not path.exists():
+                return None
+            try:
+                image = Image.open(path).convert("RGBA")
+            except OSError:
+                return None
+            self._route_images[region] = image
+        return image
+
+    def overlay_route_layer(self, region, center, zoom, width, height):
+        image = self.route_image()
+        if image is None:
+            return None
+        return layer_viewport(image, center, zoom, width, height)
+
+    def toggle_route(self):
+        self.set_route_choice("" if self.route_choice.get() else route_default(self.region))
+
+    def export_drawings(self, path):
+        payload = {
+            "format": "BlueStarCodexRouteFile",
+            "version": 1,
+            "regions": {
+                region: strokes for region, strokes in self.store.data["drawings"].items()
+                if strokes
+            },
+        }
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(payload, handle, ensure_ascii=False, indent=2)
+
+    def import_drawings(self, path):
+        with open(path, encoding="utf-8") as handle:
+            payload = json.load(handle)
+        regions = payload.get("regions") if isinstance(payload, dict) else None
+        if not isinstance(regions, dict):
+            raise ValueError("不是有效的路線檔")
+        cleaned = {}
+        for region, strokes in regions.items():
+            if region not in REGIONS or not isinstance(strokes, list):
+                continue
+            valid = []
+            for stroke in strokes:
+                if not isinstance(stroke, dict) or not isinstance(stroke.get("points"), list):
+                    continue
+                points = [p for p in stroke["points"] if isinstance(p, (list, tuple)) and len(p) == 2]
+                if len(points) < 2:
+                    continue
+                valid.append({
+                    "id": str(stroke.get("id") or uuid.uuid4().hex),
+                    "color": stroke.get("color") if stroke.get("color") in DRAW_COLORS else DRAW_COLORS[0],
+                    "points": [[round(float(x), 1), round(float(y), 1)] for x, y in points],
+                })
+            cleaned[region] = valid
+        self.store.data["drawings"] = cleaned
+        self.drawings_changed()
+        self.request_draw()
 
     def overlay_state_key(self):
         return (
@@ -1295,6 +1414,11 @@ class MapWindow:
             self.cancel_marker()
             self.select_point(None)
             self.refresh_extras()
+            saved = self.store.data.get("route_choice", {})
+            self.route_choice.set(
+                saved.get(region, route_default(region))
+                if isinstance(saved, dict) else route_default(region)
+            )
 
     # 夏露露村是建筑密集的小村子，同样缩放下显得太小；第一次进入时默认放大一些。
     REGION_ZOOM_FACTOR = {"xll": 2.0}
@@ -2261,6 +2385,14 @@ class MapWindow:
         if visible:
             image, x, y = visible
             tint_image(image, cells, self.center, zoom, width+margin*2, height+margin*2, (x, y), C.EXPLORED)
+            route = self.route_image()
+            if route is not None:
+                layer = layer_viewport(route, self.center, zoom, width+margin*2, height+margin*2)
+                if layer:
+                    layer_image, layer_x, layer_y = layer
+                    image = image.convert("RGBA")
+                    image.alpha_composite(layer_image, (layer_x, layer_y))
+                    image = image.convert("RGB")
             self.map_photo = ImageTk.PhotoImage(image, master=self.root)
             c.itemconfigure(self.map_item, image=self.map_photo)
             c.coords(self.map_item, x-margin, y-margin)

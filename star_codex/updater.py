@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import time
 import urllib.error
 import urllib.request
@@ -154,3 +155,42 @@ def download_release(
         target.unlink()
     os.replace(part, target)
     return target
+
+
+def launch_installer(zip_path: Path, app_dir: Path, exe_path: Path, pid: int) -> Path:
+    """Run a detached PowerShell helper that replaces the app after it exits.
+
+    The helper lives outside the app folder, waits for this process, extracts
+    the release zip, preserves ``data/``, and starts the new EXE.
+    """
+    script = UPDATE_DIR / "install_update.ps1"
+    script.parent.mkdir(parents=True, exist_ok=True)
+    q = lambda value: str(value).replace("'", "''")
+    content = f"""$ErrorActionPreference = 'Stop'
+$log = Join-Path '{q(UPDATE_DIR)}' 'update.log'
+try {{
+    Wait-Process -Id {int(pid)} -Timeout 90 -ErrorAction SilentlyContinue
+    $stage = Join-Path $env:TEMP 'BlueStarCodex_update_stage'
+    if (Test-Path -LiteralPath $stage) {{ Remove-Item -LiteralPath $stage -Recurse -Force }}
+    New-Item -ItemType Directory -Force -Path $stage | Out-Null
+    Expand-Archive -LiteralPath '{q(zip_path)}' -DestinationPath $stage -Force
+    $root = Join-Path $stage 'BlueStarCodex'
+    Get-ChildItem -LiteralPath $root -Force | Where-Object {{ $_.Name -ne 'data' }} | ForEach-Object {{
+        Copy-Item -LiteralPath $_.FullName -Destination '{q(app_dir)}' -Recurse -Force
+    }}
+    Add-Content -LiteralPath $log -Value ("Updated " + (Get-Date).ToString('s'))
+    Start-Process -FilePath '{q(exe_path)}' -WorkingDirectory '{q(app_dir)}'
+}} catch {{
+    Add-Content -LiteralPath $log -Value ("FAILED: " + $_.Exception.Message)
+    Start-Process -FilePath '{q(exe_path)}' -WorkingDirectory '{q(app_dir)}'
+}}
+"""
+    script.write_text(content, encoding="utf-8")
+    flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    subprocess.Popen(
+        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script)],
+        cwd=str(UPDATE_DIR),
+        creationflags=flags,
+        close_fds=True,
+    )
+    return script

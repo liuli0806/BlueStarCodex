@@ -12,7 +12,7 @@ import sys
 import threading
 import tkinter as tk
 from pathlib import Path
-from tkinter import ttk
+from tkinter import filedialog, messagebox, ttk
 from typing import Any, Callable
 
 from . import theme
@@ -251,6 +251,11 @@ class MapPanel(tk.Frame):
             height=30, font_size=8.5, parent_bg=theme.CARD,
         )
         self.kibo_btn.pack(side="left", padx=(0, s(6)))
+        self.route_btn = PillButton(
+            inner, f"路線：{self.window.route_label()}", self._open_route_menu,
+            variant="secondary", height=30, font_size=8.5, parent_bg=theme.CARD,
+        )
+        self.route_btn.pack(side="left", padx=(0, s(6)))
 
         more = tk.Menu(
             self, tearoff=0, bg=theme.CARD, fg=theme.INK,
@@ -259,6 +264,9 @@ class MapPanel(tk.Frame):
         )
         more.add_command(label="懸浮小地圖", command=self.window.open_overlay_card)
         more.add_command(label="畫線", command=self.window.toggle_draw_mode)
+        more.add_command(label="顯示／隱藏預設路線", command=self.window.toggle_route)
+        more.add_command(label="匯出繪製路線", command=self._export_routes)
+        more.add_command(label="匯入繪製路線", command=self._import_routes)
         more.add_separator()
         more.add_command(label="存檔 / 匯出", command=lambda: self.window.toggle_quick_card("save"))
         more.add_command(label="快捷鍵", command=lambda: self.window.toggle_quick_card("keys"))
@@ -308,6 +316,66 @@ class MapPanel(tk.Frame):
             return
         self.window.toggle_sidebar()
         self.points_btn.set_text("隱藏點位" if not self.window.store.data.get("collapsed") else "顯示點位")
+
+    def _open_route_menu(self) -> None:
+        if self.window is None:
+            return
+        menu = tk.Menu(
+            self, tearoff=0, bg=theme.CARD, fg=theme.INK,
+            activebackground=theme.TEAL_SOFT, activeforeground=theme.INK,
+        )
+        for key, label in self.window.route_options():
+            menu.add_command(
+                label=("✓ " if key == self.window.route_choice.get() else "   ") + label,
+                command=lambda value=key: self._choose_route(value),
+            )
+        try:
+            x = self.route_btn.winfo_rootx()
+            y = self.route_btn.winfo_rooty() + self.route_btn.winfo_height()
+            menu.tk_popup(x, y)
+        finally:
+            menu.grab_release()
+
+    def _choose_route(self, key: str) -> None:
+        if self.window is None:
+            return
+        self.window.set_route_choice(key)
+        self.route_btn.set_text(f"路線：{self.window.route_label()}")
+
+    def _export_routes(self) -> None:
+        if self.window is None:
+            return
+        path = filedialog.asksaveasfilename(
+            parent=self, title="匯出繪製路線", defaultextension=".json",
+            filetypes=[("BlueStarCodex 路線", "*.json"), ("所有檔案", "*.*")],
+            initialfile="BlueStarCodex-routes.json",
+        )
+        if not path:
+            return
+        try:
+            self.window.export_drawings(path)
+            self.status_var.set("繪製路線已匯出")
+        except Exception as exc:  # noqa: BLE001
+            messagebox.showerror("匯出失敗", str(exc), parent=self)
+
+    def _import_routes(self) -> None:
+        if self.window is None:
+            return
+        path = filedialog.askopenfilename(
+            parent=self, title="匯入繪製路線",
+            filetypes=[("BlueStarCodex 路線", "*.json"), ("所有檔案", "*.*")],
+        )
+        if not path:
+            return
+        if not messagebox.askyesno(
+            "匯入繪製路線", "這會取代目前所有手繪路線，確定要匯入嗎？", parent=self,
+        ):
+            return
+        try:
+            self.window.import_drawings(path)
+            self.status_var.set("繪製路線已匯入")
+        except Exception as exc:  # noqa: BLE001
+            messagebox.showerror("匯入失敗", str(exc), parent=self)
 
     def _toggle_kibo(self) -> None:
         if self.window is None:
