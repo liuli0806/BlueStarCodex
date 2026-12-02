@@ -573,8 +573,8 @@ class MapPanel(tk.Frame):
             return
         path = filedialog.asksaveasfilename(
             parent=self, title="匯出繪製路線", defaultextension=".json",
-            filetypes=[("BlueStarCodex 路線", "*.json"), ("所有檔案", "*.*")],
-            initialfile="BlueStarCodex-routes.json",
+            filetypes=[("藍原科技路線", "*.json"), ("所有檔案", "*.*")],
+            initialfile="藍原科技-routes.json",
         )
         if not path:
             return
@@ -589,7 +589,7 @@ class MapPanel(tk.Frame):
             return
         path = filedialog.askopenfilename(
             parent=self, title="匯入繪製路線",
-            filetypes=[("BlueStarCodex 路線", "*.json"), ("所有檔案", "*.*")],
+            filetypes=[("藍原科技路線", "*.json"), ("所有檔案", "*.*")],
         )
         if not path:
             return

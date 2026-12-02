@@ -18,6 +18,7 @@ from PIL import Image, ImageTk
 
 ASSET_ROOT = (Path(sys.executable).resolve().parent if getattr(sys, "frozen", False)
               else Path(__file__).resolve().parents[3])
+DATA_ROOT = ASSET_ROOT / "data"
 
 from .capture import (ancestor, foreground, is_window, mouse_down, set_foreground, show_window,
                       suppress_startup_activation)
@@ -538,7 +539,13 @@ class MapWindow:
         if slot not in {"1", "2", "3", "4", "5", "6"}:
             raise ValueError("路線格必須是 1–6")
         item = self._slots()[slot]
-        item["image"] = str(path)
+        stored = str(path)
+        try:
+            relative = Path(path).resolve().relative_to(DATA_ROOT.resolve())
+            stored = "data:" + relative.as_posix()
+        except (OSError, ValueError):
+            pass
+        item["image"] = stored
         item["label"] = label or Path(path).stem
         self.store.data["route_slots"] = self.route_slots
         self.set_route_choice(slot)
@@ -563,9 +570,12 @@ class MapWindow:
         image_ref = str(self._slots()[key].get("image") or "")
         if not image_ref:
             return None
-        path = Path(image_ref)
-        if not path.is_absolute():
-            path = ASSET_ROOT / "assets" / "routes" / f"{image_ref}.png"
+        if image_ref.startswith("data:"):
+            path = DATA_ROOT / image_ref[5:]
+        else:
+            path = Path(image_ref)
+            if not path.is_absolute():
+                path = ASSET_ROOT / "assets" / "routes" / f"{image_ref}.png"
         return path if path.exists() else None
 
     def route_image(self):
