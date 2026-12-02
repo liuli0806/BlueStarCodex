@@ -2561,12 +2561,13 @@ def main() -> None:
         tools_width = tools_height = 0
         tools_mapped = False
         route_button_count = 0
-        if window is not None:
-            app.map_panel._open_tools_menu()
+        open_tools = getattr(app.map_panel, "_open_tools_menu", None)
+        if window is not None and callable(open_tools):
+            open_tools()
             app.update()
             time.sleep(0.2)
             app.update()
-            panel = app.map_panel._tools_dialog
+            panel = getattr(app.map_panel, "_tools_dialog", None)
             if panel is not None:
                 tools_mapped = bool(panel.winfo_ismapped())
                 tools_width, tools_height = panel.winfo_width(), panel.winfo_height()
@@ -2604,9 +2605,12 @@ def main() -> None:
             "zoom_ok": bool(zoom is not None and zoom >= 0.1),
             "tools_mapped": tools_mapped,
             "tools_size": [tools_width, tools_height],
-            "tools_ok": bool(tools_mapped and tools_width >= 400 and tools_height >= 300),
+            "tools_ok": bool(not callable(open_tools) or (tools_mapped and tools_width >= 400 and tools_height >= 300)),
             "route_button_count": route_button_count,
-            "route_image_ok": bool(window is not None and window.current_route_path() is not None),
+            "route_image_ok": bool(
+                callable(getattr(window, "current_route_path", None))
+                and window.current_route_path() is not None
+            ) if window is not None else False,
             "status": app.map_panel.status_var.get(),
             "error": app.map_panel._error,
             "pause_ok": pause_ok,

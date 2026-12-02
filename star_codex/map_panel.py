@@ -8,16 +8,14 @@ from __future__ import annotations
 
 import importlib.util
 import re
-import shutil
 import sys
 import threading
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, messagebox, ttk
+from tkinter import ttk
 from typing import Any, Callable
 
 from . import theme
-from .config import DATA_DIR
 from .widgets import PillButton, f, s
 
 APP_DIR = Path(__file__).resolve().parents[1]
@@ -101,10 +99,6 @@ class MapPanel(tk.Frame):
         self.load_button.place(relx=0.5, y=s(260), anchor="center")
         self._localize_job = None
         self._toolbar = None
-        self._active_menu = None
-        self._tools_popup = None
-        self._tools_panel = None
-        self._tools_dialog = None
 
     def start(self) -> None:
         if self._started:
@@ -158,9 +152,6 @@ class MapPanel(tk.Frame):
                 )
             finally:
                 map_ui.set_palette = original_palette
-            if self.window.zoom < 0.15:
-                self.window.zoom = 0.2
-                self.window.preview_zoom = None
             self.window.store.data["theme"] = "starlight"
             self.window.portrait_provider = self._portrait_for_point
             self.window.caught_provider = self._is_point_caught
@@ -205,7 +196,6 @@ class MapPanel(tk.Frame):
             self._localize(self.host)
             self._localize_job = self.after(300, self._localize_loop)
             self.after(300, self._fit_map)
-            self.after(1500, self._fit_map)
             self.after(800, self._fit_after_load)
             self.loading.place_forget()
             self.status_var.set("地圖已載入")
@@ -252,30 +242,42 @@ class MapPanel(tk.Frame):
             inner, "回到位置", self.window.recenter, variant="secondary",
             height=30, font_size=8.5, parent_bg=theme.CARD,
         ).pack(side="left", padx=(0, s(6)))
-        self.tools_btn = PillButton(
-            inner, "☰ 功能選單", self._open_tools_menu, variant="primary",
-            height=30, font_size=8.5, parent_bg=theme.CARD,
-        )
-        self.tools_btn.pack(side="left", padx=(0, s(6)))
-
-        # Hidden widgets kept for existing label-update methods; every action
-        # is available from the one always-visible 功能選單 button.
         self.points_btn = PillButton(
             inner, "顯示點位", self._toggle_sidebar, variant="secondary",
             height=30, font_size=8.5, parent_bg=theme.CARD,
         )
+        self.points_btn.pack(side="left", padx=(0, s(6)))
         self.kibo_btn = PillButton(
             inner, "未捕捉", self._toggle_kibo, variant="secondary",
             height=30, font_size=8.5, parent_bg=theme.CARD,
         )
-        self.route_btn = PillButton(
-            inner, f"路線：{self.window.route_label()}", self._open_route_menu,
-            variant="secondary", height=30, font_size=8.5, parent_bg=theme.CARD,
+        self.kibo_btn.pack(side="left", padx=(0, s(6)))
+
+        more = tk.Menu(
+            self, tearoff=0, bg=theme.CARD, fg=theme.INK,
+            activebackground=theme.TEAL_SOFT, activeforeground=theme.INK,
+            relief="flat", bd=1,
         )
-        self.draw_btn = PillButton(
-            inner, "畫線", self.window.toggle_draw_mode, variant="secondary",
-            height=30, font_size=8.5, parent_bg=theme.CARD,
+        more.add_command(label="懸浮小地圖", command=self.window.open_overlay_card)
+        more.add_command(label="畫線", command=self.window.toggle_draw_mode)
+        more.add_separator()
+        more.add_command(label="存檔 / 匯出", command=lambda: self.window.toggle_quick_card("save"))
+        more.add_command(label="快捷鍵", command=lambda: self.window.toggle_quick_card("keys"))
+        more.add_command(label="手機同步", command=self.window.toggle_lan)
+
+        def open_more() -> None:
+            try:
+                x = more_btn.winfo_rootx()
+                y = more_btn.winfo_rooty() + more_btn.winfo_height()
+                more.tk_popup(x, y)
+            finally:
+                more.grab_release()
+
+        more_btn = PillButton(
+            inner, "更多", open_more, variant="secondary", height=30,
+            font_size=8.5, parent_bg=theme.CARD,
         )
+        more_btn.pack(side="left")
 
         self.map_status_var = tk.StringVar(value=self.status_var.get())
         tk.Label(
@@ -307,398 +309,6 @@ class MapPanel(tk.Frame):
             return
         self.window.toggle_sidebar()
         self.points_btn.set_text("隱藏點位" if not self.window.store.data.get("collapsed") else "顯示點位")
-
-    def _import_route_image(self) -> None:
-        if self.window is None:
-            return
-        path = filedialog.askopenfilename(
-            parent=self, title="匯入路線圖到目前路線格",
-            filetypes=[("路線圖", "*.png *.jpg *.jpeg *.webp"), ("所有檔案", "*.*")],
-        )
-        if not path:
-            return
-        slot = self.window.route_choice.get() or "1"
-        target_dir = DATA_DIR / "routes"
-        target_dir.mkdir(parents=True, exist_ok=True)
-        suffix = Path(path).suffix.lower() or ".png"
-        target = target_dir / f"{self.window.region}_slot{slot}{suffix}"
-        try:
-            shutil.copy2(path, target)
-            self.window.set_route_slot_image(slot, str(target), Path(path).stem)
-            self.route_btn.set_text(f"路線：{self.window.route_label()}")
-            self.status_var.set(f"路線圖已匯入路線 {slot}")
-        except Exception as exc:  # noqa: BLE001
-            messagebox.showerror("匯入路線圖失敗", str(exc), parent=self)
-
-    def _clear_route_slot(self) -> None:
-        if self.window is None:
-            return
-        slot = self.window.route_choice.get()
-        if not slot:
-            messagebox.showinfo("清空路線格", "目前是關閉狀態，請先選一個路線格。", parent=self)
-            return
-        if not messagebox.askyesno("清空路線格", f"清空路線 {slot} 的圖片？", parent=self):
-            return
-        self.window.clear_route_slot(slot)
-        self.route_btn.set_text(f"路線：{self.window.route_label()}")
-
-    def _export_route_image(self) -> None:
-        if self.window is None:
-            return
-        source = self.window.current_route_path()
-        if source is None or not Path(source).exists():
-            messagebox.showinfo("匯出路線圖", "目前路線格沒有可匯出的路線圖。", parent=self)
-            return
-        path = filedialog.asksaveasfilename(
-            parent=self, title="匯出目前路線圖", defaultextension=".png",
-            filetypes=[("PNG 路線圖", "*.png"), ("所有檔案", "*.*")],
-            initialfile=f"{self.window.region}_route{self.window.route_choice.get()}.png",
-        )
-        if not path:
-            return
-        try:
-            shutil.copy2(source, path)
-            self.status_var.set("路線圖已匯出")
-        except Exception as exc:  # noqa: BLE001
-            messagebox.showerror("匯出路線圖失敗", str(exc), parent=self)
-
-    def _make_route_menu(self) -> tk.Menu:
-        menu = tk.Menu(
-            self, tearoff=0, bg=theme.CARD, fg=theme.INK,
-            activebackground=theme.TEAL_SOFT, activeforeground=theme.INK,
-        )
-        for key, label in self.window.route_options():
-            menu.add_command(
-                label=("✓ " if key == self.window.route_choice.get() else "   ") + label,
-                command=lambda value=key: self._choose_route(value),
-            )
-        menu.add_separator()
-        menu.add_command(label="顯示／隱藏點位", command=self._toggle_sidebar)
-        menu.add_command(label="切換未捕捉", command=self._toggle_kibo)
-        menu.add_command(label="重設地圖縮放", command=self._reset_map_view)
-        menu.add_command(label="畫線／結束畫線", command=self.window.toggle_draw_mode)
-        menu.add_command(label="懸浮小地圖", command=self.window.open_overlay_card)
-        menu.add_separator()
-        menu.add_command(label="匯入路線圖到目前格…", command=self._import_route_image)
-        menu.add_command(label="匯出目前格路線圖…", command=self._export_route_image)
-        menu.add_command(label="清空目前路線格", command=self._clear_route_slot)
-        menu.add_command(label="匯入繪製路線 JSON…", command=self._import_routes)
-        menu.add_command(label="匯出繪製路線 JSON…", command=self._export_routes)
-        return menu
-
-    def _popup_menu(self, menu: tk.Menu, button: tk.Misc) -> None:
-        # Keep a Python reference; otherwise the local Menu can be collected
-        # immediately after tk_popup() and never appears on some Tk builds.
-        self._active_menu = menu
-        menu.bind("<Unmap>", lambda _e: self._forget_menu(), add="+")
-        menu.bind("<Destroy>", lambda _e: self._forget_menu(), add="+")
-        try:
-            x = button.winfo_rootx()
-            y = button.winfo_rooty() + button.winfo_height()
-            # post() keeps the menu mapped without relying on the transient
-            # native grab that some Windows/Tk DPI combinations drop.
-            menu.post(x, y)
-        except tk.TclError:
-            self._forget_menu()
-
-    def _forget_menu(self) -> None:
-        self._active_menu = None
-
-    def _open_route_menu(self) -> None:
-        self._open_tools_menu()
-
-    def _open_tools_menu(self) -> None:
-        if self.window is None:
-            return
-        if self._tools_dialog is not None:
-            try:
-                self._tools_dialog.lift()
-                return
-            except tk.TclError:
-                self._tools_dialog = None
-        self._show_tools_dialog()
-
-    def _close_tools_dialog(self) -> None:
-        dialog, self._tools_dialog = self._tools_dialog, None
-        if dialog is not None:
-            try:
-                dialog.destroy()
-            except tk.TclError:
-                pass
-
-    def _show_tools_dialog(self) -> None:
-        # Deliberately NOT a Toplevel: some Windows/Tk DPI combinations clamp
-        # new top-level windows to a tiny size. Place an in-app overlay with
-        # explicit dimensions so it cannot be resized by the window manager.
-        overlay = tk.Frame(
-            self, bg=theme.CARD, highlightbackground=theme.TEAL,
-            highlightthickness=2,
-        )
-        self._tools_dialog = overlay
-        body = tk.Frame(overlay, bg=theme.CARD)
-        body.pack(fill="both", expand=True, padx=s(16), pady=s(12))
-
-        title = tk.Frame(body, bg=theme.CARD)
-        title.pack(fill="x", pady=(0, s(8)))
-        tk.Label(
-            title, text="繪製與路線", bg=theme.CARD, fg=theme.INK,
-            font=f(13, "bold"), anchor="w",
-        ).pack(side="left")
-        close = tk.Label(
-            title, text="✕", bg=theme.CARD, fg=theme.MUTED,
-            font=f(12, "bold"), cursor="hand2",
-        )
-        close.pack(side="right")
-        close.bind("<ButtonRelease-1>", lambda _e: self._close_tools_dialog())
-
-        tk.Label(
-            body, text="路線圖", bg=theme.CARD, fg=theme.MUTED,
-            font=f(9, "bold"), anchor="w",
-        ).pack(fill="x", pady=(0, s(4)))
-        route_row = tk.Frame(body, bg=theme.CARD)
-        route_row.pack(fill="x", pady=(0, s(10)))
-        for key, label in self.window.route_options():
-            text = "關閉" if key == "" else f"路線 {key}"
-            tk.Button(
-                route_row, text=text, command=lambda value=key: self._dialog_route(value),
-                relief="flat", bd=0, bg=theme.BG_SOFT, fg=theme.INK,
-                activebackground=theme.TEAL_SOFT, activeforeground=theme.INK,
-                font=f(8.5), padx=s(9), pady=s(4), cursor="hand2",
-            ).pack(side="left", padx=(0, s(4)))
-
-        tk.Label(
-            body, text="工具", bg=theme.CARD, fg=theme.MUTED,
-            font=f(9, "bold"), anchor="w",
-        ).pack(fill="x", pady=(0, s(4)))
-        actions = tk.Frame(body, bg=theme.CARD)
-        actions.pack(fill="both", expand=True)
-        specs = [
-            ("畫線／結束", self.window.toggle_draw_mode),
-            ("顯示／隱藏點位", self._toggle_sidebar),
-            ("切換未捕捉", self._toggle_kibo),
-            ("重設縮放", self._reset_map_view),
-            ("懸浮小地圖", self.window.open_overlay_card),
-            ("匯入路線圖", self._import_route_image),
-            ("匯出路線圖", self._export_route_image),
-            ("清空路線格", self._clear_route_slot),
-            ("匯入繪製 JSON", self._import_routes),
-            ("匯出繪製 JSON", self._export_routes),
-        ]
-        for index, (label, command) in enumerate(specs):
-            tk.Button(
-                actions, text=label, command=lambda cmd=command: self._dialog_action(cmd),
-                relief="flat", bd=0, bg=theme.CARD, fg=theme.INK_SOFT,
-                activebackground=theme.TEAL_SOFT, activeforeground=theme.INK,
-                font=f(8.8), padx=s(8), pady=s(5), cursor="hand2", anchor="w",
-            ).grid(row=index // 2, column=index % 2, sticky="ew", padx=(0, s(6)), pady=(0, s(4)))
-        actions.grid_columnconfigure(0, weight=1)
-        actions.grid_columnconfigure(1, weight=1)
-        tk.Button(
-            body, text="關閉", command=self._close_tools_dialog,
-            relief="flat", bd=0, bg=theme.TEAL, fg="#FFFFFF",
-            font=f(9, "bold"), padx=s(20), pady=s(6), cursor="hand2",
-        ).pack(pady=(s(8), 0))
-
-        width = max(520, min(760, self.winfo_width() - 80))
-        height = max(420, min(600, self.winfo_height() - 100))
-        overlay.place(relx=0.5, rely=0.48, anchor="center", width=width, height=height)
-        overlay.lift()
-        overlay.bind("<Escape>", lambda _e: self._close_tools_dialog())
-
-    def _dialog_route(self, key: str) -> None:
-        self._choose_route(key)
-
-    def _dialog_action(self, action) -> None:
-        action()
-
-    def _close_tools_panel(self) -> None:
-        panel, self._tools_panel = self._tools_panel, None
-        if panel is not None:
-            try:
-                panel.destroy()
-            except tk.TclError:
-                pass
-
-    def _show_tools_panel(self) -> None:
-        panel = tk.Frame(
-            self, bg=theme.CARD, highlightbackground=theme.LINE,
-            highlightthickness=1,
-        )
-        panel.pack(fill="x", padx=s(24), pady=(0, s(8)), before=self.body)
-        self._tools_panel = panel
-        head = tk.Frame(panel, bg=theme.CARD)
-        head.pack(fill="x", padx=s(12), pady=(s(8), s(4)))
-        tk.Label(
-            head, text="繪製與路線", bg=theme.CARD, fg=theme.INK,
-            font=f(10, "bold"), anchor="w",
-        ).pack(side="left")
-        close = tk.Label(
-            head, text="✕", bg=theme.CARD, fg=theme.MUTED,
-            font=f(10, "bold"), cursor="hand2",
-        )
-        close.pack(side="right")
-        close.bind("<ButtonRelease-1>", lambda _e: self._close_tools_panel())
-
-        route_row = tk.Frame(panel, bg=theme.CARD)
-        route_row.pack(fill="x", padx=s(12), pady=(0, s(4)))
-        tk.Label(
-            route_row, text="路線", bg=theme.CARD, fg=theme.MUTED,
-            font=f(8.2), width=6, anchor="w",
-        ).pack(side="left")
-        for key, label in self.window.route_options():
-            text = "關閉" if key == "" else str(key)
-            tk.Button(
-                route_row, text=text, command=lambda value=key: self._direct_route(value),
-                relief="flat", bd=0, bg=theme.BG_SOFT, fg=theme.INK,
-                activebackground=theme.TEAL_SOFT, activeforeground=theme.INK,
-                font=f(8.2), padx=s(8), pady=s(2), cursor="hand2",
-            ).pack(side="left", padx=(0, s(3)))
-
-        actions = tk.Frame(panel, bg=theme.CARD)
-        actions.pack(fill="x", padx=s(12), pady=(0, s(8)))
-        specs = [
-            ("畫線／結束", self.window.toggle_draw_mode),
-            ("顯示／隱藏點位", self._toggle_sidebar),
-            ("切換未捕捉", self._toggle_kibo),
-            ("重設縮放", self._reset_map_view),
-            ("懸浮小地圖", self.window.open_overlay_card),
-            ("匯入路線圖", self._import_route_image),
-            ("匯出路線圖", self._export_route_image),
-            ("清空路線格", self._clear_route_slot),
-            ("匯入繪製 JSON", self._import_routes),
-            ("匯出繪製 JSON", self._export_routes),
-        ]
-        for index, (label, command) in enumerate(specs):
-            tk.Button(
-                actions, text=label, command=command, relief="flat", bd=0,
-                bg=theme.CARD, fg=theme.INK_SOFT, activebackground=theme.TEAL_SOFT,
-                activeforeground=theme.INK, font=f(8.2), padx=s(7), pady=s(3),
-                cursor="hand2",
-            ).grid(row=index // 5, column=index % 5, sticky="w", padx=(0, s(6)), pady=(0, s(3)))
-
-    def _show_tools_popup(self, anchor: tk.Misc) -> None:
-        self._close_tools_popup()
-        popup = tk.Toplevel(self)
-        self._tools_popup = popup
-        popup.overrideredirect(True)
-        popup.attributes("-topmost", True)
-        popup.configure(bg=theme.CARD)
-        frame = tk.Frame(popup, bg=theme.CARD, highlightbackground=theme.LINE, highlightthickness=1)
-        frame.pack(fill="both", expand=True)
-        title_row = tk.Frame(frame, bg=theme.CARD)
-        title_row.pack(fill="x", padx=s(10), pady=(s(8), s(4)))
-        tk.Label(
-            title_row, text="路線與工具", bg=theme.CARD, fg=theme.MUTED,
-            font=f(8, "bold"), anchor="w",
-        ).pack(side="left")
-        close = tk.Label(
-            title_row, text="✕", bg=theme.CARD, fg=theme.MUTED,
-            font=f(8, "bold"), cursor="hand2",
-        )
-        close.pack(side="right")
-        close.bind("<ButtonRelease-1>", lambda _e: self._close_tools_popup())
-
-        def add(label: str, command) -> None:
-            button = tk.Button(
-                frame, text=label, command=command, anchor="w", relief="flat",
-                bd=0, bg=theme.CARD, fg=theme.INK, activebackground=theme.TEAL_SOFT,
-                activeforeground=theme.INK, font=f(8.8), padx=s(10), pady=s(4),
-                cursor="hand2",
-            )
-            button.pack(fill="x", padx=s(4))
-
-        for key, label in self.window.route_options():
-            mark = "✓ " if key == self.window.route_choice.get() else "   "
-            add(mark + label, lambda value=key: self._popup_route(value))
-        tk.Frame(frame, bg=theme.LINE, height=1).pack(fill="x", padx=s(8), pady=s(4))
-        add("顯示／隱藏點位", lambda: self._popup_action(self._toggle_sidebar))
-        add("切換未捕捉", lambda: self._popup_action(self._toggle_kibo))
-        add("重設地圖縮放", lambda: self._popup_action(self._reset_map_view))
-        add("畫線／結束畫線", lambda: self._popup_action(self.window.toggle_draw_mode))
-        add("懸浮小地圖", lambda: self._popup_action(self.window.open_overlay_card))
-        tk.Frame(frame, bg=theme.LINE, height=1).pack(fill="x", padx=s(8), pady=s(4))
-        add("匯入路線圖到目前格…", lambda: self._popup_action(self._import_route_image))
-        add("匯出目前格路線圖…", lambda: self._popup_action(self._export_route_image))
-        add("清空目前路線格", lambda: self._popup_action(self._clear_route_slot))
-        add("匯入繪製路線 JSON…", lambda: self._popup_action(self._import_routes))
-        add("匯出繪製路線 JSON…", lambda: self._popup_action(self._export_routes))
-        tk.Frame(frame, bg=theme.LINE, height=1).pack(fill="x", padx=s(8), pady=s(4))
-        add("存檔／匯出", lambda: self._popup_action(lambda: self.window.toggle_quick_card("save")))
-        add("快捷鍵", lambda: self._popup_action(lambda: self.window.toggle_quick_card("keys")))
-        add("手機同步", lambda: self._popup_action(self.window.toggle_lan))
-
-        popup.update_idletasks()
-        w = max(240, popup.winfo_reqwidth())
-        h = popup.winfo_reqheight()
-        x = min(max(0, anchor.winfo_rootx()), max(0, self.winfo_screenwidth() - w - 8))
-        y = anchor.winfo_rooty() + anchor.winfo_height()
-        if y + h > self.winfo_screenheight():
-            y = max(0, anchor.winfo_rooty() - h)
-        popup.geometry(f"{w}x{h}+{x}+{y}")
-        popup.lift()
-        popup.focus_force()
-        popup.bind("<Escape>", lambda _e: self._close_tools_popup())
-
-    def _popup_route(self, key: str) -> None:
-        self._choose_route(key)
-        self._close_tools_popup()
-
-    def _popup_action(self, action) -> None:
-        self._close_tools_popup()
-        action()
-
-    def _close_tools_popup(self) -> None:
-        popup, self._tools_popup = self._tools_popup, None
-        if popup is not None:
-            try:
-                popup.destroy()
-            except tk.TclError:
-                pass
-
-    def _choose_route(self, key: str) -> None:
-        if self.window is None:
-            return
-        self.window.set_route_choice(key)
-        self.route_btn.set_text(f"路線：{self.window.route_label()}")
-
-    def _direct_route(self, key: str) -> None:
-        self._choose_route(key)
-        self.status_var.set(f"已切換：{self.window.route_label() if self.window else ''}")
-
-    def _export_routes(self) -> None:
-        if self.window is None:
-            return
-        path = filedialog.asksaveasfilename(
-            parent=self, title="匯出繪製路線", defaultextension=".json",
-            filetypes=[("藍原科技路線", "*.json"), ("所有檔案", "*.*")],
-            initialfile="藍原科技-routes.json",
-        )
-        if not path:
-            return
-        try:
-            self.window.export_drawings(path)
-            self.status_var.set("繪製路線已匯出")
-        except Exception as exc:  # noqa: BLE001
-            messagebox.showerror("匯出失敗", str(exc), parent=self)
-
-    def _import_routes(self) -> None:
-        if self.window is None:
-            return
-        path = filedialog.askopenfilename(
-            parent=self, title="匯入繪製路線",
-            filetypes=[("藍原科技路線", "*.json"), ("所有檔案", "*.*")],
-        )
-        if not path:
-            return
-        if not messagebox.askyesno(
-            "匯入繪製路線", "這會取代目前所有手繪路線，確定要匯入嗎？", parent=self,
-        ):
-            return
-        try:
-            self.window.import_drawings(path)
-            self.status_var.set("繪製路線已匯入")
-        except Exception as exc:  # noqa: BLE001
-            messagebox.showerror("匯入失敗", str(exc), parent=self)
 
     def _toggle_kibo(self) -> None:
         if self.window is None:
@@ -838,18 +448,6 @@ class MapPanel(tk.Frame):
         except Exception as exc:  # noqa: BLE001 - map location must not crash the app
             self.status_var.set(f"定位失敗：{exc}")
 
-    def _reset_map_view(self) -> None:
-        if self.window is None:
-            return
-        from bsm.mapdata import SIZE
-
-        self.window.zoom = 0.2
-        self.window.preview_zoom = None
-        self.window.center = (SIZE / 2, SIZE / 2)
-        self.window.follow = False
-        self.window.request_draw()
-        self.status_var.set("已重設地圖縮放")
-
     def _fit_map(self) -> None:
         if self.window is None:
             return
@@ -869,7 +467,7 @@ class MapPanel(tk.Frame):
             pass
 
     def _fit_after_load(self, tries: int = 0) -> None:
-        """The first map build can take 10s; fit only once real data exists."""
+        """Wait for the first map build before fitting; otherwise it stays tiny."""
         if self.window is None:
             return
         try:
@@ -879,7 +477,14 @@ class MapPanel(tk.Frame):
             ready = False
         if ready:
             self._fit_map()
-            self.window.preview_zoom = None
+            if self.window.zoom < 0.15:
+                self.window.zoom = 0.15
+            # APbetterMap ignores self.zoom while fix is None; preview_zoom is
+            # the only value view_zoom() honours in that state.
+            if self.window.fix is None:
+                self.window.preview_zoom = 0.15
+            else:
+                self.window.preview_zoom = None
             self.window.request_draw()
             return
         if tries < 60:

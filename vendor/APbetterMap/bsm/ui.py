@@ -579,21 +579,9 @@ class MapWindow:
         return path if path.exists() else None
 
     def route_image(self):
-        key = self.route_choice.get()
-        if not key:
-            return None
-        region = self.region
-        image = self._route_images.get(region)
-        if image is None:
-            path = self.current_route_path()
-            if path is None:
-                return None
-            try:
-                image = Image.open(path).convert("RGBA")
-            except OSError:
-                return None
-            self._route_images[region] = image
-        return image
+        # Preset route images are intentionally disabled. Users draw their own
+        # routes through APbetterMap's drawing layer instead.
+        return None
 
     def overlay_route_layer(self, region, center, zoom, width, height):
         image = self.route_image()
