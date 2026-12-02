@@ -172,26 +172,32 @@ class PetCard:
         )
         self.name_label.grid(row=1, column=1, sticky="nw", pady=(s(1), s(10)))
 
-        right = tk.Frame(body, bg=theme.CARD, width=s(82))
-        right.grid(row=0, column=2, rowspan=2, sticky="nse", padx=(0, s(13)), pady=s(12))
+        right = tk.Frame(body, bg=theme.CARD, width=s(86))
+        right.grid(row=0, column=2, rowspan=2, sticky="nse", padx=(0, s(13)), pady=s(10))
         right.grid_propagate(False)
         if pet.remaining is None:
+            caption = "狀態"
             big = "—"
             unit = "無星結" if "沒有星結橫幅" in (pet.note or "") else "未讀取"
             color = theme.MUTED
         elif pet.remaining <= 0:
-            big, unit, color = "0", "已領完", theme.GREEN
+            caption, big, unit, color = "剩餘次數", "0", "已領完", theme.GREEN
         else:
-            big, unit, color = str(pet.remaining), "次星結", theme.GOLD_DARK
+            caption, big, unit, color = "剩餘次數", str(pet.remaining), "次", theme.GOLD_DARK
+        self.remain_caption = tk.Label(
+            right, text=caption, bg=theme.CARD, fg=theme.MUTED_LIGHT,
+            font=f(7.2), anchor="e",
+        )
+        self.remain_caption.pack(anchor="e")
         self.remain_label = tk.Label(right, text=big, bg=theme.CARD, fg=color, font=f(21, "bold"), anchor="e")
-        self.remain_label.pack(anchor="e", pady=(s(4), 0))
+        self.remain_label.pack(anchor="e", pady=(s(1), 0))
         self.unit_label = tk.Label(right, text=unit, bg=theme.CARD, fg=theme.MUTED, font=f(8.5), anchor="e")
         self.unit_label.pack(anchor="e")
 
         self._bind_click(self.card)
         self._bind_click(self.card.canvas)
         self._bind_click(body)
-        for widget in (self.portrait_label, self.number_label, self.name_label, self.remain_label, self.unit_label, self.badge, top, right):
+        for widget in (self.portrait_label, self.number_label, self.name_label, self.remain_caption, self.remain_label, self.unit_label, self.badge, top, right):
             self._bind_click(widget)
         self.card.canvas.bind("<Enter>", self._on_enter)
         self.card.canvas.bind("<Leave>", self._on_leave)
@@ -222,7 +228,7 @@ class PetCard:
         self.card.set_border(theme.TEAL if selected else theme.LINE, 2 if selected else 1)
         self.card.set_fill(theme.TEAL_SOFT if selected else theme.CARD)
         for widget in (self.card.body, self.portrait_label, self.name_label, self.number_label,
-                       self.remain_label, self.unit_label):
+                       self.remain_caption, self.remain_label, self.unit_label):
             try:
                 widget.configure(bg=theme.TEAL_SOFT if selected else theme.CARD)
             except tk.TclError:
@@ -243,8 +249,10 @@ class Inspector:
         self.body = self.card.body
         self.body.configure(padx=s(18), pady=s(16))
 
-        self.empty = tk.Frame(self.body, bg=theme.CARD)
-        self.detail = tk.Frame(self.body, bg=theme.CARD)
+        self.scroll = ScrollFrame(self.body, bg=theme.CARD)
+        self.scroll.pack(fill="both", expand=True)
+        self.empty = tk.Frame(self.scroll.inner, bg=theme.CARD)
+        self.detail = tk.Frame(self.scroll.inner, bg=theme.CARD)
         self.empty.pack(fill="both", expand=True)
 
         icon = tk.Canvas(self.empty, width=s(92), height=s(92), bg=theme.CARD, highlightthickness=0)
@@ -325,7 +333,7 @@ class Inspector:
         elif pet.remaining <= 0:
             remain_bg, remain_fg, big, hint = theme.GREEN_SOFT, theme.GREEN, "0", "獎勵已領完"
         else:
-            remain_bg, remain_fg, big, hint = theme.GOLD_SOFT, theme.GOLD_DARK, str(pet.remaining), "次可完成"
+            remain_bg, remain_fg, big, hint = theme.GOLD_SOFT, theme.GOLD_DARK, str(pet.remaining), "次可領取"
         self.remain_card.set_fill(remain_bg)
         for widget in (self.remain_caption, self.remain_big, self.remain_hint):
             widget.configure(bg=remain_bg, fg=remain_fg)
@@ -421,6 +429,8 @@ class StarCodexApp(tk.Tk):
         self._pet_cards: dict[str, PetCard] = {}
         self._overview_cols = 0
         self._overview_dirty = True
+        self._responsive_job = None
+        self._responsive_narrow: bool | None = None
         self.overview_page = 0
         self.overview_page_size = 30
         self._filtered_total = 0
@@ -434,12 +444,14 @@ class StarCodexApp(tk.Tk):
         self._build_settings_page()
         self._build_map_page()
         self.show_page("overview")
+        self.after(60, self._apply_responsive_layout)
         bridge.export_progress(self.store)
         self.after(80, self._poll_events)
         self.after(200, self._bring_app_forward)
         self.after(350, self._initial_refresh)
         self.protocol("WM_DELETE_WINDOW", self._on_close)
         self.bind("<F8>", lambda _e: self.request_stop())
+        self.bind("<Configure>", self._on_window_configure, add="+")
 
     # ------------------------------------------------------------------
     # window / shell
@@ -583,32 +595,39 @@ class StarCodexApp(tk.Tk):
         header = tk.Frame(outer, bg=theme.BG)
         header.grid(row=0, column=0, sticky="ew", pady=(0, s(14)))
         header.grid_columnconfigure(0, weight=1)
+        self._overview_header = header
         title_wrap = tk.Frame(header, bg=theme.BG)
         title_wrap.grid(row=0, column=0, sticky="w")
+        self._overview_title = title_wrap
         tk.Label(title_wrap, text="星結進度總覽", bg=theme.BG, fg=theme.INK, font=f(23, "bold")).pack(anchor="w")
         self.subtitle_var = tk.StringVar(value="掌握每隻星寵還差幾次星結。")
         tk.Label(title_wrap, textvariable=self.subtitle_var, bg=theme.BG, fg=theme.MUTED, font=f(9.5)).pack(anchor="w", pady=(s(2), 0))
         actions = tk.Frame(header, bg=theme.BG)
         actions.grid(row=0, column=1, sticky="e")
+        self._overview_actions = actions
         PillButton(actions, "重新整理", self.refresh_overview, variant="secondary", height=36, font_size=9.5, parent_bg=theme.BG).pack(side="left", padx=(0, s(8)))
         PillButton(actions, "前往掃描", self.show_scan_page, variant="primary", height=36, font_size=9.5, parent_bg=theme.BG).pack(side="left")
 
         stats = tk.Frame(outer, bg=theme.BG)
         stats.grid(row=1, column=0, sticky="ew", pady=(0, s(12)))
+        self._stats_frame = stats
         for i in range(4):
             stats.grid_columnconfigure(i, weight=1, uniform="stats")
         self.stat_total = StatCard(stats, "已收錄星寵", theme.TEAL, theme.TEAL_SOFT, "✦")
         self.stat_todo = StatCard(stats, "待完成星結", theme.GOLD_DARK, theme.GOLD_SOFT, "◷")
         self.stat_done = StatCard(stats, "星結已領完", theme.GREEN, theme.GREEN_SOFT, "✓")
         self.stat_remaining = StatCard(stats, "剩餘總次數", theme.RED, theme.RED_SOFT, "↻")
-        for i, card in enumerate((self.stat_total, self.stat_todo, self.stat_done, self.stat_remaining)):
+        self._stat_cards = [self.stat_total, self.stat_todo, self.stat_done, self.stat_remaining]
+        for i, card in enumerate(self._stat_cards):
             card.card.grid(row=0, column=i, sticky="nsew", padx=(0 if i == 0 else s(6), 0 if i == 3 else s(6)))
 
         filters = tk.Frame(outer, bg=theme.BG)
         filters.grid(row=2, column=0, sticky="ew", pady=(0, s(10)))
         filters.grid_columnconfigure(1, weight=1)
+        self._filters_frame = filters
         search_card = RoundedCard(filters, fill=theme.CARD, border=theme.LINE, radius=18, shadow=False, height=s(36), width=s(232), parent_bg=theme.BG)
         search_card.grid(row=0, column=0, sticky="w")
+        self._search_card = search_card
         sb = search_card.body
         tk.Label(sb, text="⌕", bg=theme.CARD, fg=theme.MUTED, font=f(13)).pack(side="left", padx=(s(10), s(4)))
         self.search_var.trace_add("write", self._on_search_changed)
@@ -630,6 +649,7 @@ class StarCodexApp(tk.Tk):
 
         chipbar = tk.Frame(filters, bg=theme.BG)
         chipbar.grid(row=0, column=1, sticky="w", padx=s(12))
+        self._filter_chipbar = chipbar
         self.filter_chips: dict[str, Chip] = {}
         for key, label in FILTERS:
             chip = Chip(chipbar, label, lambda k=key: self.set_filter(k), active=(key == "all"), parent_bg=theme.BG)
@@ -638,6 +658,7 @@ class StarCodexApp(tk.Tk):
 
         sort_wrap = tk.Frame(filters, bg=theme.BG)
         sort_wrap.grid(row=0, column=2, sticky="e")
+        self._sort_wrap = sort_wrap
         tk.Label(sort_wrap, text="排序", bg=theme.BG, fg=theme.MUTED, font=f(8.5)).pack(side="left", padx=(0, s(5)))
         self.sort_combo = ttk.Combobox(
             sort_wrap, textvariable=self.sort_key, values=["編號", "剩餘次數", "最近掃描"],
@@ -649,7 +670,7 @@ class StarCodexApp(tk.Tk):
         body = tk.Frame(outer, bg=theme.BG)
         body.grid(row=3, column=0, sticky="nsew")
         body.grid_columnconfigure(0, weight=1)
-        body.grid_columnconfigure(1, minsize=s(310))
+        body.grid_columnconfigure(1, minsize=s(340))
         body.grid_rowconfigure(0, weight=1)
         self.overview_body = body
 
@@ -680,9 +701,83 @@ class StarCodexApp(tk.Tk):
         )
         self.page_next.grid(row=0, column=2, sticky="e")
 
-        self.inspector = Inspector(self, body)
-        self.inspector.card.grid(row=0, column=1, sticky="nsew")
+        self.inspector_host = tk.Frame(body, bg=theme.BG, width=s(340))
+        self.inspector_host.grid(row=0, column=1, sticky="nsew")
+        self.inspector_host.grid_propagate(False)
+        self.inspector_host.pack_propagate(False)
+        self.inspector_host.grid_rowconfigure(0, weight=1)
+        self.inspector_host.grid_columnconfigure(0, weight=1)
+        self.inspector = Inspector(self, self.inspector_host)
+        self.inspector.card.pack(fill="both", expand=True)
         self.inspector.show_empty()
+
+    def _on_window_configure(self, event: tk.Event) -> None:
+        if event.widget is not self:
+            return
+        if self._responsive_job is not None:
+            try:
+                self.after_cancel(self._responsive_job)
+            except tk.TclError:
+                pass
+        self._responsive_job = self.after(120, self._apply_responsive_layout)
+
+    def _apply_responsive_layout(self) -> None:
+        self._responsive_job = None
+        width = self.winfo_width()
+        narrow = width < s(1000)
+        if narrow == self._responsive_narrow:
+            return
+        self._responsive_narrow = narrow
+        self._layout_overview_header(narrow)
+        self._layout_overview_stats(narrow)
+        self._layout_overview_filters(narrow)
+
+    def _layout_overview_header(self, narrow: bool) -> None:
+        if not hasattr(self, "_overview_header"):
+            return
+        header = self._overview_header
+        actions = self._overview_actions
+        if narrow:
+            actions.grid(row=1, column=0, columnspan=2, sticky="w", pady=(s(8), 0))
+        else:
+            actions.grid(row=0, column=1, columnspan=1, sticky="e", pady=0)
+        header.grid_columnconfigure(0, weight=1)
+        header.grid_columnconfigure(1, weight=0)
+
+    def _layout_overview_stats(self, narrow: bool) -> None:
+        if not hasattr(self, "_stats_frame"):
+            return
+        frame = self._stats_frame
+        cols = 2 if narrow else 4
+        for index, card in enumerate(self._stat_cards):
+            row, col = divmod(index, cols)
+            card.card.grid(
+                row=row, column=col, sticky="nsew",
+                padx=(0 if col == 0 else s(6), 0 if col == cols - 1 else s(6)),
+                pady=(0 if row == 0 else s(6), 0),
+            )
+        for column in range(4):
+            frame.grid_columnconfigure(
+                column,
+                weight=1 if column < cols else 0,
+                uniform="stats" if column < cols else "",
+            )
+
+    def _layout_overview_filters(self, narrow: bool) -> None:
+        if not hasattr(self, "_filters_frame"):
+            return
+        if narrow:
+            self._search_card.grid(row=0, column=0, sticky="w")
+            self._sort_wrap.grid(row=0, column=1, sticky="e")
+            self._filter_chipbar.grid(
+                row=1, column=0, columnspan=2, sticky="w", padx=0, pady=(s(6), 0)
+            )
+            self._filters_frame.grid_columnconfigure(1, weight=1)
+        else:
+            self._search_card.grid(row=0, column=0, sticky="w")
+            self._filter_chipbar.grid(row=0, column=1, columnspan=1, sticky="w", padx=s(12), pady=0)
+            self._sort_wrap.grid(row=0, column=2, columnspan=1, sticky="e")
+            self._filters_frame.grid_columnconfigure(1, weight=1)
 
     def _on_list_resize(self, event: tk.Event) -> None:
         if self._resize_job:
@@ -700,6 +795,8 @@ class StarCodexApp(tk.Tk):
             width = self.pet_list_scroll.canvas.winfo_width()
         if width < 10:
             width = s(680)
+        if width < s(520):
+            return 1
         cols = max(2, min(3, int((width + s(12)) // s(315))))
         return cols
 
