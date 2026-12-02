@@ -2533,7 +2533,7 @@ def main() -> None:
     app = StarCodexApp()
     if args.smoke_map:
         app.show_page("map")
-        deadline = time.time() + 10
+        deadline = time.time() + 45
         while time.time() < deadline and not app.map_panel._started:
             app.update()
             time.sleep(0.05)
@@ -2543,6 +2543,39 @@ def main() -> None:
             if app.map_panel.window is not None:
                 break
         window = app.map_panel.window
+        # Wait for the actual map data, not just the MapWindow object. This is
+        # the clean-release path that used to leave the map at minimum zoom.
+        if window is not None:
+            while time.time() < deadline:
+                app.update()
+                time.sleep(0.05)
+                if (getattr(window, "maps", None) or {}).get(window.region):
+                    break
+        map_ready = bool(window is not None and (getattr(window, "maps", None) or {}).get(window.region))
+        if map_ready:
+            # Let the post-load fit/overlay callbacks run before measuring.
+            for _ in range(20):
+                app.update()
+                time.sleep(0.05)
+        zoom = window.view_zoom() if window is not None else None
+        tools_width = tools_height = 0
+        tools_mapped = False
+        route_button_count = 0
+        if window is not None:
+            app.map_panel._open_tools_menu()
+            app.update()
+            time.sleep(0.2)
+            app.update()
+            panel = app.map_panel._tools_dialog
+            if panel is not None:
+                tools_mapped = bool(panel.winfo_ismapped())
+                tools_width, tools_height = panel.winfo_width(), panel.winfo_height()
+                for child in panel.winfo_children():
+                    for nested in child.winfo_children():
+                        route_button_count += sum(
+                            1 for button in nested.winfo_children()
+                            if button.winfo_class() == "Button"
+                        )
         pause_ok = filter_ok = progress_ok = None
         focus_ok = portrait_ok = False
         if window is not None:
@@ -2564,7 +2597,16 @@ def main() -> None:
                 if window.selected is not None:
                     portrait_ok = bool(app.map_panel._portrait_for_point(window.selected))
         result = {
+            "frozen": bool(getattr(sys, "frozen", False)),
             "map_loaded": window is not None,
+            "map_ready": map_ready,
+            "zoom": zoom,
+            "zoom_ok": bool(zoom is not None and zoom >= 0.1),
+            "tools_mapped": tools_mapped,
+            "tools_size": [tools_width, tools_height],
+            "tools_ok": bool(tools_mapped and tools_width >= 400 and tools_height >= 300),
+            "route_button_count": route_button_count,
+            "route_image_ok": bool(window is not None and window.current_route_path() is not None),
             "status": app.map_panel.status_var.get(),
             "error": app.map_panel._error,
             "pause_ok": pause_ok,
