@@ -204,6 +204,7 @@ class MapPanel(tk.Frame):
             self._localize_job = self.after(300, self._localize_loop)
             self.after(300, self._fit_map)
             self.after(1500, self._fit_map)
+            self.after(800, self._fit_after_load)
             self.loading.place_forget()
             self.status_var.set("地圖已載入")
             if hasattr(self, "map_status_var"):
@@ -226,9 +227,7 @@ class MapPanel(tk.Frame):
         )
         bar.pack(fill="x", padx=s(24), pady=(0, s(8)), before=self.body)
         inner = tk.Frame(bar, bg=theme.CARD)
-        inner.pack(fill="x", padx=s(10), pady=(s(7), s(2)))
-        second = tk.Frame(bar, bg=theme.CARD)
-        second.pack(fill="x", padx=s(10), pady=(0, s(7)))
+        inner.pack(fill="x", padx=s(10), pady=s(7))
 
         tk.Label(inner, text="區域", bg=theme.CARD, fg=theme.MUTED, font=f(8.2)).pack(side="left")
         choices = {"auto": "自動", "xysg": "新芽山谷", "fls": "弗利斯城邦", "xll": "夏露露村"}
@@ -251,71 +250,34 @@ class MapPanel(tk.Frame):
             inner, "回到位置", self.window.recenter, variant="secondary",
             height=30, font_size=8.5, parent_bg=theme.CARD,
         ).pack(side="left", padx=(0, s(6)))
+        self.tools_btn = PillButton(
+            inner, "☰ 功能選單", self._open_tools_menu, variant="primary",
+            height=30, font_size=8.5, parent_bg=theme.CARD,
+        )
+        self.tools_btn.pack(side="left", padx=(0, s(6)))
+
+        # Hidden widgets kept for existing label-update methods; every action
+        # is available from the one always-visible 功能選單 button.
         self.points_btn = PillButton(
             inner, "顯示點位", self._toggle_sidebar, variant="secondary",
             height=30, font_size=8.5, parent_bg=theme.CARD,
         )
-        self.points_btn.pack(side="left", padx=(0, s(6)))
         self.kibo_btn = PillButton(
             inner, "未捕捉", self._toggle_kibo, variant="secondary",
             height=30, font_size=8.5, parent_bg=theme.CARD,
         )
-        self.kibo_btn.pack(side="left", padx=(0, s(6)))
-        self.tools_btn = PillButton(
-            inner, "☰ 路線／工具", self._open_tools_menu, variant="secondary",
-            height=30, font_size=8.5, parent_bg=theme.CARD,
-        )
-        self.tools_btn.pack(side="left", padx=(0, s(6)))
         self.route_btn = PillButton(
-            second, f"路線：{self.window.route_label()}", self._open_route_menu,
+            inner, f"路線：{self.window.route_label()}", self._open_route_menu,
             variant="secondary", height=30, font_size=8.5, parent_bg=theme.CARD,
         )
-        self.route_btn.pack(side="left", padx=(0, s(6)))
-        for key, _label in self.window.route_options():
-            text = "關" if key == "" else key
-            PillButton(
-                second, text, lambda value=key: self._direct_route(value),
-                variant="ghost" if key else "secondary", height=26, font_size=7.8,
-                parent_bg=theme.CARD, padx=7,
-            ).pack(side="left", padx=(0, s(2)))
         self.draw_btn = PillButton(
-            second, "畫線", self.window.toggle_draw_mode, variant="secondary",
+            inner, "畫線", self.window.toggle_draw_mode, variant="secondary",
             height=30, font_size=8.5, parent_bg=theme.CARD,
         )
-        self.draw_btn.pack(side="left", padx=(0, s(6)))
-
-        more = tk.Menu(
-            self, tearoff=0, bg=theme.CARD, fg=theme.INK,
-            activebackground=theme.TEAL_SOFT, activeforeground=theme.INK,
-            relief="flat", bd=1,
-        )
-        more.add_command(label="懸浮小地圖", command=self.window.open_overlay_card)
-        more.add_command(label="畫線", command=self.window.toggle_draw_mode)
-        more.add_command(label="顯示／隱藏預設路線", command=self.window.toggle_route)
-        more.add_command(label="匯出繪製路線", command=self._export_routes)
-        more.add_command(label="匯入繪製路線", command=self._import_routes)
-        more.add_separator()
-        more.add_command(label="存檔 / 匯出", command=lambda: self.window.toggle_quick_card("save"))
-        more.add_command(label="快捷鍵", command=lambda: self.window.toggle_quick_card("keys"))
-        more.add_command(label="手機同步", command=self.window.toggle_lan)
-
-        def open_more() -> None:
-            try:
-                x = more_btn.winfo_rootx()
-                y = more_btn.winfo_rooty() + more_btn.winfo_height()
-                more.tk_popup(x, y)
-            finally:
-                more.grab_release()
-
-        more_btn = PillButton(
-            second, "更多", open_more, variant="secondary", height=30,
-            font_size=8.5, parent_bg=theme.CARD,
-        )
-        more_btn.pack(side="left")
 
         self.map_status_var = tk.StringVar(value=self.status_var.get())
         tk.Label(
-            second, textvariable=self.map_status_var, bg=theme.CARD, fg=theme.MUTED,
+            inner, textvariable=self.map_status_var, bg=theme.CARD, fg=theme.MUTED,
             font=f(8.2),
         ).pack(side="right")
         self.window.status.trace_add(
@@ -409,6 +371,8 @@ class MapPanel(tk.Frame):
                 command=lambda value=key: self._choose_route(value),
             )
         menu.add_separator()
+        menu.add_command(label="顯示／隱藏點位", command=self._toggle_sidebar)
+        menu.add_command(label="切換未捕捉", command=self._toggle_kibo)
         menu.add_command(label="重設地圖縮放", command=self._reset_map_view)
         menu.add_command(label="畫線／結束畫線", command=self.window.toggle_draw_mode)
         menu.add_command(label="懸浮小地圖", command=self.window.open_overlay_card)
@@ -483,6 +447,8 @@ class MapPanel(tk.Frame):
             mark = "✓ " if key == self.window.route_choice.get() else "   "
             add(mark + label, lambda value=key: self._popup_route(value))
         tk.Frame(frame, bg=theme.LINE, height=1).pack(fill="x", padx=s(8), pady=s(4))
+        add("顯示／隱藏點位", lambda: self._popup_action(self._toggle_sidebar))
+        add("切換未捕捉", lambda: self._popup_action(self._toggle_kibo))
         add("重設地圖縮放", lambda: self._popup_action(self._reset_map_view))
         add("畫線／結束畫線", lambda: self._popup_action(self.window.toggle_draw_mode))
         add("懸浮小地圖", lambda: self._popup_action(self.window.open_overlay_card))
@@ -492,6 +458,10 @@ class MapPanel(tk.Frame):
         add("清空目前路線格", lambda: self._popup_action(self._clear_route_slot))
         add("匯入繪製路線 JSON…", lambda: self._popup_action(self._import_routes))
         add("匯出繪製路線 JSON…", lambda: self._popup_action(self._export_routes))
+        tk.Frame(frame, bg=theme.LINE, height=1).pack(fill="x", padx=s(8), pady=s(4))
+        add("存檔／匯出", lambda: self._popup_action(lambda: self.window.toggle_quick_card("save")))
+        add("快捷鍵", lambda: self._popup_action(lambda: self.window.toggle_quick_card("keys")))
+        add("手機同步", lambda: self._popup_action(self.window.toggle_lan))
 
         popup.update_idletasks()
         w = max(240, popup.winfo_reqwidth())
@@ -723,8 +693,9 @@ class MapPanel(tk.Frame):
             from bsm.mapdata import SIZE
 
             width = self.window.canvas.winfo_width()
+            height = self.window.canvas.winfo_height()
             if width > 200:
-                target = max(0.08, min(0.22, (width - 36) / SIZE))
+                target = max(0.12, min(0.22, (max(width, height) - 40) / SIZE))
                 if target > self.window.zoom:
                     self.window.zoom = target
                 if self.window.fix is None:
@@ -732,6 +703,23 @@ class MapPanel(tk.Frame):
                 self.window.request_draw()
         except Exception:
             pass
+
+    def _fit_after_load(self, tries: int = 0) -> None:
+        """The first map build can take 10s; fit only once real data exists."""
+        if self.window is None:
+            return
+        try:
+            maps = getattr(self.window, "maps", None) or {}
+            ready = bool(maps.get(self.window.region)) and self.window.canvas.winfo_width() > 200
+        except (AttributeError, tk.TclError):
+            ready = False
+        if ready:
+            self._fit_map()
+            self.window.preview_zoom = None
+            self.window.request_draw()
+            return
+        if tries < 60:
+            self.after(500, lambda: self._fit_after_load(tries + 1))
 
     def _localize_loop(self) -> None:
         self._localize_job = None
