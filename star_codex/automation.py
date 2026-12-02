@@ -312,15 +312,25 @@ class GameSource:
         left, top, width, height = hwnd_client_rect(self.hwnd)
         if width < 320 or height < 200:
             raise AutomationError("遊戲視窗太小，無法讀取畫面。")
-        try:
-            img = ImageGrab.grab(bbox=(left, top, left + width, top + height), all_screens=True)
-        except OSError as exc:
-            raise AutomationError(f"截取畫面失敗：{exc}") from exc
-        img = img.convert("RGB")
-        if is_black_or_blank(img):
+        img = None
+        for attempt in range(8):
+            if attempt:
+                time.sleep(0.30)
+                self.refresh()
+                left, top, width, height = hwnd_client_rect(self.hwnd)
+            try:
+                candidate = ImageGrab.grab(
+                    bbox=(left, top, left + width, top + height), all_screens=True
+                ).convert("RGB")
+            except OSError as exc:
+                raise AutomationError(f"截取畫面失敗：{exc}") from exc
+            if not is_black_or_blank(candidate):
+                img = candidate
+                break
+        if img is None:
             raise AutomationError(
-                "讀到全黑畫面。請把遊戲改成「無邊框視窗」或「視窗化」模式，"
-                "獨佔全螢幕可能無法截圖。"
+                "連續讀到全黑畫面。若是點擊後的過場，請稍候再試；"
+                "若持續黑屏，請把遊戲改成「無邊框視窗」或「視窗化」模式。"
             )
         if self.fit_mode in {"auto", "letterbox"}:
             box = detect_content_box(img)
