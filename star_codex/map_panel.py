@@ -220,7 +220,9 @@ class MapPanel(tk.Frame):
         )
         bar.pack(fill="x", padx=s(24), pady=(0, s(8)), before=self.body)
         inner = tk.Frame(bar, bg=theme.CARD)
-        inner.pack(fill="x", padx=s(10), pady=s(7))
+        inner.pack(fill="x", padx=s(10), pady=(s(7), s(2)))
+        second = tk.Frame(bar, bg=theme.CARD)
+        second.pack(fill="x", padx=s(10), pady=(0, s(7)))
 
         tk.Label(inner, text="區域", bg=theme.CARD, fg=theme.MUTED, font=f(8.2)).pack(side="left")
         choices = {"auto": "自動", "xysg": "新芽山谷", "fls": "弗利斯城邦", "xll": "夏露露村"}
@@ -254,12 +256,12 @@ class MapPanel(tk.Frame):
         )
         self.kibo_btn.pack(side="left", padx=(0, s(6)))
         self.route_btn = PillButton(
-            inner, f"路線：{self.window.route_label()}", self._open_route_menu,
+            second, f"路線：{self.window.route_label()}", self._open_route_menu,
             variant="secondary", height=30, font_size=8.5, parent_bg=theme.CARD,
         )
         self.route_btn.pack(side="left", padx=(0, s(6)))
         self.draw_btn = PillButton(
-            inner, "畫線", self.window.toggle_draw_mode, variant="secondary",
+            second, "畫線", self.window.toggle_draw_mode, variant="secondary",
             height=30, font_size=8.5, parent_bg=theme.CARD,
         )
         self.draw_btn.pack(side="left", padx=(0, s(6)))
@@ -288,14 +290,14 @@ class MapPanel(tk.Frame):
                 more.grab_release()
 
         more_btn = PillButton(
-            inner, "更多", open_more, variant="secondary", height=30,
+            second, "更多", open_more, variant="secondary", height=30,
             font_size=8.5, parent_bg=theme.CARD,
         )
         more_btn.pack(side="left")
 
         self.map_status_var = tk.StringVar(value=self.status_var.get())
         tk.Label(
-            inner, textvariable=self.map_status_var, bg=theme.CARD, fg=theme.MUTED,
+            second, textvariable=self.map_status_var, bg=theme.CARD, fg=theme.MUTED,
             font=f(8.2),
         ).pack(side="right")
         self.window.status.trace_add(
