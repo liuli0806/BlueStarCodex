@@ -65,14 +65,15 @@ try:
     image = source.capture()
     state = classify_screen(image).state
     log(f"STATE {state}")
-    if state != "grid":
-        log("ABORT_NOT_GRID: 請先切到キボ図鑑的圖鑑選擇頁")
+    if state not in {"grid", "detail"}:
+        log(f"ABORT_BAD_STATE: {state}; 請先切到キボ図鑑的總圖鑑或星寵詳細頁")
         raise SystemExit(3)
 
     # Do not click the left margin on page 1: there is no arrow there, and a
-    # stray click can steal foreground from the game. The batch tells the user
-    # to leave the total codex on page 1.
-    log("PAGE1 assumed; skip rewind click")
+    # stray click can steal foreground from the game. Starting from a detail
+    # page is also fine: ScanEngine.ensure_grid() will expand it into the
+    # 8-column small codex.
+    log(f"START_FROM {state}; skip rewind click")
 
     store = CodexStore(OUT / "codex.json", data_dir=OUT / "data")
     store.clear()

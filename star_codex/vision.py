@@ -220,7 +220,9 @@ def classify_screen(img: Image.Image) -> ScreenInfo:
         return ScreenInfo("grid", bottom_edge, right_lum, top_edge, banner_edge)
 
     state = "unknown"
-    if right_lum > 0.80 and bottom_edge > 0.006:
+    if right_lum > 0.74 and bottom_edge > 0.0048 and top_edge < 0.012:
+        state = "detail"
+    elif right_lum > 0.80 and bottom_edge > 0.006:
         state = "detail"
     elif bottom_edge < 0.0045 and right_lum < 0.79 and (top_edge > 0.004 or banner_edge < 0.012):
         state = "grid"

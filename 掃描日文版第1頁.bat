@@ -18,18 +18,7 @@ if not exist ".venv\Scripts\python.exe" (
 )
 if exist "_tmp\jp_scan\result.json" del /q "_tmp\jp_scan\result.json"
 if exist "_tmp\jp_scan\scan.log" del /q "_tmp\jp_scan\scan.log"
-echo Scanning Japanese codex page 1 into _tmp\jp_scan (isolated).
-echo Leave the game on the total codex page 1. Do not move the mouse.
-echo.
+echo Starting Japanese codex page-1 scan in the background...
+echo The game window will stay in front. This window will close.
 start "" ".venv\Scripts\pythonw.exe" "jp_scan_page.py"
-echo Scan started; waiting for result...
-for /l %%i in (1,1,150) do (
-  if exist "_tmp\jp_scan\result.json" goto done
-  if exist "_tmp\jp_scan\scan.log" findstr /C:"FINAL_DONE" "_tmp\jp_scan\scan.log" >nul && goto done
-  timeout /t 1 /nobreak >nul
-)
-:done
-echo.
-type "_tmp\jp_scan\scan.log" 2>nul
-echo.
-pause
+exit /b 0
