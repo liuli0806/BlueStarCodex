@@ -135,5 +135,14 @@ class WikiLibrary:
         pet = self.get(number)
         return pet.map_url if pet else ""
 
+    def ordered_numbers(self) -> tuple[str, ...]:
+        if not hasattr(self, "_ordered"):
+            from .store import number_sort_key
+
+            self._ordered = tuple(
+                pet.number for pet in sorted(self.pets.values(), key=lambda p: number_sort_key(p.number))
+            )
+        return self._ordered
+
     def __len__(self) -> int:
         return len(self.pets)

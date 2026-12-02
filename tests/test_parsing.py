@@ -93,6 +93,10 @@ class WikiTests(unittest.TestCase):
         self.assertEqual(wiki.get("010").name, "嘟嚕")
         maps = sum(1 for pet in wiki.pets.values() if pet.locations)
         self.assertGreater(maps, 100)
+        ordered = wiki.ordered_numbers()
+        # Page 3, slots 4 and 19 are the two A-variants the JP OCR often drops.
+        self.assertEqual(ordered[2 * 24 + 3], "49A")
+        self.assertEqual(ordered[2 * 24 + 18], "61A")
 
 
 class StoreTests(unittest.TestCase):

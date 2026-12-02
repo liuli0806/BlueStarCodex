@@ -758,6 +758,15 @@ class ScanEngine:
                 return pet
         return None
 
+    def _expected_number(self, page_no: int, slot: int) -> str:
+        rows = int(self.settings.get("grid_rows", 3))
+        cols = int(self.settings.get("grid_cols", 8))
+        index = (page_no - 1) * rows * cols + (slot - 1)
+        ordered = self.wiki.ordered_numbers()
+        if index < 0 or index >= len(ordered):
+            return ""
+        return ordered[index]
+
     def _ocr_pending(self, page_no: int, pending: list[dict[str, Any]], result: ScanPageResult) -> list[PetRecord]:
         if not pending:
             return []
@@ -777,6 +786,18 @@ class ScanEngine:
             lines = ocr_result.get(f"p{page_no}_s{item['slot']}_combined", [])
             text = all_text(lines)
             number = parse_number(text)
+            expected = self._expected_number(page_no, int(item["slot"]))
+            if expected:
+                if not number:
+                    number = expected
+                    self.log(f"第 {item['slot']} 格編號未讀到，依 wiki 順序補回 NO.{expected}。", "warn")
+                elif number != expected and number.rstrip("ABC") == expected.rstrip("ABC"):
+                    # The JP UI often renders the A suffix very small; OCR
+                    # reads NO.49A as NO.49 / NO.61A as NO.61. The codex order
+                    # disambiguates the two variants without trusting the
+                    # count from the wrong card.
+                    self.log(f"第 {item['slot']} 格編號 NO.{number} 修正為 NO.{expected}。", "warn")
+                    number = expected
             if not number:
                 failed_numbers.append(item)
                 continue
