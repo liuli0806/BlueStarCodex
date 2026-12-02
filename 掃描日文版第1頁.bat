@@ -1,11 +1,15 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-net session >nul 2>&1
-if not "%errorlevel%"=="0" (
-  echo Requesting administrator permission...
-  powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
-  exit /b
+whoami /groups | findstr /C:"S-1-16-12288" >nul
+if errorlevel 1 (
+  echo.
+  echo This test needs administrator rights.
+  echo Close this window, right-click this BAT, then choose
+  echo "Run as administrator".
+  echo.
+  pause
+  exit /b 1
 )
 if not exist ".venv\Scripts\python.exe" (
   echo .venv not found. Install requirements first.
