@@ -31,3 +31,4 @@ _secret/
 Thumbs.db
 desktop.ini
 .DS_Store
+release/
