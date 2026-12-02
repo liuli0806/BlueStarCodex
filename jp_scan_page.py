@@ -39,10 +39,10 @@ import tkinter as tk
 _root = tk.Tk()
 _root.withdraw()
 
-from star_codex.automation import GameSource, ScanEngine, find_game_window
+from star_codex.automation import GRID_LEFT, GameSource, ScanEngine, find_game_window
 from star_codex.config import load_settings
 from star_codex.store import CodexStore
-from star_codex.vision import classify_screen
+from star_codex.vision import classify_screen, fingerprint_diff, grid_fingerprint
 
 try:
     settings = load_settings()
@@ -68,6 +68,21 @@ try:
     if state != "grid":
         log("ABORT_NOT_GRID: 請先切到キボ図鑑的圖鑑選擇頁")
         raise SystemExit(3)
+
+    # Rewind to page 1. On page 1 the left arrow is absent and the fingerprint
+    # does not change.
+    for attempt in range(8):
+        before = grid_fingerprint(image)
+        source.click_ratio(*GRID_LEFT)
+        time.sleep(0.35)
+        image = source.capture()
+        if classify_screen(image).state != "grid":
+            log("ABORT_BAD_STATE while rewinding")
+            raise SystemExit(4)
+        changed = fingerprint_diff(before, grid_fingerprint(image))
+        log(f"REWIND {attempt} {changed:.2f}")
+        if changed < 1.0:
+            break
 
     store = CodexStore(OUT / "codex.json", data_dir=OUT / "data")
     store.clear()

@@ -344,10 +344,18 @@ class MapPanel(tk.Frame):
             # APbetterMap's custom Canvas controls cache their labels in
             # Python attributes; convert those too or paint() will restore
             # Simplified text on the next hover/resize.
-            for attr in ("label", "text"):
+            for attr in ("label", "text", "tip"):
                 value = getattr(item, attr, None)
                 if isinstance(value, str) and value:
                     setattr(item, attr, converter.convert(value))
+            if item.winfo_class() == "Menu":
+                try:
+                    for index in range(item.index("end") + 1):
+                        label = item.entrycget(index, "label")
+                        if label:
+                            item.entryconfigure(index, label=converter.convert(label))
+                except tk.TclError:
+                    pass
             if item.winfo_class() == "Canvas":
                 for canvas_item in item.find_all():
                     try:
