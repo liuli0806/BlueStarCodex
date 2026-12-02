@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from star_codex.vision import classify_screen, detect_content_box, detect_grid_layout
+from star_codex.vision import classify_screen, detect_content_box, detect_grid_layout, is_locked_at
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -59,6 +59,19 @@ class ViewportTests(unittest.TestCase):
         self.assertEqual(layout.rows, 3)
         self.assertGreaterEqual(layout.cols, 6)
         self.assertEqual(classify_screen(img).state, "grid")
+
+    def test_japanese_small_grid_locked_cards(self):
+        img = Image.open(ROOT / "samples" / "jp_small.webp").convert("RGB")
+        layout = detect_grid_layout(img)
+        self.assertIsNotNone(layout)
+        self.assertEqual((layout.cols, layout.rows), (8, 3))
+        unlocked = {
+            (0, 6), (1, 4), (1, 5), (2, 3), (2, 4),
+        }
+        for row, y in enumerate(layout.ys):
+            for col, x in enumerate(layout.xs):
+                with self.subTest(row=row, col=col):
+                    self.assertEqual(is_locked_at(img, x, y), (row, col) not in unlocked)
 
     def test_ratio_mapping_inside_letterbox(self):
         canvas = black_canvas(1600, 1000)

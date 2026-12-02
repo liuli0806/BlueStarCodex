@@ -64,6 +64,49 @@ def detect_grid_layout(img: Image.Image) -> GridLayout | None:
         bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
         gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
         height, width = gray.shape
+
+        def clusters(values: list[float], tolerance: float) -> list[float]:
+            groups: list[list[float]] = []
+            for value in sorted(values):
+                if not groups or value - groups[-1][-1] > tolerance:
+                    groups.append([value])
+                else:
+                    groups[-1].append(value)
+            return [sum(group) / len(group) for group in groups if len(group) >= 1]
+
+        # Card outlines are more reliable than silhouettes: they exist for
+        # both locked and unlocked cards and give the exact 8/7/6-column
+        # layout of the current UI scale.
+        edges = cv2.Canny(gray, 40, 110)
+        edges = cv2.dilate(edges, np.ones((3, 3), np.uint8), iterations=1)
+        contours, _ = cv2.findContours(edges, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
+        card_centers: list[tuple[float, float, int]] = []
+        for contour in contours:
+            x, y, bw, bh = cv2.boundingRect(contour)
+            area = bw * bh
+            if area < width * height * 0.003 or area > width * height * 0.035:
+                continue
+            if not (0.55 < bw / max(1, bh) < 1.0):
+                continue
+            if bw < width * 0.04 or bh < height * 0.05:
+                continue
+            card_centers.append(((x + bw / 2) / width, (y + bh / 2) / height, area))
+        if len(card_centers) >= 10:
+            # Deduplicate nested contour hits at nearly the same center.
+            card_centers.sort(key=lambda item: item[2], reverse=True)
+            kept: list[tuple[float, float, int]] = []
+            for center in card_centers:
+                if any(abs(center[0] - other[0]) < 0.025 and abs(center[1] - other[1]) < 0.04
+                       for other in kept):
+                    continue
+                kept.append(center)
+            xs = clusters([x for x, _y, _a in kept], 0.055)
+            ys = clusters([y for _x, y, _a in kept], 0.08)
+            if len(xs) >= 6 and len(ys) == 3:
+                gaps = [b - a for a, b in zip(ys, ys[1:])]
+                if min(gaps) > 0 and max(gaps) / min(gaps) < 1.35:
+                    return GridLayout(len(xs), len(ys), xs, ys)
+
         mask = (gray < 95).astype(np.uint8) * 255
         mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
         mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
@@ -81,15 +124,6 @@ def detect_grid_layout(img: Image.Image) -> GridLayout | None:
             boxes.append(((x + bw / 2) / width, (y + bh / 2) / height))
         if len(boxes) < 6:
             return None
-
-        def clusters(values: list[float], tolerance: float) -> list[float]:
-            groups: list[list[float]] = []
-            for value in sorted(values):
-                if not groups or value - groups[-1][-1] > tolerance:
-                    groups.append([value])
-                else:
-                    groups[-1].append(value)
-            return [sum(group) / len(group) for group in groups if len(group) >= 1]
 
         xs = clusters([x for x, _ in boxes], 0.055)
         ys = clusters([y for _, y in boxes], 0.08)
@@ -119,7 +153,10 @@ def detect_grid_layout(img: Image.Image) -> GridLayout | None:
 
         xs = regularize(xs, 8)
         ys = regularize(ys, 3)
-        if len(xs) < 6 or len(ys) < 2:
+        if len(xs) < 6 or len(ys) != 3:
+            return None
+        gaps = [b - a for a, b in zip(ys, ys[1:])]
+        if min(gaps) <= 0 or max(gaps) / min(gaps) >= 1.35:
             return None
         return GridLayout(len(xs), len(ys), xs, ys)
     except Exception:
@@ -216,7 +253,7 @@ def classify_screen(img: Image.Image) -> ScreenInfo:
     # The codex card grid is the strongest signal. The JP total-codex screen
     # has 6/7 columns and can otherwise be mistaken for the detail screen.
     layout = detect_grid_layout(img)
-    if layout is not None and layout.rows >= 2 and layout.cols >= 5:
+    if layout is not None and layout.rows == 3 and layout.cols >= 5:
         return ScreenInfo("grid", bottom_edge, right_lum, top_edge, banner_edge)
 
     state = "unknown"

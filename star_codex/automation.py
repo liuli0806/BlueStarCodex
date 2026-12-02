@@ -538,7 +538,7 @@ class ScanEngine:
                     return result[0]
             raise AutomationError("目前畫面不是星臨圖誌。")
         layout = detect_grid_layout(img)
-        if info.state == "grid" or (layout is not None and layout.rows >= 2 and layout.cols >= 5):
+        if info.state == "grid" or (layout is not None and layout.rows == 3 and layout.cols >= 5):
             # The JP total codex is 6/7 columns; first open the small expanded
             # codex (8 columns) that the scanner knows how to traverse.
             if layout is not None and layout.cols < 8:
