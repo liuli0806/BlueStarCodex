@@ -69,7 +69,7 @@ from star_codex.widgets import (
 from star_codex.theme import s, f
 
 
-APP_TITLE = "星臨圖誌助手"
+APP_TITLE = "藍原科技震撼人心"
 FILTERS = [
     ("all", "全部"),
     ("uncaught", "未捕捉"),
@@ -561,8 +561,8 @@ class StarCodexApp(tk.Tk):
         logo.place(x=s(20), y=s(28))
         logo.create_oval(s(1), s(1), s(45), s(45), fill=theme.SIDEBAR_SOFT, outline=theme.TEAL_DARK)
         logo.create_text(s(23), s(22), text="✦", fill=theme.TEAL_MID, font=f(19, "bold"))
-        tk.Label(brand, text="星臨圖誌", bg=theme.SIDEBAR, fg="#FFFFFF", font=f(15, "bold")).place(x=s(76), y=s(27))
-        tk.Label(brand, text="星結助手", bg=theme.SIDEBAR, fg=theme.SIDEBAR_MUTED, font=f(9)).place(x=s(78), y=s(54))
+        tk.Label(brand, text="藍原科技", bg=theme.SIDEBAR, fg="#FFFFFF", font=f(15, "bold")).place(x=s(76), y=s(27))
+        tk.Label(brand, text="震撼人心", bg=theme.SIDEBAR, fg=theme.SIDEBAR_MUTED, font=f(9)).place(x=s(78), y=s(54))
 
         tk.Frame(self.sidebar, bg="#245048", height=1).pack(fill="x", padx=s(18), pady=(0, s(12)))
 
@@ -1763,7 +1763,7 @@ class StarCodexApp(tk.Tk):
         intro = RoundedCard(inner, fill=theme.SIDEBAR, border=theme.SIDEBAR, radius=18, shadow=True)
         intro.grid(row=0, column=0, sticky="ew", pady=(0, s(12)))
         ib = intro.body
-        tk.Label(ib, text="星結助手怎麼運作？", bg=theme.SIDEBAR, fg="#FFFFFF", font=f(16, "bold")).pack(anchor="w", padx=s(20), pady=(s(16), s(4)))
+        tk.Label(ib, text="藍原科技怎麼運作？", bg=theme.SIDEBAR, fg="#FFFFFF", font=f(16, "bold")).pack(anchor="w", padx=s(20), pady=(s(16), s(4)))
         tk.Label(
             ib, text="助手只做兩件事：把遊戲畫面截圖下來辨識、像你一樣點滑鼠翻圖鑑。\n不讀取遊戲記憶體、不修改存檔，也不會送出任何資料。",
             bg=theme.SIDEBAR, fg=theme.SIDEBAR_TEXT, font=f(9.2), justify="left",
@@ -1968,7 +1968,7 @@ class StarCodexApp(tk.Tk):
         tk.Label(ab, text="關於", bg=theme.CARD_SOFT, fg=theme.INK, font=f(12, "bold")).pack(anchor="w", padx=s(16), pady=(s(12), s(2)))
         tk.Label(
             ab,
-            text=f"星臨圖誌助手 v{__version__} · Windows 內建 OCR（{self.settings.get('ocr_language', 'zh-Hant-HK')}）\n"
+            text=f"藍原科技震撼人心 v{__version__} · Windows 內建 OCR（{self.settings.get('ocr_language', 'zh-Hant-HK')}）\n"
                  "只讀取螢幕並模擬滑鼠點擊，不修改遊戲資料。使用自動操作前請自行評估風險。",
             bg=theme.CARD_SOFT, fg=theme.MUTED, font=f(8.2), justify="left",
         ).pack(anchor="w", padx=s(16), pady=(0, s(8)))
@@ -2257,7 +2257,7 @@ class StarCodexApp(tk.Tk):
                 "需要管理員權限",
                 "遊戲目前以管理員身分執行，助手不是。\n\n"
                 "Windows 會攔截非管理員程式對遊戲的滑鼠點擊。\n"
-                "請先關閉助手，右鍵 BlueStarCodex.exe（或 啟動星結助手.bat）→「以管理員身分執行」，"
+                "請先關閉助手，右鍵 藍原科技震撼人心.exe（或 啟動藍原科技.bat）→「以管理員身分執行」，"
                 "或按掃描頁的「以管理員重新啟動」。",
                 parent=self,
             )

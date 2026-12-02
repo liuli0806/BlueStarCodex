@@ -39,24 +39,22 @@ from . import widgets
 from .widgets import (DarkList, Pill, Row, SearchField, Segmented, StatusChip, layer_groups, rounded,
                       rounded_coords)
 
-ROUTE_OPTIONS = {
-    "fls": [
-        ("", "關閉"),
-        ("fls_route1_full", "掃圖路線"),
-        ("fls_route2_minimal", "極簡掃圖路線"),
-    ],
-    "xysg": [
-        ("", "關閉"),
-        ("xysg_route1_full", "掃圖路線"),
-        ("xysg_route2_minimal", "極簡掃圖路線"),
-        ("xysg_route3_moth", "幻蝶影蝠定向"),
-    ],
+ROUTE_SLOTS = 6
+DEFAULT_ROUTES = {
+    "fls": {
+        "1": ("fls_route1_full", "掃圖路線"),
+        "2": ("fls_route2_minimal", "極簡掃圖路線"),
+    },
+    "xysg": {
+        "1": ("xysg_route1_full", "掃圖路線"),
+        "2": ("xysg_route2_minimal", "極簡掃圖路線"),
+        "3": ("xysg_route3_moth", "幻蝶影蝠定向"),
+    },
 }
 
 
 def route_default(region):
-    options = ROUTE_OPTIONS.get(region, [])
-    return options[1][0] if len(options) > 1 else ""
+    return "1"
 
 
 CHOICES = {"auto": "自动", **REGIONS}
@@ -112,11 +110,20 @@ class MapWindow:
         self.only_unfinished_kibo = tk.BooleanVar(
             value=bool(self.store.data.get("only_unfinished_kibo", False))
         )
+        self.route_slots = self.store.data.setdefault("route_slots", {})
+        for region_name, defaults in DEFAULT_ROUTES.items():
+            slots = self.route_slots.setdefault(region_name, {})
+            for number in ("1", "2", "3", "4", "5", "6"):
+                item = slots.setdefault(number, {})
+                if not item.get("image") and number in defaults:
+                    item["image"], item["label"] = defaults[number]
+                item.setdefault("label", "空白")
         saved_routes = self.store.data.get("route_choice", {})
-        self.route_choice = tk.StringVar(
-            value=saved_routes.get("xysg", route_default("xysg"))
-            if isinstance(saved_routes, dict) else route_default("xysg")
-        )
+        saved_slot = saved_routes.get("xysg") if isinstance(saved_routes, dict) else None
+        if saved_slot not in {"1", "2", "3", "4", "5", "6"}:
+            saved_slot = route_default("xysg")
+        self.route_choice = tk.StringVar(value=saved_slot)
+        self.route_revision = 0
         self._route_images = {}
         self.migration_search = self.migration_card = self.migration_notice_timer = None
         self.migration_manual = False
@@ -493,8 +500,20 @@ class MapWindow:
         """PIL pin for the separate overlay canvas."""
         return self._pin_pil(point, done)
 
+    def _slots(self, region=None):
+        region = region or self.region
+        saved = self.route_slots.setdefault(region, {})
+        for number in ("1", "2", "3", "4", "5", "6"):
+            saved.setdefault(number, {"image": "", "label": "空白"})
+        return saved
+
     def route_options(self):
-        return ROUTE_OPTIONS.get(self.region, [("", "關閉")])
+        slots = self._slots()
+        result = [("", "關閉")]
+        for number in ("1", "2", "3", "4", "5", "6"):
+            label = str(slots[number].get("label") or "空白")
+            result.append((number, f"路線 {number}：{label}"))
+        return result
 
     def route_label(self):
         key = self.route_choice.get()
@@ -505,6 +524,7 @@ class MapWindow:
         if key not in valid:
             key = route_default(self.region)
         self.route_choice.set(key)
+        self.route_revision += 1
         if save:
             saved = self.store.data.setdefault("route_choice", {})
             saved[self.region] = key
@@ -513,6 +533,41 @@ class MapWindow:
         self.overlay_revision += 1
         self.request_draw()
 
+    def set_route_slot_image(self, slot, path, label=""):
+        slot = str(slot)
+        if slot not in {"1", "2", "3", "4", "5", "6"}:
+            raise ValueError("路線格必須是 1–6")
+        item = self._slots()[slot]
+        item["image"] = str(path)
+        item["label"] = label or Path(path).stem
+        self.store.data["route_slots"] = self.route_slots
+        self.set_route_choice(slot)
+        self.schedule_save()
+
+    def clear_route_slot(self, slot):
+        slot = str(slot)
+        item = self._slots()[slot]
+        item["image"] = ""
+        item["label"] = "空白"
+        self.store.data["route_slots"] = self.route_slots
+        self.route_revision += 1
+        self._route_images.pop(self.region, None)
+        self.schedule_save()
+        self.overlay_revision += 1
+        self.request_draw()
+
+    def current_route_path(self):
+        key = self.route_choice.get()
+        if not key:
+            return None
+        image_ref = str(self._slots()[key].get("image") or "")
+        if not image_ref:
+            return None
+        path = Path(image_ref)
+        if not path.is_absolute():
+            path = ASSET_ROOT / "assets" / "routes" / f"{image_ref}.png"
+        return path if path.exists() else None
+
     def route_image(self):
         key = self.route_choice.get()
         if not key:
@@ -520,8 +575,8 @@ class MapWindow:
         region = self.region
         image = self._route_images.get(region)
         if image is None:
-            path = ASSET_ROOT / "assets" / "routes" / f"{key}.png"
-            if not path.exists():
+            path = self.current_route_path()
+            if path is None:
                 return None
             try:
                 image = Image.open(path).convert("RGBA")
@@ -583,6 +638,8 @@ class MapWindow:
             tuple(sorted(self.store.data["filters"].items())),
             bool(self.hide_done.get()),
             bool(self.only_unfinished_kibo.get()),
+            self.route_choice.get(),
+            self.route_revision,
             self.star_progress.caught_count,
             len(self.done),
         )
@@ -1419,6 +1476,7 @@ class MapWindow:
                 saved.get(region, route_default(region))
                 if isinstance(saved, dict) else route_default(region)
             )
+            self.route_revision += 1
 
     # 夏露露村是建筑密集的小村子，同样缩放下显得太小；第一次进入时默认放大一些。
     REGION_ZOOM_FACTOR = {"xll": 2.0}
@@ -2373,7 +2431,8 @@ class MapWindow:
             return
         margin = 72
         version, cells = self.visible_coverage(self.region)
-        key = data, width, height, zoom, self.region, version, C.name
+        key = (data, width, height, zoom, self.region, version, C.name,
+               self.route_choice.get(), self.route_revision)
         cached = self.map_cache
         if cached and cached[0] == key:
             dx = (cached[1][0]-self.center[0])*zoom

@@ -174,7 +174,8 @@ try {{
     if (Test-Path -LiteralPath $stage) {{ Remove-Item -LiteralPath $stage -Recurse -Force }}
     New-Item -ItemType Directory -Force -Path $stage | Out-Null
     Expand-Archive -LiteralPath '{q(zip_path)}' -DestinationPath $stage -Force
-    $root = Join-Path $stage 'BlueStarCodex'
+    $root = Get-ChildItem -LiteralPath $stage -Directory | Select-Object -First 1
+    if ($root) {{ $root = $root.FullName }} else {{ $root = $stage }}
     Get-ChildItem -LiteralPath $root -Force | Where-Object {{ $_.Name -ne 'data' }} | ForEach-Object {{
         Copy-Item -LiteralPath $_.FullName -Destination '{q(app_dir)}' -Recurse -Force
     }}

@@ -1,4 +1,4 @@
-# 星臨圖誌助手 · BlueStarCodex
+# 藍原科技震撼人心
 
 用來查看《藍色星原：旅謠》星臨圖誌裡，哪一隻星寵還有星結次數沒完成。
 
@@ -6,7 +6,7 @@
 
 > **Windows 10 / 11 · 免 Python · 免 BAT · 支援繁中／簡中／日文客戶端**
 
-[下載最新 Release](https://github.com/liuli0806/BlueStarCodex/releases/latest) · [原始碼建置](docs/BUILD_EXE.md) · [APbetterMap 致謝](ATTRIBUTION.md)
+[下載最新 Release](https://github.com/liuli0806/BlueStarCodex/releases/latest) · [藍原科技震撼人心 v1.2.0](https://github.com/liuli0806/BlueStarCodex/releases/latest) · [原始碼建置](docs/BUILD_EXE.md) · [APbetterMap 致謝](ATTRIBUTION.md)
 
 ![總覽](shots/overview.png)
 
@@ -44,8 +44,9 @@
 - 懸浮小地圖路線沿線顯示方向箭頭，不必看到線尾才知道方向。
 - 懸浮小地圖與主地圖共用圖層 filters 與 pin 圖示（頭像／捕捉狀態）。
 - 弗利斯／新芽山谷預設路線圖 1：紅、黃、紫三條 8192 路線與方向箭頭。
-- 地圖工具列「路線」可切換：掃圖路線／極簡掃圖路線／（新芽山谷）幻蝶影蝠定向／關閉。
-- 地圖「更多」可匯入／匯出自己繪製的路線 JSON。
+- 地圖工具列「路線」提供 **路線格 1–6**：可隨時切換或選「關閉」；每格可獨立匯入 PNG/JPG 路線圖。
+- 預設路線格：弗利斯 1–2、新芽山谷 1–3（掃圖／極簡／幻蝶影蝠定向），4–6 可自行添加。
+- 地圖「路線」／「更多」可直接匯入／匯出目前路線圖，也可匯入／匯出自己繪製的路線 JSON。
 - 圖鑑詳細頁提供「Wiki」與「我們的地圖」兩個入口。
 
 ![掃描中心](shots/scan.png)
@@ -58,7 +59,7 @@
 
 - Windows 10 / 11 64-bit
 - 遊戲使用**視窗化**或**無邊框視窗**
-- 解壓到**可寫入的資料夾**（例如桌面或 `D:\BlueStarCodex`），不要放在 `C:\Program Files`
+- 解壓到**可寫入的資料夾**（例如桌面或 `D:\藍原科技震撼人心`），不要放在 `C:\Program Files`
 - 若遊戲以管理員執行，助手也要用管理員執行
 - 安裝對應的 **Windows OCR 語言包**
 
@@ -92,9 +93,9 @@ $null = [Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType = WindowsR
 
 ## 下載與安裝
 
-1. 到 [Releases](https://github.com/liuli0806/BlueStarCodex/releases/latest) 下載 `BlueStarCodex-v1.1.4-win64.zip`
+1. 到 [Releases](https://github.com/liuli0806/BlueStarCodex/releases/latest) 下載 `藍原科技震撼人心-v1.2.0-win64.zip`
 2. 解壓縮到可寫入的資料夾
-3. 執行 `BlueStarCodex.exe`
+3. 執行 `藍原科技震撼人心.exe`
 
 不需要 Python，也不需要 `.bat`。
 
@@ -176,9 +177,9 @@ maps/
 | 找不到遊戲視窗 | 先開遊戲，再按「重新偵測」；JP 版程序是 `AzurPromiliaJP.exe` |
 | 日文結果全部錯誤 | 安裝 Windows 日本語 OCR，掃描中心選「日本語」後重新掃描 |
 | 缺少日文 OCR | 設定 → 語言與地區 → 日本語 → 語言選項 → 光學字元辨識 |
-| 星結次數抓到任務數字 | 更新到 v1.1.4；已移除 `N回` 任務誤判並改用右下橫幅區域 |
-| 清除紀錄後地圖沒變 | 更新到 v1.1.4；清除時會同步 `star_progress.json` |
-| 掃描到某一格顯示「詳細頁消失」 | v1.1.4 會先等待載入；只有回到圖鑑才重開該卡，逾時才跳過該格 |
+| 星結次數抓到任務數字 | 更新到 v1.2.0；已移除 `N回` 任務誤判並改用右下橫幅區域 |
+| 清除紀錄後地圖沒變 | 更新到 v1.2.0；清除時會同步 `star_progress.json` |
+| 掃描到某一格顯示「詳細頁消失」 | v1.2.0 會先等待載入；只有回到圖鑑才重開該卡，逾時才跳過該格 |
 | 手動更新後被掃描覆蓋 | 手動值會保留；自動 OCR 未知不會覆蓋 manual 值 |
 | 地圖空白／載入失敗 | 確認 `maps/tiles`、`maps/poi`、`maps/native` 存在 |
 | 遊戲改版後點錯位置 | 座標集中在 `star_codex/vision.py`，需要重新校正 |
@@ -218,4 +219,4 @@ EXE 建置請見 [docs/BUILD_EXE.md](docs/BUILD_EXE.md)。原始碼 clone 不含
 
 ---
 
-目前版本：**v1.1.4**
+目前版本：**v1.2.0**

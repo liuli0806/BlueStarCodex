@@ -37,7 +37,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name="BlueStarCodex",
+    name="藍原科技震撼人心",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -52,5 +52,5 @@ coll = COLLECT(
     a.datas,
     strip=False,
     upx=False,
-    name="BlueStarCodex",
+    name="藍原科技震撼人心",
 )

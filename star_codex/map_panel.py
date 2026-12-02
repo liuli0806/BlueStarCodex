@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import importlib.util
 import re
+import shutil
 import sys
 import threading
 import tkinter as tk
@@ -16,6 +17,7 @@ from tkinter import filedialog, messagebox, ttk
 from typing import Any, Callable
 
 from . import theme
+from .config import DATA_DIR
 from .widgets import PillButton, f, s
 
 APP_DIR = Path(__file__).resolve().parents[1]
@@ -256,6 +258,11 @@ class MapPanel(tk.Frame):
             variant="secondary", height=30, font_size=8.5, parent_bg=theme.CARD,
         )
         self.route_btn.pack(side="left", padx=(0, s(6)))
+        self.draw_btn = PillButton(
+            inner, "畫線", self.window.toggle_draw_mode, variant="secondary",
+            height=30, font_size=8.5, parent_bg=theme.CARD,
+        )
+        self.draw_btn.pack(side="left", padx=(0, s(6)))
 
         more = tk.Menu(
             self, tearoff=0, bg=theme.CARD, fg=theme.INK,
@@ -317,6 +324,60 @@ class MapPanel(tk.Frame):
         self.window.toggle_sidebar()
         self.points_btn.set_text("隱藏點位" if not self.window.store.data.get("collapsed") else "顯示點位")
 
+    def _import_route_image(self) -> None:
+        if self.window is None:
+            return
+        path = filedialog.askopenfilename(
+            parent=self, title="匯入路線圖到目前路線格",
+            filetypes=[("路線圖", "*.png *.jpg *.jpeg *.webp"), ("所有檔案", "*.*")],
+        )
+        if not path:
+            return
+        slot = self.window.route_choice.get() or "1"
+        target_dir = DATA_DIR / "routes"
+        target_dir.mkdir(parents=True, exist_ok=True)
+        suffix = Path(path).suffix.lower() or ".png"
+        target = target_dir / f"{self.window.region}_slot{slot}{suffix}"
+        try:
+            shutil.copy2(path, target)
+            self.window.set_route_slot_image(slot, str(target), Path(path).stem)
+            self.route_btn.set_text(f"路線：{self.window.route_label()}")
+            self.status_var.set(f"路線圖已匯入路線 {slot}")
+        except Exception as exc:  # noqa: BLE001
+            messagebox.showerror("匯入路線圖失敗", str(exc), parent=self)
+
+    def _clear_route_slot(self) -> None:
+        if self.window is None:
+            return
+        slot = self.window.route_choice.get()
+        if not slot:
+            messagebox.showinfo("清空路線格", "目前是關閉狀態，請先選一個路線格。", parent=self)
+            return
+        if not messagebox.askyesno("清空路線格", f"清空路線 {slot} 的圖片？", parent=self):
+            return
+        self.window.clear_route_slot(slot)
+        self.route_btn.set_text(f"路線：{self.window.route_label()}")
+
+    def _export_route_image(self) -> None:
+        if self.window is None:
+            return
+        source = self.window.current_route_path()
+        if source is None or not Path(source).exists():
+            messagebox.showinfo("匯出路線圖", "目前路線格沒有可匯出的路線圖。", parent=self)
+            return
+        path = filedialog.asksaveasfilename(
+            parent=self, title="匯出目前路線圖", defaultextension=".png",
+            filetypes=[("PNG 路線圖", "*.png"), ("所有檔案", "*.*")],
+            initialfile=f"{self.window.region}_route{self.window.route_choice.get()}.png",
+        )
+        if not path:
+            return
+        try:
+            shutil.copy2(source, path)
+            self.status_var.set("路線圖已匯出")
+        except Exception as exc:  # noqa: BLE001
+            messagebox.showerror("匯出路線圖失敗", str(exc), parent=self)
+
     def _open_route_menu(self) -> None:
         if self.window is None:
             return
@@ -329,6 +390,12 @@ class MapPanel(tk.Frame):
                 label=("✓ " if key == self.window.route_choice.get() else "   ") + label,
                 command=lambda value=key: self._choose_route(value),
             )
+        menu.add_separator()
+        menu.add_command(label="匯入路線圖到目前格…", command=self._import_route_image)
+        menu.add_command(label="匯出目前格路線圖…", command=self._export_route_image)
+        menu.add_command(label="清空目前路線格", command=self._clear_route_slot)
+        menu.add_command(label="匯入繪製路線 JSON…", command=self._import_routes)
+        menu.add_command(label="匯出繪製路線 JSON…", command=self._export_routes)
         try:
             x = self.route_btn.winfo_rootx()
             y = self.route_btn.winfo_rooty() + self.route_btn.winfo_height()
