@@ -104,6 +104,7 @@ class MapPanel(tk.Frame):
         self._active_menu = None
         self._tools_popup = None
         self._tools_panel = None
+        self._tools_dialog = None
 
     def start(self) -> None:
         if self._started:
@@ -409,10 +410,95 @@ class MapPanel(tk.Frame):
     def _open_tools_menu(self) -> None:
         if self.window is None:
             return
-        if self._tools_panel is not None:
-            self._close_tools_panel()
-            return
-        self._show_tools_panel()
+        if self._tools_dialog is not None:
+            try:
+                self._tools_dialog.lift()
+                self._tools_dialog.focus_force()
+                return
+            except tk.TclError:
+                self._tools_dialog = None
+        self._show_tools_dialog()
+
+    def _close_tools_dialog(self) -> None:
+        dialog, self._tools_dialog = self._tools_dialog, None
+        if dialog is not None:
+            try:
+                dialog.grab_release()
+                dialog.destroy()
+            except tk.TclError:
+                pass
+
+    def _show_tools_dialog(self) -> None:
+        dialog = tk.Toplevel(self)
+        self._tools_dialog = dialog
+        dialog.title("繪製與路線")
+        dialog.configure(bg=theme.CARD)
+        dialog.transient(self.winfo_toplevel())
+        dialog.resizable(False, False)
+        dialog.protocol("WM_DELETE_WINDOW", self._close_tools_dialog)
+        body = tk.Frame(dialog, bg=theme.CARD)
+        body.pack(fill="both", expand=True, padx=s(14), pady=s(12))
+
+        tk.Label(
+            body, text="路線圖", bg=theme.CARD, fg=theme.INK,
+            font=f(10, "bold"), anchor="w",
+        ).grid(row=0, column=0, columnspan=7, sticky="w", pady=(0, s(4)))
+        for index, (key, label) in enumerate(self.window.route_options()):
+            text = "關閉" if key == "" else f"路線 {key}"
+            tk.Button(
+                body, text=text, command=lambda value=key: self._dialog_route(value),
+                relief="flat", bd=0, bg=theme.BG_SOFT, fg=theme.INK,
+                activebackground=theme.TEAL_SOFT, activeforeground=theme.INK,
+                font=f(8.2), padx=s(8), pady=s(4), cursor="hand2",
+            ).grid(row=1 + index // 4, column=index % 4, sticky="ew", padx=(0, s(4)), pady=(0, s(4)))
+        for column in range(4):
+            body.grid_columnconfigure(column, weight=1)
+
+        tk.Label(
+            body, text="工具", bg=theme.CARD, fg=theme.INK,
+            font=f(10, "bold"), anchor="w",
+        ).grid(row=3, column=0, columnspan=4, sticky="w", pady=(s(6), s(4)))
+        specs = [
+            ("畫線／結束", self.window.toggle_draw_mode),
+            ("顯示／隱藏點位", self._toggle_sidebar),
+            ("切換未捕捉", self._toggle_kibo),
+            ("重設縮放", self._reset_map_view),
+            ("懸浮小地圖", self.window.open_overlay_card),
+            ("匯入路線圖", self._import_route_image),
+            ("匯出路線圖", self._export_route_image),
+            ("清空路線格", self._clear_route_slot),
+            ("匯入繪製 JSON", self._import_routes),
+            ("匯出繪製 JSON", self._export_routes),
+        ]
+        for index, (label, command) in enumerate(specs):
+            tk.Button(
+                body, text=label, command=lambda cmd=command: self._dialog_action(cmd),
+                relief="flat", bd=0, bg=theme.CARD, fg=theme.INK_SOFT,
+                activebackground=theme.TEAL_SOFT, activeforeground=theme.INK,
+                font=f(8.2), padx=s(7), pady=s(4), cursor="hand2", anchor="w",
+            ).grid(row=4 + index // 2, column=index % 2, sticky="ew", padx=(0, s(4)), pady=(0, s(4)))
+        tk.Button(
+            body, text="關閉", command=self._close_tools_dialog,
+            relief="flat", bd=0, bg=theme.TEAL, fg="#FFFFFF",
+            font=f(9, "bold"), padx=s(18), pady=s(6), cursor="hand2",
+        ).grid(row=10, column=0, columnspan=4, pady=(s(8), 0))
+
+        dialog.update_idletasks()
+        width = max(560, dialog.winfo_reqwidth())
+        height = dialog.winfo_reqheight()
+        root = self.winfo_toplevel()
+        x = max(0, root.winfo_rootx() + (root.winfo_width() - width) // 2)
+        y = max(0, root.winfo_rooty() + (root.winfo_height() - height) // 3)
+        dialog.geometry(f"{width}x{height}+{x}+{y}")
+        dialog.lift()
+        dialog.focus_force()
+        dialog.bind("<Escape>", lambda _e: self._close_tools_dialog())
+
+    def _dialog_route(self, key: str) -> None:
+        self._choose_route(key)
+
+    def _dialog_action(self, action) -> None:
+        action()
 
     def _close_tools_panel(self) -> None:
         panel, self._tools_panel = self._tools_panel, None
