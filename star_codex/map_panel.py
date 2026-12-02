@@ -101,6 +101,8 @@ class MapPanel(tk.Frame):
         self.load_button.place(relx=0.5, y=s(260), anchor="center")
         self._localize_job = None
         self._toolbar = None
+        self._active_menu = None
+        self._tools_popup = None
 
     def start(self) -> None:
         if self._started:
@@ -198,6 +200,7 @@ class MapPanel(tk.Frame):
             self._localize(self.host)
             self._localize_job = self.after(300, self._localize_loop)
             self.after(300, self._fit_map)
+            self.after(1500, self._fit_map)
             self.loading.place_forget()
             self.status_var.set("地圖已載入")
             if hasattr(self, "map_status_var"):
@@ -396,6 +399,7 @@ class MapPanel(tk.Frame):
                 command=lambda value=key: self._choose_route(value),
             )
         menu.add_separator()
+        menu.add_command(label="重設地圖縮放", command=self._reset_map_view)
         menu.add_command(label="畫線／結束畫線", command=self.window.toggle_draw_mode)
         menu.add_command(label="懸浮小地圖", command=self.window.open_overlay_card)
         menu.add_separator()
@@ -407,22 +411,105 @@ class MapPanel(tk.Frame):
         return menu
 
     def _popup_menu(self, menu: tk.Menu, button: tk.Misc) -> None:
+        # Keep a Python reference; otherwise the local Menu can be collected
+        # immediately after tk_popup() and never appears on some Tk builds.
+        self._active_menu = menu
+        menu.bind("<Unmap>", lambda _e: self._forget_menu(), add="+")
+        menu.bind("<Destroy>", lambda _e: self._forget_menu(), add="+")
         try:
             x = button.winfo_rootx()
             y = button.winfo_rooty() + button.winfo_height()
-            menu.tk_popup(x, y)
-        finally:
-            menu.grab_release()
+            # post() keeps the menu mapped without relying on the transient
+            # native grab that some Windows/Tk DPI combinations drop.
+            menu.post(x, y)
+        except tk.TclError:
+            self._forget_menu()
+
+    def _forget_menu(self) -> None:
+        self._active_menu = None
 
     def _open_route_menu(self) -> None:
         if self.window is None:
             return
-        self._popup_menu(self._make_route_menu(), self.route_btn)
+        self._show_tools_popup(self.route_btn)
 
     def _open_tools_menu(self) -> None:
         if self.window is None:
             return
-        self._popup_menu(self._make_route_menu(), self.tools_btn)
+        self._show_tools_popup(self.tools_btn)
+
+    def _show_tools_popup(self, anchor: tk.Misc) -> None:
+        self._close_tools_popup()
+        popup = tk.Toplevel(self)
+        self._tools_popup = popup
+        popup.overrideredirect(True)
+        popup.attributes("-topmost", True)
+        popup.configure(bg=theme.CARD)
+        frame = tk.Frame(popup, bg=theme.CARD, highlightbackground=theme.LINE, highlightthickness=1)
+        frame.pack(fill="both", expand=True)
+        title_row = tk.Frame(frame, bg=theme.CARD)
+        title_row.pack(fill="x", padx=s(10), pady=(s(8), s(4)))
+        tk.Label(
+            title_row, text="路線與工具", bg=theme.CARD, fg=theme.MUTED,
+            font=f(8, "bold"), anchor="w",
+        ).pack(side="left")
+        close = tk.Label(
+            title_row, text="✕", bg=theme.CARD, fg=theme.MUTED,
+            font=f(8, "bold"), cursor="hand2",
+        )
+        close.pack(side="right")
+        close.bind("<ButtonRelease-1>", lambda _e: self._close_tools_popup())
+
+        def add(label: str, command) -> None:
+            button = tk.Button(
+                frame, text=label, command=command, anchor="w", relief="flat",
+                bd=0, bg=theme.CARD, fg=theme.INK, activebackground=theme.TEAL_SOFT,
+                activeforeground=theme.INK, font=f(8.8), padx=s(10), pady=s(4),
+                cursor="hand2",
+            )
+            button.pack(fill="x", padx=s(4))
+
+        for key, label in self.window.route_options():
+            mark = "✓ " if key == self.window.route_choice.get() else "   "
+            add(mark + label, lambda value=key: self._popup_route(value))
+        tk.Frame(frame, bg=theme.LINE, height=1).pack(fill="x", padx=s(8), pady=s(4))
+        add("重設地圖縮放", lambda: self._popup_action(self._reset_map_view))
+        add("畫線／結束畫線", lambda: self._popup_action(self.window.toggle_draw_mode))
+        add("懸浮小地圖", lambda: self._popup_action(self.window.open_overlay_card))
+        tk.Frame(frame, bg=theme.LINE, height=1).pack(fill="x", padx=s(8), pady=s(4))
+        add("匯入路線圖到目前格…", lambda: self._popup_action(self._import_route_image))
+        add("匯出目前格路線圖…", lambda: self._popup_action(self._export_route_image))
+        add("清空目前路線格", lambda: self._popup_action(self._clear_route_slot))
+        add("匯入繪製路線 JSON…", lambda: self._popup_action(self._import_routes))
+        add("匯出繪製路線 JSON…", lambda: self._popup_action(self._export_routes))
+
+        popup.update_idletasks()
+        w = max(240, popup.winfo_reqwidth())
+        h = popup.winfo_reqheight()
+        x = min(max(0, anchor.winfo_rootx()), max(0, self.winfo_screenwidth() - w - 8))
+        y = anchor.winfo_rooty() + anchor.winfo_height()
+        if y + h > self.winfo_screenheight():
+            y = max(0, anchor.winfo_rooty() - h)
+        popup.geometry(f"{w}x{h}+{x}+{y}")
+        popup.lift()
+        popup.focus_force()
+        popup.bind("<Escape>", lambda _e: self._close_tools_popup())
+
+    def _popup_route(self, key: str) -> None:
+        self._choose_route(key)
+        self._close_tools_popup()
+
+    def _popup_action(self, action) -> None:
+        self._close_tools_popup()
+        action()
+
+    def _close_tools_popup(self) -> None:
+        popup, self._tools_popup = self._tools_popup, None
+        if popup is not None:
+            try:
+                popup.destroy()
+            except tk.TclError:
+                pass
 
     def _choose_route(self, key: str) -> None:
         if self.window is None:
@@ -602,6 +689,18 @@ class MapPanel(tk.Frame):
             self.status_var.set(f"已定位 NO.{number} · {point.name}")
         except Exception as exc:  # noqa: BLE001 - map location must not crash the app
             self.status_var.set(f"定位失敗：{exc}")
+
+    def _reset_map_view(self) -> None:
+        if self.window is None:
+            return
+        from bsm.mapdata import SIZE
+
+        self.window.zoom = 0.2
+        self.window.preview_zoom = None
+        self.window.center = (SIZE / 2, SIZE / 2)
+        self.window.follow = False
+        self.window.request_draw()
+        self.status_var.set("已重設地圖縮放")
 
     def _fit_map(self) -> None:
         if self.window is None:
