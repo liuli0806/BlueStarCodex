@@ -349,8 +349,11 @@ class ScrollFrame(tk.Frame):
             style="Codex.Vertical.TScrollbar",
         )
         self.canvas.configure(yscrollcommand=self.scrollbar.set)
-        self.canvas.pack(side="left", fill="both", expand=True)
+        # The scrollbar must be packed before the expanding canvas; otherwise
+        # re-showing it after the canvas already consumed the cavity leaves it
+        # at a 1px width (the detail panel appeared clipped and unscrollable).
         self.scrollbar.pack(side="right", fill="y", padx=(s(4), 0))
+        self.canvas.pack(side="left", fill="both", expand=True)
         self.inner = tk.Frame(self.canvas, bg=bg, bd=0, highlightthickness=0)
         self._window = self.canvas.create_window((0, 0), window=self.inner, anchor="nw")
         self.inner.bind("<Configure>", self._on_inner)
@@ -377,10 +380,11 @@ class ScrollFrame(tk.Frame):
         self._scroll_job = None
         try:
             needs = self.inner.winfo_reqheight() > self.canvas.winfo_height() + 2
-            if needs and not self._scrollbar_visible:
-                self.scrollbar.pack(side="right", fill="y", padx=(s(4), 0))
+            mapped = bool(self.scrollbar.winfo_ismapped())
+            if needs and not mapped:
+                self.scrollbar.pack(side="right", fill="y", padx=(s(4), 0), before=self.canvas)
                 self._scrollbar_visible = True
-            elif not needs and self._scrollbar_visible:
+            elif not needs and mapped:
                 self.scrollbar.pack_forget()
                 self._scrollbar_visible = False
         except tk.TclError:

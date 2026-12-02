@@ -311,10 +311,13 @@ class Inspector:
     def show_empty(self) -> None:
         self.detail.pack_forget()
         self.empty.pack(fill="both", expand=True)
+        self.scroll.canvas.yview_moveto(0)
 
     def show_pet(self, pet: PetRecord) -> None:
         self.empty.pack_forget()
-        self.detail.pack(fill="both", expand=True)
+        self.detail.pack(fill="x", expand=False)
+        self.detail.update_idletasks()
+        self.scroll.canvas.yview_moveto(0)
         self.photo = self.app.portrait_for(pet, s(96), radius=s(18))
         self.portrait_label.configure(image=self.photo)
         self.no_label.configure(text=pet.number_label)
@@ -724,7 +727,7 @@ class StarCodexApp(tk.Tk):
     def _apply_responsive_layout(self) -> None:
         self._responsive_job = None
         width = self.winfo_width()
-        narrow = width < s(1000)
+        narrow = width < s(950)
         if narrow == self._responsive_narrow:
             return
         self._responsive_narrow = narrow
