@@ -103,6 +103,7 @@ class MapPanel(tk.Frame):
         self._toolbar = None
         self._active_menu = None
         self._tools_popup = None
+        self._tools_panel = None
 
     def start(self) -> None:
         if self._started:
@@ -403,14 +404,80 @@ class MapPanel(tk.Frame):
         self._active_menu = None
 
     def _open_route_menu(self) -> None:
-        if self.window is None:
-            return
-        self._show_tools_popup(self.route_btn)
+        self._open_tools_menu()
 
     def _open_tools_menu(self) -> None:
         if self.window is None:
             return
-        self._show_tools_popup(self.tools_btn)
+        if self._tools_panel is not None:
+            self._close_tools_panel()
+            return
+        self._show_tools_panel()
+
+    def _close_tools_panel(self) -> None:
+        panel, self._tools_panel = self._tools_panel, None
+        if panel is not None:
+            try:
+                panel.destroy()
+            except tk.TclError:
+                pass
+
+    def _show_tools_panel(self) -> None:
+        panel = tk.Frame(
+            self, bg=theme.CARD, highlightbackground=theme.LINE,
+            highlightthickness=1,
+        )
+        panel.pack(fill="x", padx=s(24), pady=(0, s(8)), before=self.body)
+        self._tools_panel = panel
+        head = tk.Frame(panel, bg=theme.CARD)
+        head.pack(fill="x", padx=s(12), pady=(s(8), s(4)))
+        tk.Label(
+            head, text="繪製與路線", bg=theme.CARD, fg=theme.INK,
+            font=f(10, "bold"), anchor="w",
+        ).pack(side="left")
+        close = tk.Label(
+            head, text="✕", bg=theme.CARD, fg=theme.MUTED,
+            font=f(10, "bold"), cursor="hand2",
+        )
+        close.pack(side="right")
+        close.bind("<ButtonRelease-1>", lambda _e: self._close_tools_panel())
+
+        route_row = tk.Frame(panel, bg=theme.CARD)
+        route_row.pack(fill="x", padx=s(12), pady=(0, s(4)))
+        tk.Label(
+            route_row, text="路線", bg=theme.CARD, fg=theme.MUTED,
+            font=f(8.2), width=6, anchor="w",
+        ).pack(side="left")
+        for key, label in self.window.route_options():
+            text = "關閉" if key == "" else str(key)
+            tk.Button(
+                route_row, text=text, command=lambda value=key: self._direct_route(value),
+                relief="flat", bd=0, bg=theme.BG_SOFT, fg=theme.INK,
+                activebackground=theme.TEAL_SOFT, activeforeground=theme.INK,
+                font=f(8.2), padx=s(8), pady=s(2), cursor="hand2",
+            ).pack(side="left", padx=(0, s(3)))
+
+        actions = tk.Frame(panel, bg=theme.CARD)
+        actions.pack(fill="x", padx=s(12), pady=(0, s(8)))
+        specs = [
+            ("畫線／結束", self.window.toggle_draw_mode),
+            ("顯示／隱藏點位", self._toggle_sidebar),
+            ("切換未捕捉", self._toggle_kibo),
+            ("重設縮放", self._reset_map_view),
+            ("懸浮小地圖", self.window.open_overlay_card),
+            ("匯入路線圖", self._import_route_image),
+            ("匯出路線圖", self._export_route_image),
+            ("清空路線格", self._clear_route_slot),
+            ("匯入繪製 JSON", self._import_routes),
+            ("匯出繪製 JSON", self._export_routes),
+        ]
+        for index, (label, command) in enumerate(specs):
+            tk.Button(
+                actions, text=label, command=command, relief="flat", bd=0,
+                bg=theme.CARD, fg=theme.INK_SOFT, activebackground=theme.TEAL_SOFT,
+                activeforeground=theme.INK, font=f(8.2), padx=s(7), pady=s(3),
+                cursor="hand2",
+            ).grid(row=index // 5, column=index % 5, sticky="w", padx=(0, s(6)), pady=(0, s(3)))
 
     def _show_tools_popup(self, anchor: tk.Misc) -> None:
         self._close_tools_popup()
