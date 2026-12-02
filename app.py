@@ -1068,6 +1068,8 @@ class StarCodexApp(tk.Tk):
         warnings = []
         if self.requires_admin:
             warnings.append("遊戲以管理員身分執行，助手目前不是。請按下方按鈕重新以管理員啟動，否則滑鼠點擊會被 Windows 攔下。")
+        if "jp" in (self.window_info.exe or "").lower() and str(self.settings.get("ocr_language")) != "ja-JP":
+            warnings.append("偵測到日文版遊戲，請把「遊戲語言」切換為日本語後再掃描。")
         if self.aspect_nonstandard:
             mode_text = "自動黑邊裁切" if fit_mode in {"auto", "letterbox"} else "拉伸對應"
             warnings.append(
@@ -1295,23 +1297,45 @@ class StarCodexApp(tk.Tk):
         self.admin_button.grid(row=4, column=0, sticky="ew", padx=s(16), pady=(0, s(10)))
         self.admin_button.grid_remove()
 
-        action_card = RoundedCard(right, fill=theme.CARD, border=theme.LINE, radius=18, shadow=True, height=s(310))
+        action_card = RoundedCard(right, fill=theme.CARD, border=theme.LINE, radius=18, shadow=True, height=s(345))
         action_card.grid(row=1, column=0, sticky="ew", pady=(0, s(12)))
         ab = action_card.body
         ab.grid_columnconfigure(1, weight=1)
         tk.Label(ab, text="開始掃描", bg=theme.CARD, fg=theme.INK, font=f(12, "bold")).grid(row=0, column=0, columnspan=2, sticky="w", padx=s(16), pady=(s(12), s(2)))
         tk.Label(
-            ab, text="① 打開星臨圖誌 → 圖鑑選擇第一頁\n② 確認預覽框住 8×3 卡片\n③ 按下方按鈕，掃描時可按 F8 停止",
+            ab, text="① 打開星臨圖誌 → 圖鑑選擇第一頁\n② 確認預覽框住 8×3 卡片\n③ 先選遊戲語言，再按下方按鈕",
             bg=theme.CARD, fg=theme.MUTED, font=f(8.2), justify="left",
-        ).grid(row=1, column=0, columnspan=2, sticky="w", padx=s(16), pady=(0, s(6)))
-        tk.Label(ab, text="目前頁碼", bg=theme.CARD, fg=theme.INK_SOFT, font=f(8.5)).grid(row=2, column=0, sticky="w", padx=(s(16), s(6)), pady=(0, s(6)))
+        ).grid(row=1, column=0, columnspan=2, sticky="w", padx=s(16), pady=(0, s(4)))
+        lang_row = tk.Frame(ab, bg=theme.CARD)
+        lang_row.grid(row=2, column=0, columnspan=2, sticky="ew", padx=s(16), pady=(s(2), s(4)))
+        lang_row.grid_columnconfigure(1, weight=1)
+        tk.Label(lang_row, text="遊戲語言", bg=theme.CARD, fg=theme.INK_SOFT, font=f(8.5)).grid(row=0, column=0, sticky="w")
+        self._language_choices = {
+            "繁體中文": "zh-Hant-HK",
+            "簡體中文": "zh-Hans-CN",
+            "日本語": "ja-JP",
+            "English": "en-US",
+        }
+        current_language = str(self.settings.get("ocr_language", "zh-Hant-HK"))
+        current_label = next(
+            (label for label, code in self._language_choices.items() if code == current_language),
+            "繁體中文",
+        )
+        self.language_var = tk.StringVar(value=current_label)
+        self.language_combo = ttk.Combobox(
+            lang_row, textvariable=self.language_var, values=list(self._language_choices),
+            state="readonly", width=12, font=f(8.5),
+        )
+        self.language_combo.grid(row=0, column=1, sticky="w", padx=(s(8), 0))
+        self.language_combo.bind("<<ComboboxSelected>>", self._on_language_changed)
+        tk.Label(ab, text="目前頁碼", bg=theme.CARD, fg=theme.INK_SOFT, font=f(8.5)).grid(row=3, column=0, sticky="w", padx=(s(16), s(6)), pady=(0, s(4)))
         self.page_spin = ttk.Spinbox(
             ab, from_=1, to=99, textvariable=self.page_var, width=4,
             style="Codex.TSpinbox", font=f(9),
         )
-        self.page_spin.grid(row=2, column=1, sticky="w")
+        self.page_spin.grid(row=3, column=1, sticky="w")
         toggle_wrap = tk.Frame(ab, bg=theme.CARD)
-        toggle_wrap.grid(row=3, column=0, columnspan=2, sticky="ew", padx=s(16))
+        toggle_wrap.grid(row=4, column=0, columnspan=2, sticky="ew", padx=s(16))
         self.skip_locked_var = tk.BooleanVar(value=bool(self.settings.get("skip_locked", True)))
         self.auto_next_var = tk.BooleanVar(value=bool(self.settings.get("auto_next_page", True)))
         self._toggle_row(toggle_wrap, "跳過未解鎖", self.skip_locked_var, self._save_scan_settings)
@@ -1320,9 +1344,9 @@ class StarCodexApp(tk.Tk):
             ab, "掃描目前星寵（單隻）", lambda: self.start_scan("single"), variant="secondary",
             height=32, font_size=8.5, parent_bg=theme.CARD,
         )
-        self.scan_single_button.grid(row=4, column=0, columnspan=2, sticky="ew", padx=s(16), pady=(s(2), s(2)))
+        self.scan_single_button.grid(row=5, column=0, columnspan=2, sticky="ew", padx=s(16), pady=(s(2), s(2)))
         buttons = tk.Frame(ab, bg=theme.CARD)
-        buttons.grid(row=5, column=0, columnspan=2, sticky="ew", padx=s(16), pady=(s(2), s(12)))
+        buttons.grid(row=6, column=0, columnspan=2, sticky="ew", padx=s(16), pady=(s(2), s(12)))
         buttons.grid_columnconfigure(0, weight=1)
         buttons.grid_columnconfigure(1, weight=1)
         self.scan_page_button = PillButton(buttons, "掃描本頁", lambda: self.start_scan("page"), variant="secondary", height=36, font_size=9, parent_bg=theme.CARD)
@@ -1735,9 +1759,24 @@ class StarCodexApp(tk.Tk):
             self.settings["auto_next_page"] = bool(self.auto_next_var.get())
         save_settings(self.settings)
 
+    def _on_language_changed(self, _event: tk.Event | None = None) -> None:
+        label = self.language_var.get()
+        code = self._language_choices.get(label, "zh-Hant-HK")
+        self.settings["ocr_language"] = code
+        save_settings(self.settings)
+        self.append_log(f"OCR 語言切換為：{label}（{code}）", "ok")
+        if hasattr(self, "scan_conn_var"):
+            self.scan_conn_var.set(f"已選擇遊戲語言：{label}")
+        if hasattr(self, "window_hint_var"):
+            self._update_elevation_state()
+
     def _save_scan_settings(self) -> None:
         self.settings["skip_locked"] = bool(self.skip_locked_var.get())
         self.settings["auto_next_page"] = bool(self.auto_next_var.get())
+        if hasattr(self, "language_var"):
+            self.settings["ocr_language"] = self._language_choices.get(
+                self.language_var.get(), "zh-Hant-HK"
+            )
         if hasattr(self, "settings_skip_var"):
             self.settings_skip_var.set(self.skip_locked_var.get())
             self.settings_auto_var.set(self.auto_next_var.get())
@@ -1908,6 +1947,11 @@ class StarCodexApp(tk.Tk):
                 self.page_spin.configure(state="normal" if enabled else "disabled")
             except tk.TclError:
                 pass
+        if hasattr(self, "language_combo"):
+            try:
+                self.language_combo.configure(state="readonly" if enabled else "disabled")
+            except tk.TclError:
+                pass
 
     def _page_number(self) -> int:
         try:
@@ -1919,6 +1963,16 @@ class StarCodexApp(tk.Tk):
     def start_scan(self, mode: str) -> None:
         if self.scanning:
             return
+        if self.window_info and "jp" in (self.window_info.exe or "").lower():
+            if str(self.settings.get("ocr_language")) != "ja-JP":
+                if not messagebox.askyesno(
+                    "語言可能不符",
+                    "偵測到日文版遊戲，但目前 OCR 語言不是日本語。\n\n"
+                    "掃描日文畫面時這會讓星結次數與編號全部辨識錯誤。\n"
+                    "仍要使用目前語言掃描嗎？",
+                    parent=self,
+                ):
+                    return
         if getattr(self, "requires_admin", False):
             messagebox.showwarning(
                 "需要管理員權限",
