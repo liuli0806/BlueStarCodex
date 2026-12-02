@@ -21,8 +21,29 @@ NO_ACTIVATE_POS = 0x0010 | 0x0200  # SWP_NOACTIVATE | SWP_NOOWNERZORDER
 WARNING = "悬浮窗挡住了游戏小地图，请挪开或开启「对截屏隐身」"
 
 
+def _arrow_head(draw, x, y, angle, color, size=8):
+    head = [(x + size * math.cos(angle), y + size * math.sin(angle)),
+            (x + (size - 2) * math.cos(angle + 2.35), y + (size - 2) * math.sin(angle + 2.35)),
+            (x + (size - 2) * math.cos(angle - 2.35), y + (size - 2) * math.sin(angle - 2.35))]
+    draw.polygon(head, fill=color, outline="#10151F")
+
+
+def _point_on_polyline(pts, distance):
+    remaining = max(0.0, distance)
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        length = math.hypot(x2 - x1, y2 - y1)
+        if length <= 0.01:
+            continue
+        if remaining <= length:
+            t = remaining / length
+            return x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, math.atan2(y2 - y1, x2 - x1)
+        remaining -= length
+    (x1, y1), (x2, y2) = pts[-2], pts[-1]
+    return x2, y2, math.atan2(y2 - y1, x2 - x1)
+
+
 def draw_lines(image, strokes, center, zoom, width, height):
-    """把玩家画的线画进悬浮窗底图：深色描边 + 彩色主线 + 末端箭头。"""
+    """Draw strokes with repeated direction arrows, not only at the tail."""
     from PIL import ImageDraw
     draw = ImageDraw.Draw(image)
     for stroke in strokes:
@@ -31,12 +52,16 @@ def draw_lines(image, strokes, center, zoom, width, height):
             continue
         draw.line(pts, fill="#10151F", width=6, joint="curve")
         draw.line(pts, fill=stroke["color"], width=3, joint="curve")
+        total = sum(math.hypot(x2 - x1, y2 - y1) for (x1, y1), (x2, y2) in zip(pts, pts[1:]))
+        # Repeated chevrons keep the direction visible while reading the
+        # overlay; the final arrow still marks the actual endpoint.
+        step = 64
+        marks = [total / 2] if total < step else list(range(step, int(total) + 1, step))
+        for distance in marks:
+            x, y, angle = _point_on_polyline(pts, distance)
+            _arrow_head(draw, x, y, angle, stroke["color"], size=7)
         (x1, y1), (x2, y2) = pts[-2], pts[-1]
-        angle = math.atan2(y2 - y1, x2 - x1)
-        head = [(x2 + 9 * math.cos(angle), y2 + 9 * math.sin(angle)),
-                (x2 + 7 * math.cos(angle + 2.4), y2 + 7 * math.sin(angle + 2.4)),
-                (x2 + 7 * math.cos(angle - 2.4), y2 + 7 * math.sin(angle - 2.4))]
-        draw.polygon(head, fill=stroke["color"], outline="#10151F")
+        _arrow_head(draw, x2, y2, math.atan2(y2 - y1, x2 - x1), stroke["color"], size=9)
 
 
 def overlay_style(style, editing):
