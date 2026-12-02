@@ -6,7 +6,11 @@ import sys
 from pathlib import Path
 from typing import Any
 
-APP_DIR = Path(__file__).resolve().parent.parent
+APP_DIR = (
+    Path(sys.executable).resolve().parent
+    if getattr(sys, "frozen", False)
+    else Path(__file__).resolve().parent.parent
+)
 DATA_DIR = APP_DIR / "data"
 PORTRAIT_DIR = DATA_DIR / "portraits"
 DEBUG_DIR = DATA_DIR / "debug"

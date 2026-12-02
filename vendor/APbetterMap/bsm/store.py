@@ -1,0 +1,332 @@
+"""本地用户数据：原子保存、自动备份、损坏恢复、字段校验，以及进度导出 / 导入。"""
+from datetime import datetime, timedelta, timezone
+import json
+import logging
+import math
+import os
+from pathlib import Path
+import shutil
+import tempfile
+import uuid
+
+from .mapdata import REGIONS, ROOT
+from .explore import DEFAULT_SCAN_METERS, ExploreGrid, clamp_scan_meters
+from .hotkey import DEFAULT_DONE_KEY, DEFAULT_OVERLAY_KEY, parse_hotkey
+
+BEIJING = timezone(timedelta(hours=8))
+EXPORT_KIND = "APbetterMap-progress"
+PROGRESS_KEYS = ("done", "markers", "drawings")
+
+
+def beijing_now():
+    return datetime.now(BEIJING).isoformat(timespec="seconds")
+
+
+def _stamp():
+    return datetime.now(BEIJING).strftime("%Y%m%d-%H%M%S")
+
+
+def overlay_defaults():
+    return {"enabled": False, "x": .025, "y": .32, "w": 0, "h": 0,
+            "opacity": .85, "zoom": .5, "exclude_capture": False, "hotkey_footer": False,
+            "hotkey": DEFAULT_OVERLAY_KEY, "done_hotkey": DEFAULT_DONE_KEY}
+
+
+def defaults():
+    return {"done": {}, "markers": {}, "filters": {},
+            "collapsed": False, "hide_done": False, "theme": "dark",
+            "lan": {"enabled": False, "port": 8765}, "overlay": overlay_defaults(),
+            "main_topmost": False, "show_explored": True, "explore_paused": False,
+            "scan_meters": DEFAULT_SCAN_METERS,
+            # 每张地图分别记住缩放：{"main": {区域: 缩放}, "overlay": {区域: 缩放}}
+            "zooms": {"main": {}, "overlay": {}},
+            # 玩家自己在地图上画的线（跟跑路线）：{区域: [{"id", "color", "points": [[x, y], ...]}]}
+            "drawings": {}}
+
+
+def _number(value):
+    return ((type(value) is float and math.isfinite(value))
+            or (type(value) is int and value.bit_length() <= 1023))
+
+
+def _clean_done(raw):
+    if not isinstance(raw, dict):
+        return {}
+    return {region: sorted({str(i) for i in ids if isinstance(i, (str, int)) and not isinstance(i, bool)})
+            for region, ids in raw.items() if isinstance(region, str) and isinstance(ids, list)}
+
+
+def _clean_markers(raw):
+    if not isinstance(raw, dict):
+        return {}
+    result = {}
+    for region, entries in raw.items():
+        if not isinstance(region, str) or not isinstance(entries, list):
+            continue
+        kept = []
+        for entry in entries:
+            if (isinstance(entry, dict) and isinstance(entry.get("id"), str) and entry["id"]
+                    and isinstance(entry.get("name"), str) and _number(entry.get("x")) and _number(entry.get("y"))):
+                kept.append({"id": entry["id"], "name": entry["name"][:60], "x": entry["x"], "y": entry["y"]})
+            else:
+                logging.warning("忽略区域 %s 的无效标记", region)
+        result[region] = kept
+    return result
+
+
+DRAW_COLORS = ("#F2C46D", "#FF5A5F", "#38D9F5", "#7CFC8A", "#FFFFFF")
+MAX_STROKES, MAX_POINTS = 300, 3000
+ROUTE_LIMIT_NOTICE = f"本图路线已满 {MAX_STROKES} 条，请先删除一些"
+
+
+def _clean_drawings(raw):
+    if not isinstance(raw, dict):
+        return {}
+    result = {}
+    for region, strokes in raw.items():
+        if not isinstance(region, str) or not isinstance(strokes, list):
+            continue
+        kept = []
+        for stroke in strokes:
+            if (not isinstance(stroke, dict) or not isinstance(stroke.get("id"), str)
+                    or not stroke["id"] or not isinstance(stroke.get("points"), list)):
+                logging.warning("忽略区域 %s 的无效路线", region)
+                continue
+            points = [[float(min(8192, max(0, x))), float(min(8192, max(0, y)))]
+                      for x, y in (pt for pt in stroke["points"][:MAX_POINTS]
+                                   if isinstance(pt, (list, tuple)) and len(pt) == 2
+                                   and _number(pt[0]) and _number(pt[1]))]
+            if len(points) >= 2:
+                color = stroke.get("color") if stroke.get("color") in DRAW_COLORS else DRAW_COLORS[0]
+                kept.append({"id": stroke["id"][:40], "color": color, "points": points})
+            else:
+                logging.warning("忽略区域 %s 的无效路线", region)
+        result[region] = kept
+    return result
+
+
+def sanitize(raw):
+    """把任意 JSON 内容整理成合法的用户数据；不合法的单项丢掉，不影响其他项。"""
+    data = defaults()
+    if not isinstance(raw, dict):
+        return data
+    data["done"] = _clean_done(raw.get("done"))
+    data["markers"] = _clean_markers(raw.get("markers"))
+    filters = raw.get("filters")
+    if isinstance(filters, dict):
+        data["filters"] = {k: v for k, v in filters.items() if isinstance(k, str) and isinstance(v, bool)}
+    for key in ("collapsed", "hide_done", "main_topmost", "show_explored", "explore_paused"):
+        if isinstance(raw.get(key), bool):
+            data[key] = raw[key]
+    if "scan_meters" in raw:
+        data["scan_meters"] = clamp_scan_meters(raw["scan_meters"])
+    if raw.get("theme") in ("dark", "light"):
+        data["theme"] = raw["theme"]
+    lan = raw.get("lan")
+    if isinstance(lan, dict):
+        if isinstance(lan.get("enabled"), bool):
+            data["lan"]["enabled"] = lan["enabled"]
+        port = lan.get("port")
+        if isinstance(port, int) and not isinstance(port, bool) and 1024 <= port <= 65535:
+            data["lan"]["port"] = port
+    overlay = raw.get("overlay")
+    if isinstance(overlay, dict):
+        target = data["overlay"]
+        for key in ("enabled", "exclude_capture", "hotkey_footer"):
+            if isinstance(overlay.get(key), bool):
+                target[key] = overlay[key]
+        for key, low, high in (("x", 0, 1), ("y", 0, 1), ("opacity", .3, 1), ("zoom", .08, 5)):
+            value = overlay.get(key)
+            if _number(value):
+                target[key] = float(min(high, max(low, value)))
+        for key in ("w", "h"):
+            value = overlay.get(key)
+            if type(value) is int and value > 0:
+                target[key] = min(600, max(160, value))
+        target["hotkey"] = parse_hotkey(overlay.get("hotkey")) or target["hotkey"]
+        combo = parse_hotkey(overlay.get("done_hotkey")) or DEFAULT_DONE_KEY
+        target["done_hotkey"] = combo if combo != target["hotkey"] else (
+            DEFAULT_OVERLAY_KEY if target["hotkey"] == DEFAULT_DONE_KEY else DEFAULT_DONE_KEY)
+    data["drawings"] = _clean_drawings(raw.get("drawings"))
+    zooms = raw.get("zooms")
+    if isinstance(zooms, dict):
+        for view in ("main", "overlay"):
+            table = zooms.get(view)
+            if isinstance(table, dict):
+                data["zooms"][view] = {region: float(min(5, max(.08, value))) for region, value in table.items()
+                                       if isinstance(region, str) and _number(value)}
+    return data
+
+
+def _read_json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8-sig"))
+
+
+def _read_profile(path):
+    raw = _read_json(path)
+    if not isinstance(raw, dict):
+        raise ValueError("存档格式不正确")
+    return raw
+
+
+class UserStore:
+    def __init__(self, path=ROOT / "data" / "user.json"):
+        self.explored = {}
+        self.path = Path(path)
+        self.backup = self.path.with_name(self.path.name + ".bak")
+        self.notice = ""  # 启动时若发生过恢复，这里给界面一句中文提示
+        self.data = defaults()
+        broken = None
+        try:
+            self.data = sanitize(_read_profile(self.path))
+            return
+        except FileNotFoundError:
+            if not self.backup.is_file():
+                return
+        except (OSError, ValueError) as error:
+            logging.warning("用户数据读取失败：%s", error)
+            broken = self.path.with_name(f"{self.path.name}.broken-{_stamp()}")
+            try:
+                os.replace(self.path, broken)
+            except OSError:
+                broken = self.path
+        detail = f"（坏文件：{broken.name}）" if broken else ""
+        try:
+            self.data = sanitize(_read_profile(self.backup))
+        except (OSError, ValueError):
+            self.notice = f"没有可用备份，已重新开始{detail}"
+        else:
+            self.notice = f"存档已从备份恢复{detail}"
+            try:
+                self._write_primary()
+            except (OSError, ValueError):
+                logging.exception("恢复的存档写入失败")
+                self.notice += "，写回失败"
+        logging.warning(self.notice)
+
+    def save(self):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        # 先把上一份完好的存档留作备份，再原子替换。
+        if self.path.exists():
+            try:
+                _read_profile(self.path)
+                shutil.copy2(self.path, self.backup)
+            except (OSError, ValueError):
+                pass
+        self._write_primary()
+
+    def _write_primary(self):
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=self.path.parent,
+                                             delete=False) as output:
+                temporary = Path(output.name)
+                json.dump(self.data, output, ensure_ascii=False, indent=2)
+                output.flush()
+                os.fsync(output.fileno())
+            os.replace(temporary, self.path)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
+
+    def done(self, region):
+        return set(self.data["done"].get(region, ()))
+
+    def toggle(self, region, point_id):
+        done = point_id not in self.done(region)
+        self.set_done(region, point_id, done)
+        self.save()
+        return done
+
+    def set_done(self, region, point_id, done):
+        ids = self.done(region)
+        if (point_id in ids) == done:
+            return False
+        if done:
+            ids.add(point_id)
+        else:
+            ids.remove(point_id)
+        self.data["done"][region] = sorted(ids)
+        return True
+
+    def markers(self, region):
+        return self.data["markers"].setdefault(region, [])
+
+    def add_marker(self, region, name, x, y):
+        entry = {"id": uuid.uuid4().hex, "name": name, "x": x, "y": y}
+        self.markers(region).append(entry)
+        self.save()
+        return entry
+
+    # —— 进度导出 / 导入 ——
+    def explore_grid(self, region):
+        if region not in REGIONS:
+            raise ValueError("unknown coverage region")
+        if region not in self.explored:
+            self.explored[region] = ExploreGrid(self.path.parent / "explored" / f"{region}.png")
+        return self.explored[region]
+
+    def export_to(self, path):
+        payload = {"kind": EXPORT_KIND, "version": 1, "exported": beijing_now(),
+                   "done": self.data["done"], "markers": self.data["markers"],
+                   "drawings": self.data["drawings"],
+                   "explored": {region: encoded for region in REGIONS
+                                if (encoded := self.explore_grid(region).export())}}
+        Path(path).write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        return sum(map(len, self.data["done"].values())), sum(map(len, self.data["markers"].values()))
+
+    def import_from(self, path):
+        """合并导入：完成记录取并集，自定义标记按 id 去重（已有的保留）。导入前先另存一份当前存档。"""
+        return self.import_data(_read_json(path))
+
+    def has_progress(self):
+        return (any(any(self.data[key].values()) for key in PROGRESS_KEYS)
+                or any(self.explore_grid(region).cells.any() for region in REGIONS))
+
+    def import_data(self, raw, *, adopt_settings=False):
+        if not isinstance(raw, dict) or raw.get("kind") not in (EXPORT_KIND, None):
+            raise ValueError("不是本软件导出的进度文件")
+        incoming = sanitize(raw)
+        adopt_settings = adopt_settings and not self.has_progress()
+        if self.path.exists():
+            shutil.copy2(self.path, self.path.with_name(f"{self.path.name}.before-import-{_stamp()}"))
+        new_done = new_markers = 0
+        self.import_routes_full = False
+        if adopt_settings:
+            for key in incoming.keys() - set(PROGRESS_KEYS):
+                if key == "overlay":
+                    self.data[key].update(incoming[key])
+                else:
+                    self.data[key] = incoming[key]
+        for region, ids in incoming["done"].items():
+            current = self.done(region)
+            added = set(ids) - current
+            if added:
+                self.data["done"][region] = sorted(current | added)
+                new_done += len(added)
+        for region, entries in incoming["markers"].items():
+            existing = {entry["id"] for entry in self.markers(region)}
+            for entry in entries:
+                if entry["id"] not in existing:
+                    self.markers(region).append(entry)
+                    existing.add(entry["id"])
+                    new_markers += 1
+        for region, strokes in incoming["drawings"].items():  # 画的线按 id 合并
+            current = self.data["drawings"].setdefault(region, [])
+            existing = {stroke["id"] for stroke in current}
+            for stroke in strokes:
+                if stroke["id"] in existing:
+                    continue
+                if len(current) >= MAX_STROKES:
+                    self.import_routes_full = True
+                    break
+                current.append(stroke)
+                existing.add(stroke["id"])
+        self.save()
+        explored = raw.get("explored")
+        if isinstance(explored, dict):
+            for region in REGIONS.keys() & explored.keys():
+                grid = self.explore_grid(region)
+                grid.merge(explored[region])
+                grid.save()
+        return new_done, new_markers

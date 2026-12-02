@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import ctypes
+import json
 import os
 import queue
 import sys
@@ -27,7 +28,7 @@ except Exception:
     pass
 
 
-from star_codex import __version__, theme
+from star_codex import __version__, bridge, theme
 from star_codex.automation import (
     AutomationError,
     GameSource,
@@ -48,6 +49,7 @@ from star_codex.config import (
     load_settings,
     save_settings,
 )
+from star_codex.map_panel import MapPanel
 from star_codex.models import PetRecord, pretty_time
 from star_codex.store import CodexStore, number_sort_key
 from star_codex.vision import classify_screen, make_overlay
@@ -421,7 +423,9 @@ class StarCodexApp(tk.Tk):
         self._build_scan_page()
         self._build_guide_page()
         self._build_settings_page()
+        self._build_map_page()
         self.show_page("overview")
+        bridge.export_progress(self.store)
         self.after(80, self._poll_events)
         self.after(200, self._bring_app_forward)
         self.after(350, self._initial_refresh)
@@ -470,7 +474,7 @@ class StarCodexApp(tk.Tk):
         ).pack(side="right", padx=s(28))
 
         self.pages: dict[str, tk.Frame] = {}
-        for key in ("overview", "scan", "guide", "settings"):
+        for key in ("overview", "scan", "map", "guide", "settings"):
             page = tk.Frame(self.page_host, bg=theme.BG)
             self.pages[key] = page
 
@@ -490,6 +494,7 @@ class StarCodexApp(tk.Tk):
         nav_specs = [
             ("overview", "總覽"),
             ("scan", "掃描中心"),
+            ("map", "即時地圖"),
             ("guide", "使用說明"),
             ("settings", "設定"),
         ]
@@ -539,6 +544,8 @@ class StarCodexApp(tk.Tk):
         self.current_page_key = key
         if key == "overview":
             self.refresh_overview(rebuild_list=self._overview_dirty)
+        elif key == "map":
+            self.map_panel.start()
         self._update_status_bar()
 
     def show_scan_page(self) -> None:
@@ -1572,6 +1579,11 @@ class StarCodexApp(tk.Tk):
             bg=theme.CARD_SOFT, fg=theme.MUTED, font=f(8.2), justify="left",
         ).pack(anchor="w", padx=s(16), pady=(0, s(14)))
 
+    def _build_map_page(self) -> None:
+        page = self.pages["map"]
+        self.map_panel = MapPanel(page, self, lambda: self.scanning)
+        self.map_panel.pack(fill="both", expand=True)
+
     def _settings_row(self, parent: tk.Frame, title: str, subtitle: str, variable: tk.BooleanVar) -> None:
         row = tk.Frame(parent, bg=theme.CARD)
         row.pack(fill="x", padx=s(16), pady=s(4))
@@ -1829,6 +1841,7 @@ class StarCodexApp(tk.Tk):
         self.settings["skip_locked"] = bool(self.skip_locked_var.get())
         self.settings["auto_next_page"] = bool(self.auto_next_var.get())
         self.scanning = True
+        self.map_panel.pause()
         self._scan_finalized = False
         self._scan_mode = mode
         self.stop_event = threading.Event()
@@ -1943,6 +1956,8 @@ class StarCodexApp(tk.Tk):
             return
         self._scan_finalized = True
         self.scanning = False
+        self.map_panel.resume()
+        bridge.export_progress(self.store)
         if self.stop_event is not None:
             # Also stops the polling F8 listener for this run.
             self.stop_event.set()
@@ -2038,16 +2053,72 @@ class StarCodexApp(tk.Tk):
                 return
             self.stop_event.set()
         try:
+            bridge.export_progress(self.store)
+        except Exception:
+            pass
+        try:
+            if hasattr(self, "map_panel"):
+                self.map_panel.close()
+        except Exception:
+            pass
+        try:
             save_settings(self.settings)
         except Exception:
             pass
-        self.destroy()
+        try:
+            self.destroy()
+        except tk.TclError:
+            # Embedded APbetterMap registers after-callbacks on our root.
+            # Tk can try to delete one of those Tcl commands twice during
+            # teardown; the window is already closing, so do not block exit.
+            try:
+                self.quit()
+            except tk.TclError:
+                pass
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=APP_TITLE)
-    parser.parse_args()
+    parser.add_argument("--smoke-map", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args()
     app = StarCodexApp()
+    if args.smoke_map:
+        app.show_page("map")
+        deadline = time.time() + 10
+        while time.time() < deadline and not app.map_panel._started:
+            app.update()
+            time.sleep(0.05)
+        while time.time() < deadline:
+            app.update()
+            time.sleep(0.05)
+            if app.map_panel.window is not None:
+                break
+        window = app.map_panel.window
+        pause_ok = filter_ok = progress_ok = None
+        if window is not None:
+            app.map_panel.pause()
+            pause_ok = bool(app.map_panel.worker and app.map_panel.worker.pause.is_set())
+            app.map_panel.resume()
+            window.toggle_kibo_filter()
+            filter_ok = bool(window.only_unfinished_kibo.get())
+            progress_ok = app.map_panel.worker is not None and window.star_progress.available
+        result = {
+            "map_loaded": window is not None,
+            "status": app.map_panel.status_var.get(),
+            "error": app.map_panel._error,
+            "pause_ok": pause_ok,
+            "kibo_filter_ok": filter_ok,
+            "progress_loaded": progress_ok,
+            "progress_file": str(bridge.PROGRESS_FILE),
+        }
+        try:
+            (DATA_DIR / "smoke_map.json").write_text(
+                json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+        except OSError:
+            pass
+        app._on_close()
+        return
     try:
         icon_path = APP_DIR / "assets" / "icon.ico"
         if icon_path.exists():

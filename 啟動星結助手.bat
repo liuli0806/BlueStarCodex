@@ -7,6 +7,9 @@ if not exist "app.py" (
   exit /b 1
 )
 
+set "PYW=%~dp0.venv\Scripts\pythonw.exe"
+if exist "%PYW%" goto launch
+
 set "PYW=C:\Users\admin\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe"
 if exist "%PYW%" goto launch
 

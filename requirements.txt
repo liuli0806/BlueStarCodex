@@ -1,5 +1,5 @@
 Pillow>=10.0
 numpy>=1.26
-
-# 只有重建 assets/pets.json 時需要：
-# opencc>=1.1
+opencv-python>=4.10
+mss>=10.0
+opencc-python-reimplemented>=0.1.7

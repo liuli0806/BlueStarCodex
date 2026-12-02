@@ -14,7 +14,9 @@
 - **Wiki 圖庫**：215 隻星寵的頭像、名稱、屬性與捕捉地圖，全部預先下載到本機；掃描時不用再截圖裁切星寵圖。
 - **名稱以編號對應**：畫面只 OCR 編號與星結次數，名稱、圖片、地圖都用編號查本地 wiki 資料。繁體名稱以 OpenCC `s2t` 轉換；即使名稱轉換有誤，編號仍是配對依據。
 - **捕捉地圖**：145 隻星寵有 wiki 座標點位；總覽右側會顯示地區、點位數與「地圖」按鈕，直接開啟該星寵的 wiki 互動地圖。
-- **總覽清單**：待完成／已領完／未讀取三種狀態，可搜尋、排序、篩選。
+- **即時地圖**：整合 APbetterMap 的即時定位、互動點位、路線與掃圖；掃描星結時會自動暫停小地圖定位，掃描結束後恢復。
+- **只顯示未滿星結奇波**：即時地圖的圖層開關；只隱藏已完成星結的 `kibo` 圖標，不影響奇波蛋、解謎、寶箱、傳送點等其他圖標。
+- **總覽清單**：待完成／已領完／未讀取三種狀態，可搜尋、排序、篩選、分頁。
 - **單隻掃描**：來不及跑整頁時，可停在某一隻星寵詳情頁，只掃描目前畫面。
 - **CSV 匯出**、資料備份、掃描紀錄、除錯截圖。
 - **快速掃描**：縮短每次點擊後的等待；實測第 1 頁 18 隻由 63 秒降到 44.5 秒，結果完全一致。
@@ -51,13 +53,25 @@ OCR 語言可在 `設定` 頁或資料檔中查看。
 
 ### 3. 啟動助手
 
+**EXE 版（給朋友／一般使用）**
+
+解壓縮 release ZIP，雙擊：
+
+```
+BlueStarCodex.exe
+```
+
+不需要 Python，也不需要 `.bat`。第一次開啟即時地圖會在 `maps/cache/` 建立快取。
+
+**原始碼版（開發）**
+
 雙擊：
 
 ```
 啟動星結助手.bat
 ```
 
-如果視窗沒有出現，改雙擊 `啟動星結助手（除錯）.bat`，看終端機的錯誤訊息。
+原始碼版需要先安裝 `requirements.txt`；專案內的 `.venv` 會被優先使用。若視窗沒有出現，改雙擊 `啟動星結助手（除錯）.bat` 看錯誤訊息。
 
 > **重要：** 如果你的遊戲以管理員身分執行（目前這台電腦就是），Windows 會攔截一般權限助手送出的滑鼠點擊。請右鍵 `啟動星結助手.bat` → **以管理員身分執行**；若已用一般權限開啟，掃描頁會顯示警告與「以管理員重新啟動」按鈕。
 
@@ -111,8 +125,9 @@ OCR 語言可在 `設定` 頁或資料檔中查看。
 ## 系統需求
 
 - Windows 10 / 11
-- Python 3.12+，需要 `Pillow`、`numpy`（本機已內建）
-- 重建 wiki 圖庫時才需要 `opencc`；執行助手本身不需要
+- **EXE 版不需要 Python**；原始碼版需要 Python 3.14+，以及 `requirements.txt` 的套件
+- 即時地圖需要 `opencv-python`、`mss`；APbetterMap 原始碼已放在 `vendor/APbetterMap`
+- 重建 wiki 圖庫時才需要 `opencc` 命令列工具；執行助手本身用 Python OpenCC 做繁簡名稱對應
 - 16:9（1920×1080、2560×1440、3840×2160 等）任何解析度都會按比例換算，不會變形。
 - 非 16:9（16:10、21:9、4:3）可選「自動黑邊裁切」或「拉伸對應」；掃描前會要求先用預覽確認框線，沒有對準就不要按確定。
 - 助手 UI 以 Windows DPI 等比縮放，視窗最小 1080×700；圖片用置中裁切，不會拉伸。
@@ -132,6 +147,11 @@ data/
   portraits/          舊版從遊戲截下的圖（僅作 fallback）
   debug/              手動儲存的除錯截圖
   last_error.log      啟動失敗時的錯誤紀錄
+  star_progress.json  已滿星結星寵（供即時地圖過濾；不影響掃描）
+maps/
+  tiles/ poi/ native/  APbetterMap 地圖素材（不進 Git）
+  cache/               首次載入時產生的地圖快取
+config.json           APbetterMap 視窗與校準設定
 ```
 
 總覽 → 設定 → 資料，可以開啟資料夾、匯出 CSV、清除紀錄。
@@ -148,6 +168,9 @@ data/
 | OCR 讀不到編號 / 次數 | 確認遊戲 UI 沒有被其他視窗遮住；解析度不要低於 1280×720 |
 | 掃描到一半停住 | 按 F8，回到掃描中心看紀錄；必要時重開遊戲與助手 |
 | 遊戲改版後點錯位置 | 座標集中在 `star_codex/vision.py`，需要的話重新校正 8×3 卡片與右下角按鈕位置 |
+| 即時地圖空白／載入失敗 | 確認 `maps/tiles`、`maps/poi`、`maps/native` 存在；第一次載入需要幾秒建立 `maps/cache` |
+| 地圖定位不動 | 確認遊戲不是獨占全螢幕；掃描星結時地圖會刻意暫停，掃描結束才恢復 |
+| 只顯示未滿星結奇波沒有作用 | 先完成一次星結掃描，讓 `data/star_progress.json` 更新；確認圖層開關已開啟 |
 
 ## 開發與測試
 
@@ -171,6 +194,11 @@ star_codex/vision.py       畫面比例座標、畫面分類、剪影判斷
 star_codex/ocr.py          Windows OCR 呼叫與文字解析
 star_codex/store.py        紀錄合併、備份、CSV
 star_codex/wiki.py         載入本地 wiki 圖庫、名稱／地圖查詢
+star_codex/map_panel.py    把 APbetterMap MapWindow 嵌進即時地圖分頁
+star_codex/bridge.py       星結進度與掃描暫停的共享檔
+vendor/APbetterMap/        APbetterMap 原始碼（依非商業授權使用）
+BlueStarCodex.spec         PyInstaller one-folder 打包設定
+docs/BUILD_EXE.md          EXE 建置步驟
 tools/build_wiki_library.py  從 prominia.wiki 重建圖庫（需 OpenCC）
 ocr_json.ps1               Windows.Media.Ocr 的 PowerShell 橋接
 tests/                     單元測試
@@ -198,7 +226,13 @@ shots/                     UI 截圖
   - 快速模式：同頁 18 隻由 **63 秒降到 44.5 秒**，18 筆結果一致、0 錯誤
   - 測試使用隔離的 `_tmp` 資料，沒有寫入正式 `data/`
 - UI 以 1600×1000（125% 縮放）實際截圖檢查。
+- 即時地圖已用 packaged EXE smoke test 驗證：`map_loaded`、掃描暫停、kibo 過濾、星結進度載入皆為 true。
+- EXE 建置與打包步驟見 [docs/BUILD_EXE.md](docs/BUILD_EXE.md)。
 
-## 授權
+## 授權與致謝
 
 個人輔助工具，請勿用於自動化營利、代練或違反遊戲條款的行為。
+
+即時地圖整合了 **APbetterMap**（KaCarl19）的原始碼；該專案沒有 LICENSE，作者僅同意非商業個人使用。地圖素材來自 B站 Wiki 與星原檔案室，請勿二次散布或用於商業用途。完整聲明見 [ATTRIBUTION.md](ATTRIBUTION.md)。
+
+本程式與《藍色星原：旅謠》官方、promilia.wiki、B站 Wiki 均無關聯。

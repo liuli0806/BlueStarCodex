@@ -4,6 +4,16 @@ _tmp/
 *.log
 *.bak
 
+# Build output and vendored runtime assets
+_build/
+.venv/
+starcodex_*/
+vendor/APbetterMap/maps/
+vendor/APbetterMap/data/
+vendor/APbetterMap/logs/
+vendor/APbetterMap/config.json
+BlueStarCodexDebug.spec
+
 # Python
 __pycache__/
 *.py[cod]
