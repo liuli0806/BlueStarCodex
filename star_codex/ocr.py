@@ -231,10 +231,18 @@ def parse_remaining(text: str) -> tuple[int | None, bool]:
         return None, False
     if re.search(
         r"(?:星結)?獎勵已全部領取完畢|已全部領取完畢|全部領取完畢"
-        r"|(?:星絆|星結)?(?:報酬|ボーナス)?(?:は)?すべて受(?:け)?取(?:り)?(?:済み|完了)"
+        r"|(?:星絆|星結|スターリンク)?(?:報酬|ボーナス)?(?:は|を)?\s*すべて"
+        r"[^。]{0,16}(?:受け取り|受取|受廿取|受)[^。]{0,10}(?:ました|済み|完了)"
+        r"|報酬[^。]{0,14}(?:受|取)[^。]{0,10}(?:ました|済み|完了)"
         r"|受取済み|受け取り済み",
         t,
     ):
+        return 0, True
+    # Japanese OCR often garbles the green completion sentence into
+    # "報酬 受 ... 取 ..." without the final ました. It is still clearly a
+    # completion banner, and must not fall through to task numbers such as
+    # "3回発動".
+    if "報酬" in t and ("受" in t or "取" in t) and "残" not in t:
         return 0, True
     for pattern in (
         r"(?:還|尚|仍)?可獲得([0-9O]{1,2})(?:次數|次)(?:獎勵)?",
@@ -244,7 +252,6 @@ def parse_remaining(text: str) -> tuple[int | None, bool]:
         r"(?:あと|残り)([0-9O]{1,2})回",
         r"([0-9O]{1,2})回(?:残り|あと)",
         r"残り(?:回数)?[：:]?([0-9O]{1,2})",
-        r"([0-9O]{1,2})回(?:数)?(?:の)?(?:報酬|ボーナス)?",
     ):
         m = re.search(pattern, t)
         if m:
@@ -264,7 +271,8 @@ def extract_banner(lines: Iterable[OcrLine]) -> str:
     for line in lines:
         text = normalize(line.text)
         if ("星結" in text or "次數" in text or "領取完畢" in text
-                or "星絆" in text or "残" in text or "受取" in text):
+                or "星絆" in text or "残" in text or "受取" in text
+                or "報酬" in text or "すべて" in text or "スターリンク" in text):
             picked.append(text)
     return " · ".join(picked)[:180]
 

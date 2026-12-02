@@ -11,8 +11,8 @@ GRID_X = [0.2142, 0.2959, 0.3775, 0.4592, 0.5408, 0.6225, 0.7041, 0.7858]
 GRID_Y = [0.3355, 0.4990, 0.6625]
 
 HEADER_BOX = (0.036, 0.202, 0.165, 0.266)
-PANEL_BOX = (0.704, 0.335, 0.940, 0.742)
-BANNER_BOX = (0.704, 0.680, 0.940, 0.742)
+PANEL_BOX = (0.660, 0.335, 0.950, 0.900)
+BANNER_BOX = (0.660, 0.660, 0.960, 0.900)
 DETAIL_TOGGLE = (0.8665, 0.8855)
 DETAIL_PORTRAIT_BOX = (0.39, 0.27, 0.61, 0.76)
 GRID_NEXT = (0.9715, 0.4985)
@@ -416,7 +416,13 @@ def panel_crop(img: Image.Image) -> Image.Image:
 
 
 def banner_crop(img: Image.Image) -> Image.Image:
-    return crop_ratio(img, BANNER_BOX)
+    """Use a tall lower-right band so the movable banner is always inside.
+
+    The ecology-record block above the star-bond bar changes height, but the
+    orange/green banner stays in the lower-right. A tighter band avoids the
+    task card above it, which previously caused the OCR to pick level values.
+    """
+    return crop_ratio(img, (0.66, 0.66, 0.985, 0.900))
 
 
 def detail_portrait_crop(img: Image.Image) -> Image.Image:

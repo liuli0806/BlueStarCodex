@@ -37,6 +37,12 @@ class ParsingTests(unittest.TestCase):
         self.assertEqual(parse_name("No.10 嘟嚕", "10"), "嘟嚕")
         self.assertEqual(parse_name("NO.11A", "11A"), "")
 
+    def test_japanese_completion_and_task_numbers(self):
+        self.assertEqual(parse_remaining("スターリンク報酬をすべて受け取りました。"), (0, True))
+        self.assertEqual(parse_remaining("、 / 夕 IJ 報 酬 受 廿 取 D 乚 。"), (0, True))
+        self.assertEqual(parse_remaining("ビリバーのアクティブスキルを3回発動する"), (None, False))
+        self.assertEqual(parse_remaining("残りあと4回"), (4, False))
+
     def test_remaining(self):
         self.assertEqual(parse_remaining("星結成功可獲得 · 還可獲得4次數獎勵一"), (4, False))
         self.assertEqual(parse_remaining("星結獎勵已全部領取完畢"), (0, True))
