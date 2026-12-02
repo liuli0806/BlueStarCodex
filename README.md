@@ -6,7 +6,7 @@
 
 > **Windows 10 / 11 · 免 Python · 免 BAT · 支援繁中／簡中／日文客戶端**
 
-[下載最新 Release](https://github.com/liuli0806/BlueStarCodex/releases/latest) · [藍原科技震撼人心 v1.3.0](https://github.com/liuli0806/BlueStarCodex/releases/latest) · [原始碼建置](docs/BUILD_EXE.md) · [APbetterMap 致謝](ATTRIBUTION.md)
+[下載最新 Release](https://github.com/liuli0806/BlueStarCodex/releases/latest) · [藍原科技震撼人心 v1.5.5](https://github.com/liuli0806/BlueStarCodex/releases/latest) · [原始碼建置](docs/BUILD_EXE.md) · [APbetterMap 致謝](ATTRIBUTION.md)
 
 ![總覽](shots/overview.png)
 
@@ -40,7 +40,7 @@
 - 整合 [APbetterMap](https://github.com/KaCarl19/APbetterMap) 的即時定位、互動點位、路線與掃圖。
 - 預設不顯示任何路線圖；使用地圖「更多」→「畫線」自行繪製，並可存檔／匯出。
 - 奇波圖標使用星寵頭像；已捕捉／星結完成有不同外框。
-- 「未捕捉」篩選依圖鑑的已捕捉名單同步。
+- 「未滿 5 次」篩選依圖鑑的「已捕捉五次」名單同步；已捕捉但仍有剩餘次數的星寵也會顯示。
 - 清除圖鑑紀錄後，地圖會立即重新載入名單。
 - 懸浮小地圖與主地圖共用圖層 filters 與 pin 圖示（頭像／捕捉狀態）。
 - 圖鑑詳細頁提供「Wiki」與「我們的地圖」兩個入口。
@@ -89,7 +89,7 @@ $null = [Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType = WindowsR
 
 ## 下載與安裝
 
-1. 到 [Releases](https://github.com/liuli0806/BlueStarCodex/releases/latest) 下載 `藍原科技震撼人心-v1.3.0-win64.zip`
+1. 到 [Releases](https://github.com/liuli0806/BlueStarCodex/releases/latest) 下載 `藍原科技震撼人心-v1.5.5-win64.zip`
 2. 解壓縮到可寫入的資料夾
 3. 執行 `藍原科技震撼人心.exe`
 
@@ -153,7 +153,7 @@ maps/
   cache/               第一次載入時建立
 ```
 
-總覽 → 設定 → 資料可以開啟資料夾、匯出 CSV、清除紀錄。清除只會刪除助手自己的掃描紀錄，不會動到遊戲；清除後地圖的未捕捉名單會同步。
+總覽 → 設定 → 資料可以開啟資料夾、匯出 CSV、清除紀錄。清除只會刪除助手自己的掃描紀錄，不會動到遊戲；清除後地圖的「未滿 5 次」名單會同步。
 
 ## 已知限制
 
@@ -173,9 +173,9 @@ maps/
 | 找不到遊戲視窗 | 先開遊戲，再按「重新偵測」；JP 版程序是 `AzurPromiliaJP.exe` |
 | 日文結果全部錯誤 | 安裝 Windows 日本語 OCR，掃描中心選「日本語」後重新掃描 |
 | 缺少日文 OCR | 設定 → 語言與地區 → 日本語 → 語言選項 → 光學字元辨識 |
-| 星結次數抓到任務數字 | 更新到 v1.3.0；已移除 `N回` 任務誤判並改用右下橫幅區域 |
-| 清除紀錄後地圖沒變 | 更新到 v1.3.0；清除時會同步 `star_progress.json` |
-| 掃描到某一格顯示「詳細頁消失」 | v1.3.0 會先等待載入；只有回到圖鑑才重開該卡，逾時才跳過該格 |
+| 星結次數抓到任務數字 | 更新到 v1.5.5；已移除 `N回` 任務誤判並改用右下橫幅區域 |
+| 清除紀錄後地圖沒變 | 更新到 v1.5.5；清除時會同步 `star_progress.json` |
+| 掃描到某一格顯示「詳細頁消失」 | v1.5.5 會先等待載入；只有回到圖鑑才重開該卡，逾時才跳過該格 |
 | 手動更新後被掃描覆蓋 | 手動值會保留；自動 OCR 未知不會覆蓋 manual 值 |
 | 地圖空白／載入失敗 | 確認 `maps/tiles`、`maps/poi`、`maps/native` 存在 |
 | 遊戲改版後點錯位置 | 座標集中在 `star_codex/vision.py`，需要重新校正 |
@@ -215,4 +215,4 @@ EXE 建置請見 [docs/BUILD_EXE.md](docs/BUILD_EXE.md)。原始碼 clone 不含
 
 ---
 
-目前版本：**v1.3.0**
+目前版本：**v1.5.5**
