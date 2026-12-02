@@ -156,6 +156,9 @@ class MapPanel(tk.Frame):
                 )
             finally:
                 map_ui.set_palette = original_palette
+            if self.window.zoom < 0.15:
+                self.window.zoom = 0.2
+                self.window.preview_zoom = None
             self.window.store.data["theme"] = "starlight"
             self.window.portrait_provider = self._portrait_for_point
             self.window.caught_provider = self._is_point_caught
@@ -268,6 +271,13 @@ class MapPanel(tk.Frame):
             variant="secondary", height=30, font_size=8.5, parent_bg=theme.CARD,
         )
         self.route_btn.pack(side="left", padx=(0, s(6)))
+        for key, _label in self.window.route_options():
+            text = "關" if key == "" else key
+            PillButton(
+                second, text, lambda value=key: self._direct_route(value),
+                variant="ghost" if key else "secondary", height=26, font_size=7.8,
+                parent_bg=theme.CARD, padx=7,
+            ).pack(side="left", padx=(0, s(2)))
         self.draw_btn = PillButton(
             second, "畫線", self.window.toggle_draw_mode, variant="secondary",
             height=30, font_size=8.5, parent_bg=theme.CARD,
@@ -516,6 +526,10 @@ class MapPanel(tk.Frame):
             return
         self.window.set_route_choice(key)
         self.route_btn.set_text(f"路線：{self.window.route_label()}")
+
+    def _direct_route(self, key: str) -> None:
+        self._choose_route(key)
+        self.status_var.set(f"已切換：{self.window.route_label() if self.window else ''}")
 
     def _export_routes(self) -> None:
         if self.window is None:
