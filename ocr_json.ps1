@@ -26,7 +26,15 @@ function Await($WinRtTask, $ResultType) {
 
 $engine = $null
 $tried = @()
-foreach ($candidate in @($Language, 'zh-Hant-HK', 'zh-Hant-TW', 'zh-Hans-CN', 'ja-JP', 'en-US')) {
+# Only Chinese script variants may fall back to each other. Never use a
+# different language as a silent fallback: Chinese OCR reading Japanese is
+# exactly what produced wrong star-bond values.
+$fallbacks = switch -Regex ($Language) {
+    '^zh-Hant' { @('zh-Hant-HK', 'zh-Hant-TW') }
+    '^zh-Hans' { @('zh-Hans-CN') }
+    default { @() }
+}
+foreach ($candidate in @($Language) + $fallbacks) {
     if ([string]::IsNullOrWhiteSpace($candidate) -or $tried -contains $candidate) { continue }
     $tried += $candidate
     try {
@@ -42,7 +50,9 @@ foreach ($candidate in @($Language, 'zh-Hant-HK', 'zh-Hant-TW', 'zh-Hans-CN', 'j
         break
     }
 }
-if ($null -eq $engine) { throw "No OCR engine for $Language (also tried zh-Hant-TW, zh-Hans-CN, ja-JP, en-US)" }
+if ($null -eq $engine) {
+    throw "No OCR engine for $Language. Install the Windows OCR language pack for this language. Tried: $($tried -join ', ')"
+}
 
 $paths = Get-Content -LiteralPath $PathFile -Raw -Encoding UTF8 | ConvertFrom-Json
 $all = @()

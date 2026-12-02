@@ -1303,7 +1303,7 @@ class StarCodexApp(tk.Tk):
         ab.grid_columnconfigure(1, weight=1)
         tk.Label(ab, text="開始掃描", bg=theme.CARD, fg=theme.INK, font=f(12, "bold")).grid(row=0, column=0, columnspan=2, sticky="w", padx=s(16), pady=(s(12), s(2)))
         tk.Label(
-            ab, text="① 打開星臨圖誌 → 圖鑑選擇第一頁\n② 確認預覽框住 8×3 卡片\n③ 先選遊戲語言，再按下方按鈕",
+            ab, text="① 打開星臨圖誌 → 圖鑑選擇第一頁\n② 確認預覽框住 8×3 卡片\n③ 先選遊戲語言（日文需 Windows 日文 OCR）",
             bg=theme.CARD, fg=theme.MUTED, font=f(8.2), justify="left",
         ).grid(row=1, column=0, columnspan=2, sticky="w", padx=s(16), pady=(0, s(4)))
         lang_row = tk.Frame(ab, bg=theme.CARD)
