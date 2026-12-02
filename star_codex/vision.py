@@ -37,6 +37,95 @@ class ScreenInfo:
     banner_edge: float
 
 
+@dataclass
+class GridLayout:
+    cols: int
+    rows: int
+    xs: list[float]
+    ys: list[float]
+
+    @property
+    def total(self) -> int:
+        return self.cols * self.rows
+
+
+def detect_grid_layout(img: Image.Image) -> GridLayout | None:
+    """Find the codex card grid from the dark locked-card silhouettes.
+
+    The Traditional and Japanese clients use different UI scales: the total
+    codex can be 6 or 7 columns, while the expanded small codex is 8 columns.
+    The old fixed 8x3 table clicked the wrong slots, so derive rows/columns
+    from the actual capture instead.
+    """
+    try:
+        import cv2
+
+        rgb = np.asarray(img.convert("RGB"))
+        bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
+        gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+        height, width = gray.shape
+        mask = (gray < 95).astype(np.uint8) * 255
+        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+        mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
+        contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        boxes: list[tuple[float, float]] = []
+        for contour in contours:
+            x, y, bw, bh = cv2.boundingRect(contour)
+            area = bw * bh
+            if area < width * height * 0.0018 or area > width * height * 0.05:
+                continue
+            if bw < width * 0.045 or bh < height * 0.045:
+                continue
+            if not 0.5 < bw / max(1, bh) < 1.4:
+                continue
+            boxes.append(((x + bw / 2) / width, (y + bh / 2) / height))
+        if len(boxes) < 6:
+            return None
+
+        def clusters(values: list[float], tolerance: float) -> list[float]:
+            groups: list[list[float]] = []
+            for value in sorted(values):
+                if not groups or value - groups[-1][-1] > tolerance:
+                    groups.append([value])
+                else:
+                    groups[-1].append(value)
+            return [sum(group) / len(group) for group in groups if len(group) >= 1]
+
+        xs = clusters([x for x, _ in boxes], 0.055)
+        ys = clusters([y for _, y in boxes], 0.08)
+        if len(xs) < 4 or len(ys) < 2:
+            return None
+
+        def regularize(values: list[float], limit: int) -> list[float]:
+            values = sorted(values)
+            if len(values) < 2:
+                return values
+            diffs = [b - a for a, b in zip(values, values[1:]) if 0.05 < b - a < 0.25]
+            if not diffs:
+                return values
+            diffs.sort()
+            step = diffs[len(diffs) // 2]
+            filled = [values[0]]
+            for value in values[1:]:
+                gap = max(1, round((value - filled[-1]) / step))
+                for index in range(1, gap):
+                    filled.append(filled[-1] + step)
+                filled.append(value)
+            # Unlocked cards do not produce a dark silhouette. Extend a
+            # regular row/column sequence to the visible page edges.
+            while len(filled) < limit and filled[-1] + step < 0.96:
+                filled.append(filled[-1] + step)
+            return filled[:limit]
+
+        xs = regularize(xs, 8)
+        ys = regularize(ys, 3)
+        if len(xs) < 6 or len(ys) < 2:
+            return None
+        return GridLayout(len(xs), len(ys), xs, ys)
+    except Exception:
+        return None
+
+
 def crop_ratio(img: Image.Image, box: tuple[float, float, float, float]) -> Image.Image:
     w, h = img.size
     x1, y1, x2, y2 = box
@@ -124,6 +213,12 @@ def classify_screen(img: Image.Image) -> ScreenInfo:
     top_edge = edge_density(top)
     banner_edge = edge_density(banner)
 
+    # The codex card grid is the strongest signal. The JP total-codex screen
+    # has 6/7 columns and can otherwise be mistaken for the detail screen.
+    layout = detect_grid_layout(img)
+    if layout is not None and layout.rows >= 2 and layout.cols >= 5:
+        return ScreenInfo("grid", bottom_edge, right_lum, top_edge, banner_edge)
+
     state = "unknown"
     if right_lum > 0.80 and bottom_edge > 0.006:
         state = "detail"
@@ -176,6 +271,39 @@ def card_stats(img: Image.Image, row: int, col: int) -> tuple[float, float]:
 def is_locked_card(img: Image.Image, row: int, col: int) -> bool:
     sat, edge = card_stats(img, row, col)
     return sat < 0.135 and edge < 0.022
+
+
+def card_stats_at(img: Image.Image, cx: float, cy: float) -> tuple[float, float]:
+    w, h = img.size
+    box = (
+        int(cx * w - 0.026 * w), int(cy * h - 0.030 * h),
+        int(cx * w + 0.026 * w), int(cy * h + 0.036 * h),
+    )
+    crop = img.crop(box).convert("RGB")
+    arr = np.asarray(crop, dtype=np.float32) / 255.0
+    if arr.size == 0:
+        return 0.0, 0.0
+    mx = arr.max(axis=2)
+    mn = arr.min(axis=2)
+    sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
+    gray = 0.299 * arr[:, :, 0] + 0.587 * arr[:, :, 1] + 0.114 * arr[:, :, 2]
+    dx = np.abs(np.diff(gray, axis=1)).mean() if gray.shape[1] > 1 else 0.0
+    dy = np.abs(np.diff(gray, axis=0)).mean() if gray.shape[0] > 1 else 0.0
+    return float(sat.mean()), float((dx + dy) / 2)
+
+
+def is_locked_at(img: Image.Image, cx: float, cy: float) -> bool:
+    sat, edge = card_stats_at(img, cx, cy)
+    return sat < 0.135 and edge < 0.022
+
+
+def label_crop_at(img: Image.Image, cx: float, cy: float) -> Image.Image:
+    w, h = img.size
+    box = (
+        int(cx * w - 0.025 * w), int(cy * h - 0.066 * h),
+        int(cx * w + 0.017 * w), int(cy * h - 0.030 * h),
+    )
+    return img.crop(box)
 
 
 def cell_center(img: Image.Image, row: int, col: int) -> tuple[int, int]:

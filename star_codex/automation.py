@@ -19,15 +19,19 @@ from .vision import (
     GRID_NEXT,
     ScreenInfo,
     banner_crop,
+    card_stats_at,
     cell_center,
     classify_screen,
     detect_content_box,
+    detect_grid_layout,
     fingerprint_diff,
     grid_fingerprint,
     header_crop,
     is_black_or_blank,
+    is_locked_at,
     is_locked_card,
     label_crop,
+    label_crop_at,
     make_overlay,
     compose_pet_ocr,
     panel_crop,
@@ -424,6 +428,7 @@ class ScanEngine:
             source.client_settle = 0.06
         self.scanned_count = 0
         self.page_count = 0
+        self.grid_layout = None
         self.wiki = WikiLibrary()
 
     # -- helpers ---------------------------------------------------------
@@ -475,18 +480,81 @@ class ScanEngine:
             self.sleep(0.15)
         return last_img
 
+    def _enter_small_grid(self, img: Image.Image, layout: Any) -> None:
+        """From the 6/7-column total codex, open a detail then the 8-column
+        expanded codex. The user no longer has to click the first pet."""
+        candidates = []
+        for row in range(layout.rows):
+            for col in range(layout.cols):
+                cx, cy = layout.xs[col], layout.ys[row]
+                sat, edge = card_stats_at(img, cx, cy)
+                candidates.append((sat + edge * 4, cx, cy))
+        candidates.sort(reverse=True)
+
+        for _score, cx, cy in candidates[: max(1, layout.total)]:
+            self.check_stop()
+            self.source.click_ratio(cx, cy)
+            self.sleep(0.45)
+            current, info = self._capture()
+            if info.state == "detail":
+                self.source.click_ratio(*DETAIL_TOGGLE)
+                self.sleep(0.50)
+                back, back_info = self._capture()
+                if back_info.state == "grid":
+                    new_layout = detect_grid_layout(back)
+                    if new_layout is not None:
+                        self.grid_layout = new_layout
+                        self.log(f"已展開小型圖鑑：{new_layout.cols}×{new_layout.rows}", "ok")
+                    return
+                # Some clients animate longer; poll briefly.
+                result = self._wait_state("grid", timeout=2.0)
+                if result:
+                    self.grid_layout = detect_grid_layout(result[0]) or self.grid_layout
+                    return
+            # A locked/total card may not open; try the next one.
+        raise AutomationError("無法從總圖鑑進入詳細頁；請確認圖鑑頁沒有被遮住。")
+
     def ensure_grid(self) -> Image.Image:
         img, info = self._capture()
-        if info.state == "grid":
+        if isinstance(self.source, MockSource):
+            if info.state == "grid":
+                return self._wait_grid_stable() or img
+            if info.state == "detail":
+                self.source.click_ratio(*DETAIL_TOGGLE)
+                result = self._wait_state("grid", timeout=max(2.0, self.timeout))
+                if result:
+                    return result[0]
+            raise AutomationError("目前畫面不是星臨圖誌。")
+        layout = detect_grid_layout(img)
+        if info.state == "grid" or (layout is not None and layout.rows >= 2 and layout.cols >= 5):
+            # The JP total codex is 6/7 columns; first open the small expanded
+            # codex (8 columns) that the scanner knows how to traverse.
+            if layout is not None and layout.cols < 8:
+                self.log(f"偵測到總圖鑑 {layout.cols}×{layout.rows}，自動展開小型圖鑑。")
+                self._enter_small_grid(img, layout)
+                img, info = self._capture()
+                layout = detect_grid_layout(img)
+            self.grid_layout = layout
             stable = self._wait_grid_stable()
-            return stable or img
+            if stable is not None:
+                self.grid_layout = detect_grid_layout(stable) or layout
+                return stable
+            return img
         if info.state == "detail":
             self.log("目前在星寵詳情頁，先展開圖鑑選擇。")
             self.source.click_ratio(*DETAIL_TOGGLE)
             result = self._wait_state("grid", timeout=max(2.0, self.timeout))
             if result:
+                layout = detect_grid_layout(result[0])
+                if layout is not None and layout.cols < 8:
+                    self._enter_small_grid(result[0], layout)
+                    result = self._capture()
+                self.grid_layout = detect_grid_layout(result[0]) or layout
                 stable = self._wait_grid_stable()
-                return stable or result[0]
+                if stable is not None:
+                    self.grid_layout = detect_grid_layout(stable) or self.grid_layout
+                    return stable
+                return result[0]
             raise AutomationError("無法展開圖鑑選擇頁。請手動回到圖鑑頁再試。")
         raise AutomationError("目前畫面不是星臨圖誌。請先打開星臨圖誌的圖鑑選擇頁。")
 
@@ -546,8 +614,12 @@ class ScanEngine:
         pending: list[dict[str, Any]] = []
         result = ScanPageResult(page=page_no)
 
-        rows = int(self.settings.get("grid_rows", 3))
-        cols = int(self.settings.get("grid_cols", 8))
+        layout = None if isinstance(self.source, MockSource) else (detect_grid_layout(grid_img) or self.grid_layout)
+        if layout is not None:
+            rows, cols = layout.rows, layout.cols
+        else:
+            rows = int(self.settings.get("grid_rows", 3))
+            cols = int(self.settings.get("grid_cols", 8))
         total = rows * cols
         slot = 0
         for row in range(rows):
@@ -562,15 +634,17 @@ class ScanEngine:
                     text=f"第 {page_no} 頁 · 第 {slot}/{total} 格",
                 )
                 checker = getattr(self.source, "is_locked_card", None)
-                locked = checker(row, col) if callable(checker) else is_locked_card(grid_img, row, col)
+                if layout is not None:
+                    cx, cy = layout.xs[col], layout.ys[row]
+                    locked = checker(row, col) if callable(checker) else is_locked_at(grid_img, cx, cy)
+                    rx, ry = cx, cy
+                else:
+                    locked = checker(row, col) if callable(checker) else is_locked_card(grid_img, row, col)
+                    px, py = cell_center(grid_img, row, col)
+                    rx, ry = px / grid_img.width, py / grid_img.height
                 if self.skip_locked and locked:
                     result.skipped_locked += 1
                     continue
-
-                rx, ry = cell_center(grid_img, row, col)
-                # Convert pixel center back to ratios for the source API.
-                rx /= grid_img.width
-                ry /= grid_img.height
                 detail = None
                 for attempt in range(2):
                     self.check_stop()
@@ -626,7 +700,10 @@ class ScanEngine:
                         "header": header_crop(detail_img),
                         "banner": banner_crop(detail_img),
                         "panel": panel_crop(detail_img),
-                        "label": prepare_label(label_crop(grid_img, row, col)),
+                        "label": prepare_label(
+                            label_crop_at(grid_img, rx, ry) if layout is not None
+                            else label_crop(grid_img, row, col)
+                        ),
                         "number_hint": number_hint,
                     }
                 )

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from star_codex.vision import detect_content_box
+from star_codex.vision import classify_screen, detect_content_box, detect_grid_layout
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -51,6 +51,14 @@ class ViewportTests(unittest.TestCase):
         left, top, width, height = detect_content_box(canvas)
         self.assertLessEqual(abs(top - 137), 2)
         self.assertLessEqual(abs(height - 806), 4)
+
+    def test_japanese_total_codex_layout(self):
+        img = Image.open(ROOT / "samples" / "jp_total.webp").convert("RGB")
+        layout = detect_grid_layout(img)
+        self.assertIsNotNone(layout)
+        self.assertEqual(layout.rows, 3)
+        self.assertGreaterEqual(layout.cols, 6)
+        self.assertEqual(classify_screen(img).state, "grid")
 
     def test_ratio_mapping_inside_letterbox(self):
         canvas = black_canvas(1600, 1000)
