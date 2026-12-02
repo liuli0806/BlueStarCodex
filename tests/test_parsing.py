@@ -122,6 +122,11 @@ class BridgeTests(unittest.TestCase):
             self.assertEqual(len(payload["completed"]), 1)
             self.assertIn("小芽狐", payload["caught_names"])
             self.assertIsNotNone(bridge.PROGRESS_FILE)
+            store.clear()
+            empty = bridge.export_progress(store)
+            self.assertEqual(empty["caught"], [])
+            self.assertEqual(empty["completed"], [])
+            self.assertEqual(empty["caught_names"], [])
         finally:
             bridge.PROGRESS_FILE = old
             path.unlink(missing_ok=True)

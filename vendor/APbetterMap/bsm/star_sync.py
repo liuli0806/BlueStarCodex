@@ -67,6 +67,10 @@ class StarProgress:
             self._caught = set(self._completed)
         self.available = True
 
+    def reload(self) -> None:
+        self._mtime = None
+        self.refresh()
+
     def _matches(self, names: set[str], name: str) -> bool:
         self.refresh()
         return any(normalize_name(part) in names for part in _parts(name))

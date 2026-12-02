@@ -548,6 +548,18 @@ class MapPanel(tk.Frame):
 
         visit(widget)
 
+    def refresh_progress(self) -> None:
+        """Reload the codex bridge after records were cleared/edited."""
+        if self.window is None:
+            return
+        try:
+            self.window.star_progress.reload()
+            self.window.layers_changed()
+            self.window.request_draw()
+            self.status_var.set("已同步圖鑑紀錄")
+        except Exception:
+            pass
+
     def pause(self) -> None:
         if self.worker is not None:
             self.worker.pause.set()

@@ -1807,8 +1807,13 @@ class StarCodexApp(tk.Tk):
             return
         self.store.clear()
         self.selected_number = None
+        bridge.export_progress(self.store)
+        try:
+            self.map_panel.refresh_progress()
+        except Exception:
+            pass
         self.refresh_overview()
-        self.toast("已清除所有紀錄")
+        self.toast("已清除所有紀錄，地圖已同步")
 
     # ------------------------------------------------------------------
     # game window
