@@ -39,10 +39,10 @@ import tkinter as tk
 _root = tk.Tk()
 _root.withdraw()
 
-from star_codex.automation import GRID_LEFT, GameSource, ScanEngine, find_game_window
+from star_codex.automation import GameSource, ScanEngine, find_game_window
 from star_codex.config import load_settings
 from star_codex.store import CodexStore
-from star_codex.vision import classify_screen, fingerprint_diff, grid_fingerprint
+from star_codex.vision import GRID_LEFT, classify_screen, fingerprint_diff, grid_fingerprint
 
 try:
     settings = load_settings()
