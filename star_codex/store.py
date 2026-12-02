@@ -116,6 +116,18 @@ class CodexStore:
         self.pets[record.number] = record
         return record
 
+    def remove_slots(self, page: int, slots: Iterable[int]) -> list[PetRecord]:
+        """Remove stale records for slots that the latest scan proved locked."""
+        wanted = set(int(s) for s in slots)
+        removed: list[PetRecord] = []
+        for number, pet in list(self.pets.items()):
+            if pet.page == page and pet.slot in wanted:
+                removed.append(pet)
+                del self.pets[number]
+        if removed:
+            self.save()
+        return removed
+
     def merge_many(self, records: Iterable[PetRecord]) -> list[PetRecord]:
         merged = [self.merge(r) for r in records]
         self.save()

@@ -331,9 +331,42 @@ def card_stats_at(img: Image.Image, cx: float, cy: float) -> tuple[float, float]
     return float(sat.mean()), float((dx + dy) / 2)
 
 
+def has_owned_badge(img: Image.Image, cx: float, cy: float) -> bool:
+    """The caught/owned marker sits at the card's top-right corner.
+
+    It is a cyan clock-like stamp. Looking for that mark is much more reliable
+    than guessing from the silhouette, especially when a locked card is
+    selected (gold border) as NO.61A was.
+    """
+    try:
+        import cv2
+
+        w, h = img.size
+        box = (
+            int(cx * w + 0.005 * w), int(cy * h - 0.065 * h),
+            int(cx * w + 0.050 * w), int(cy * h - 0.010 * h),
+        )
+        crop = np.asarray(img.crop(box).convert("RGB"))
+        if crop.size == 0:
+            return False
+        hsv = cv2.cvtColor(crop, cv2.COLOR_RGB2HSV)
+        mask = (
+            (hsv[:, :, 0] > 75) & (hsv[:, :, 0] < 115)
+            & (hsv[:, :, 1] > 110) & (hsv[:, :, 2] > 120)
+        )
+        return int(mask.sum()) >= 40
+    except Exception:
+        return False
+
+
 def is_locked_at(img: Image.Image, cx: float, cy: float) -> bool:
+    if has_owned_badge(img, cx, cy):
+        return False
     sat, edge = card_stats_at(img, cx, cy)
-    return sat < 0.135 and edge < 0.022
+    # JP UI-scale cards (especially a selected silhouette) can have edge
+    # density around 0.026. Unlocked art is still clearly above 0.05. The old
+    # 0.022 threshold classified NO.61 / NO.61A as clickable.
+    return sat < 0.18 and edge < 0.035
 
 
 def label_crop_at(img: Image.Image, cx: float, cy: float) -> Image.Image:

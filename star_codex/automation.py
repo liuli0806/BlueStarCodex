@@ -26,6 +26,7 @@ from .vision import (
     detect_grid_layout,
     fingerprint_diff,
     grid_fingerprint,
+    has_owned_badge,
     header_crop,
     is_black_or_blank,
     is_locked_at,
@@ -498,10 +499,14 @@ class ScanEngine:
             for col in range(layout.cols):
                 cx, cy = layout.xs[col], layout.ys[row]
                 sat, edge = card_stats_at(img, cx, cy)
-                candidates.append((sat + edge * 4, cx, cy))
-        candidates.sort(reverse=True)
+                badge = has_owned_badge(img, cx, cy)
+                candidates.append((badge, sat + edge * 4, cx, cy))
+        owned = [item for item in candidates if item[0]]
+        if owned:
+            candidates = owned
+        candidates.sort(key=lambda item: item[1], reverse=True)
 
-        for _score, cx, cy in candidates[: max(1, layout.total)]:
+        for _badge, _score, cx, cy in candidates[: max(1, layout.total)]:
             self.check_stop()
             self.source.click_ratio(cx, cy)
             self.sleep(0.45)
@@ -624,6 +629,7 @@ class ScanEngine:
         self.emit("preview", image=preview, state="grid")
         self.emit("page_start", page=page_no)
         pending: list[dict[str, Any]] = []
+        locked_slots: list[int] = []
         result = ScanPageResult(page=page_no)
 
         layout = None if isinstance(self.source, MockSource) else (detect_grid_layout(grid_img) or self.grid_layout)
@@ -656,6 +662,7 @@ class ScanEngine:
                     rx, ry = px / grid_img.width, py / grid_img.height
                 if self.skip_locked and locked:
                     result.skipped_locked += 1
+                    locked_slots.append(slot)
                     continue
                 detail = None
                 for attempt in range(2):
@@ -739,6 +746,14 @@ class ScanEngine:
                         self.sleep(0.16)
                     else:
                         self._wait_grid_stable()
+
+        if locked_slots:
+            removed = self.store.remove_slots(page_no, locked_slots)
+            if removed:
+                self.log(
+                    f"第 {page_no} 頁有 {len(removed)} 筆舊紀錄位於未解鎖格，已移除。",
+                    "warn",
+                )
 
         self.emit("activity", text=f"第 {page_no} 頁拍攝完成，正在辨識 {len(pending)} 隻星寵…")
         result.pets = self._ocr_pending(page_no, pending, result)

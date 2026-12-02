@@ -73,6 +73,23 @@ class ViewportTests(unittest.TestCase):
                 with self.subTest(row=row, col=col):
                     self.assertEqual(is_locked_at(img, x, y), (row, col) not in unlocked)
 
+    def test_japanese_page3_selected_silhouettes_are_locked(self):
+        img = Image.open(ROOT / "samples" / "jp_page3.png").convert("RGB")
+        layout = detect_grid_layout(img)
+        self.assertIsNotNone(layout)
+        self.assertEqual((layout.cols, layout.rows), (8, 3))
+        unlocked = {
+            (0, 2), (1, 2), (1, 3), (1, 4), (1, 6),
+        }
+        for row, y in enumerate(layout.ys):
+            for col, x in enumerate(layout.xs):
+                with self.subTest(row=row, col=col):
+                    self.assertEqual(is_locked_at(img, x, y), (row, col) not in unlocked)
+        # NO.61 / NO.61A are both silhouettes; the selected gold border must
+        # not make NO.61A clickable.
+        self.assertTrue(is_locked_at(img, layout.xs[1], layout.ys[2]))
+        self.assertTrue(is_locked_at(img, layout.xs[2], layout.ys[2]))
+
     def test_ratio_mapping_inside_letterbox(self):
         canvas = black_canvas(1600, 1000)
         canvas.paste(self.content, (0, 50))

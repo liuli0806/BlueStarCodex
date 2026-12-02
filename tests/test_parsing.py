@@ -112,6 +112,19 @@ class StoreTests(unittest.TestCase):
         except OSError:
             pass
 
+    def test_locked_slot_removes_stale_record(self):
+        path = Path(__file__).parent / "_test_locked_slot.json"
+        store = CodexStore(path)
+        store.clear()
+        store.merge(PetRecord(number="61", name="森境鹿", page=3, slot=18, remaining=5))
+        removed = store.remove_slots(3, [18, 19])
+        self.assertEqual([pet.number for pet in removed], ["61"])
+        self.assertIsNone(store.get("61"))
+        try:
+            path.unlink()
+        except OSError:
+            pass
+
 
 if __name__ == "__main__":
     unittest.main()
