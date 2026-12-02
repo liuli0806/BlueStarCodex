@@ -724,7 +724,7 @@ class MapWindow:
 
     def update_kibo_filter_label(self):
         if getattr(self, "kibo_filter", None) is not None:
-            self.kibo_filter.update_label("只顯示未捕捉奇波", self.only_unfinished_kibo.get())
+            self.kibo_filter.update_label("只顯示未滿 5 次奇波", self.only_unfinished_kibo.get())
 
     def click_filter(self, index):
         categories = self.filter_actions[index]
@@ -2745,15 +2745,14 @@ class MapWindow:
                 compact.append(point)
             points = compact
         if getattr(self, "only_unfinished_kibo", None) is not None and self.only_unfinished_kibo.get():
-            # categoryLabel is the source label (可捕捉奇波/普通生物/...), not
-            # the icon id "kibo". Use the category table so eggs, puzzles,
-            # chests, teleports, and custom markers stay untouched.
+            # Show every kibo that has NOT completed all five captures. This
+            # includes already-caught pets that still have remaining rewards.
             def is_kibo(point):
                 return CATEGORIES.get(point.category, FALLBACK)[0] == "kibo"
 
             points = [
                 p for p in points
-                if p == selected or not is_kibo(p) or not self.star_progress.is_caught(p.name)
+                if p == selected or not is_kibo(p) or not self.star_progress.is_completed(p.name)
             ]
         return points, done
 

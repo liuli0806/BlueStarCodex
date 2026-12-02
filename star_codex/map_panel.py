@@ -248,7 +248,7 @@ class MapPanel(tk.Frame):
         )
         self.points_btn.pack(side="left", padx=(0, s(6)))
         self.kibo_btn = PillButton(
-            inner, "未捕捉", self._toggle_kibo, variant="secondary",
+            inner, "未滿 5 次", self._toggle_kibo, variant="secondary",
             height=30, font_size=8.5, parent_bg=theme.CARD,
         )
         self.kibo_btn.pack(side="left", padx=(0, s(6)))
@@ -314,7 +314,7 @@ class MapPanel(tk.Frame):
         if self.window is None:
             return
         self.window.toggle_kibo_filter()
-        self.kibo_btn.set_text("未捕捉 ✓" if self.window.only_unfinished_kibo.get() else "未捕捉")
+        self.kibo_btn.set_text("未滿 5 次 ✓" if self.window.only_unfinished_kibo.get() else "未滿 5 次")
 
     def _normalize_name(self, text: str) -> str:
         text = (text or "").strip().casefold()
