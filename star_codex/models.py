@@ -76,7 +76,13 @@ class PetRecord:
         return f"NO.{self.number}"
 
     @property
+    def is_uncaught(self) -> bool:
+        return self.source == "wiki"
+
+    @property
     def status_key(self) -> str:
+        if self.is_uncaught:
+            return "uncaught"
         if self.remaining is None:
             return "unknown"
         if self.remaining <= 0:
@@ -85,7 +91,12 @@ class PetRecord:
 
     @property
     def status_text(self) -> str:
-        return {"unknown": "未讀取", "done": "已領完", "todo": "待完成"}[self.status_key]
+        return {
+            "uncaught": "未捕捉",
+            "unknown": "未讀取",
+            "done": "已領完",
+            "todo": "待完成",
+        }[self.status_key]
 
     @property
     def remaining_text(self) -> str:

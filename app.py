@@ -72,6 +72,7 @@ from star_codex.theme import s, f
 APP_TITLE = "星臨圖誌助手"
 FILTERS = [
     ("all", "全部"),
+    ("uncaught", "未捕捉"),
     ("todo", "待完成"),
     ("done", "已領完"),
     ("unknown", "未讀取"),
@@ -159,6 +160,7 @@ class PetCard:
             "todo": (theme.GOLD_SOFT, theme.GOLD_DARK),
             "done": (theme.GREEN_SOFT, theme.GREEN),
             "unknown": (theme.BG_SOFT, theme.MUTED),
+            "uncaught": (theme.BG_SOFT, theme.MUTED),
         }
         sf, sc = status_colors[pet.status_key]
         self.badge = tk.Label(
@@ -175,7 +177,9 @@ class PetCard:
         right = tk.Frame(body, bg=theme.CARD, width=s(86))
         right.grid(row=0, column=2, rowspan=2, sticky="nse", padx=(0, s(13)), pady=s(10))
         right.grid_propagate(False)
-        if pet.remaining is None:
+        if pet.is_uncaught:
+            caption, big, unit, color = "狀態", "—", "未捕捉", theme.MUTED
+        elif pet.remaining is None:
             caption = "狀態"
             big = "—"
             unit = "無星結" if "沒有星結橫幅" in (pet.note or "") else "未讀取"
@@ -328,10 +332,14 @@ class Inspector:
             "todo": (theme.GOLD_SOFT, theme.GOLD_DARK),
             "done": (theme.GREEN_SOFT, theme.GREEN),
             "unknown": (theme.BG_SOFT, theme.MUTED),
+            "uncaught": (theme.BG_SOFT, theme.MUTED),
         }
         bg, fg = status_colors[pet.status_key]
         self.status_label.configure(text=pet.status_text, bg=bg, fg=fg)
-        if pet.remaining is None:
+        self.remain_caption.configure(text="捕捉狀態" if pet.is_uncaught else "剩餘星結次數")
+        if pet.is_uncaught:
+            remain_bg, remain_fg, big, hint = theme.BG_SOFT, theme.MUTED, "—", "尚未捕捉"
+        elif pet.remaining is None:
             remain_bg, remain_fg, big, hint = theme.BG_SOFT, theme.MUTED, "—", "尚未讀取"
         elif pet.remaining <= 0:
             remain_bg, remain_fg, big, hint = theme.GREEN_SOFT, theme.GREEN, "0", "獎勵已領完"
@@ -380,7 +388,9 @@ class Inspector:
                 ).pack(side="right")
         else:
             tk.Label(self.map_host, text="本地 wiki 圖庫沒有此編號", bg=theme.CARD, fg=theme.MUTED_LIGHT, font=f(8.5), anchor="w").pack(fill="x")
-        if "沒有星結橫幅" in (pet.note or ""):
+        if pet.is_uncaught:
+            note = "尚未捕捉；掃描到這隻並解鎖後會更新狀態。"
+        elif "沒有星結橫幅" in (pet.note or ""):
             note = "此頁沒有星結橫幅（可能尚未開放或不適用）。"
         else:
             note = pet.raw_banner if ("星結" in pet.raw_banner or "次數" in pet.raw_banner) else ""
@@ -834,15 +844,40 @@ class StarCodexApp(tk.Tk):
         self.refresh_pet_list()
         self._refresh_inspector()
 
+    def _all_codex_pets(self) -> list[PetRecord]:
+        """All local-wiki pets, with unscanned ones as uncaught placeholders."""
+        records = dict(self.store.pets)
+        ordered = self.wiki.ordered_numbers()
+        pets: list[PetRecord] = []
+        for number in ordered:
+            record = records.pop(number, None)
+            if record is not None:
+                pets.append(record)
+                continue
+            wiki_pet = self.wiki.get(number)
+            pets.append(
+                PetRecord(
+                    number=number,
+                    name=wiki_pet.name if wiki_pet else "",
+                    source="wiki",
+                    note="尚未捕捉；掃描後更新",
+                )
+            )
+        pets.extend(records.values())
+        pets.sort(key=lambda p: number_sort_key(p.number))
+        return pets
+
     def _filtered_pets(self) -> list[PetRecord]:
-        pets = list(self.store.pets.values())
+        pets = self._all_codex_pets()
         query = self.search_var.get().strip().lower()
-        if self.filter_key == "todo":
-            pets = [p for p in pets if p.remaining is not None and p.remaining > 0]
+        if self.filter_key == "uncaught":
+            pets = [p for p in pets if p.is_uncaught]
+        elif self.filter_key == "todo":
+            pets = [p for p in pets if p.status_key == "todo"]
         elif self.filter_key == "done":
-            pets = [p for p in pets if p.remaining is not None and p.remaining <= 0]
+            pets = [p for p in pets if p.status_key == "done"]
         elif self.filter_key == "unknown":
-            pets = [p for p in pets if p.remaining is None]
+            pets = [p for p in pets if p.status_key == "unknown"]
         if query:
             pets = [
                 p for p in pets
@@ -861,14 +896,18 @@ class StarCodexApp(tk.Tk):
 
     def refresh_overview(self, *, rebuild_list: bool = True) -> None:
         stats = self.store.stats()
-        self.stat_total.set(str(stats["total"]), "已收錄星寵")
+        total_codex = len(self.wiki) or len(self._all_codex_pets())
+        uncaught = max(0, total_codex - stats["total"])
+        self.stat_total.set(str(stats["total"]), f"已捕捉／共 {total_codex}")
         self.stat_todo.set(str(stats["todo"]), "待完成星結")
         self.stat_done.set(str(stats["done"]), "星結已領完")
-        self.stat_remaining.set(str(stats["remaining_total"]), "剩餘星結次數")
+        self.stat_remaining.set(str(stats["remaining_total"]), "剩餘總次數")
         if self.store.updated_at:
-            self.subtitle_var.set(f"上次掃描：{pretty_time(self.store.updated_at)} · 掌握每隻星寵還差幾次星結。")
+            self.subtitle_var.set(
+                f"未捕捉 {uncaught} / {total_codex} 隻 · 上次掃描：{pretty_time(self.store.updated_at)}"
+            )
         else:
-            self.subtitle_var.set("掌握每隻星寵還差幾次星結。")
+            self.subtitle_var.set(f"未捕捉 {uncaught} / {total_codex} 隻 · 尚未掃描，全部預設未捕捉")
         if rebuild_list:
             self.refresh_pet_list()
         self._refresh_inspector()
@@ -979,13 +1018,11 @@ class StarCodexApp(tk.Tk):
             )
 
     def _refresh_inspector(self) -> None:
-        if self.selected_number:
-            pet = self.store.get(self.selected_number)
-        else:
-            pets = self.store.sorted_pets()
-            pet = pets[0] if pets else None
-            if pet:
-                self.selected_number = pet.number
+        pets = self._all_codex_pets()
+        pet = next((p for p in pets if p.number == self.selected_number), None)
+        if pet is None and pets:
+            pet = pets[0]
+            self.selected_number = pet.number
         if pet:
             self.inspector.show_pet(pet)
             for number, card in self._pet_cards.items():
@@ -1001,7 +1038,7 @@ class StarCodexApp(tk.Tk):
         self.selected_number = number
         for key, card in self._pet_cards.items():
             card.set_selected(key == number)
-        pet = self.store.get(number)
+        pet = next((p for p in self._all_codex_pets() if p.number == number), None)
         if pet:
             self.inspector.show_pet(pet)
 

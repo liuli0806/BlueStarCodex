@@ -67,6 +67,21 @@ class ParsingTests(unittest.TestCase):
         self.assertIn("六", tasks[1].text)
 
 
+class UncaughtTests(unittest.TestCase):
+    def test_wiki_placeholder_is_uncaught(self):
+        pet = PetRecord(number="215", name="測試星寵", source="wiki")
+        self.assertTrue(pet.is_uncaught)
+        self.assertEqual(pet.status_key, "uncaught")
+        self.assertEqual(pet.status_text, "未捕捉")
+        self.assertEqual(pet.remaining_text, "—")
+
+    def test_real_unknown_is_not_uncaught(self):
+        pet = PetRecord(number="1", name="小芽狐", remaining=None, source="auto")
+        self.assertFalse(pet.is_uncaught)
+        self.assertEqual(pet.status_key, "unknown")
+        self.assertEqual(pet.status_text, "未讀取")
+
+
 class VisionTests(unittest.TestCase):
     def test_screen_states(self):
         self.assertEqual(classify_screen(Image.open(ROOT / "samples" / "grid.png")).state, "grid")
