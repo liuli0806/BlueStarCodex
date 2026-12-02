@@ -255,6 +255,11 @@ class MapPanel(tk.Frame):
             height=30, font_size=8.5, parent_bg=theme.CARD,
         )
         self.kibo_btn.pack(side="left", padx=(0, s(6)))
+        self.tools_btn = PillButton(
+            inner, "☰ 路線／工具", self._open_tools_menu, variant="secondary",
+            height=30, font_size=8.5, parent_bg=theme.CARD,
+        )
+        self.tools_btn.pack(side="left", padx=(0, s(6)))
         self.route_btn = PillButton(
             second, f"路線：{self.window.route_label()}", self._open_route_menu,
             variant="secondary", height=30, font_size=8.5, parent_bg=theme.CARD,
@@ -380,9 +385,7 @@ class MapPanel(tk.Frame):
         except Exception as exc:  # noqa: BLE001
             messagebox.showerror("匯出路線圖失敗", str(exc), parent=self)
 
-    def _open_route_menu(self) -> None:
-        if self.window is None:
-            return
+    def _make_route_menu(self) -> tk.Menu:
         menu = tk.Menu(
             self, tearoff=0, bg=theme.CARD, fg=theme.INK,
             activebackground=theme.TEAL_SOFT, activeforeground=theme.INK,
@@ -393,17 +396,33 @@ class MapPanel(tk.Frame):
                 command=lambda value=key: self._choose_route(value),
             )
         menu.add_separator()
+        menu.add_command(label="畫線／結束畫線", command=self.window.toggle_draw_mode)
+        menu.add_command(label="懸浮小地圖", command=self.window.open_overlay_card)
+        menu.add_separator()
         menu.add_command(label="匯入路線圖到目前格…", command=self._import_route_image)
         menu.add_command(label="匯出目前格路線圖…", command=self._export_route_image)
         menu.add_command(label="清空目前路線格", command=self._clear_route_slot)
         menu.add_command(label="匯入繪製路線 JSON…", command=self._import_routes)
         menu.add_command(label="匯出繪製路線 JSON…", command=self._export_routes)
+        return menu
+
+    def _popup_menu(self, menu: tk.Menu, button: tk.Misc) -> None:
         try:
-            x = self.route_btn.winfo_rootx()
-            y = self.route_btn.winfo_rooty() + self.route_btn.winfo_height()
+            x = button.winfo_rootx()
+            y = button.winfo_rooty() + button.winfo_height()
             menu.tk_popup(x, y)
         finally:
             menu.grab_release()
+
+    def _open_route_menu(self) -> None:
+        if self.window is None:
+            return
+        self._popup_menu(self._make_route_menu(), self.route_btn)
+
+    def _open_tools_menu(self) -> None:
+        if self.window is None:
+            return
+        self._popup_menu(self._make_route_menu(), self.tools_btn)
 
     def _choose_route(self, key: str) -> None:
         if self.window is None:
