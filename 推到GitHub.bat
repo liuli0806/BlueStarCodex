@@ -12,7 +12,7 @@ if "%REPO_URL%"=="" goto end
 git remote add origin "%REPO_URL%"
 :push
 echo Pushing main. If a browser opens, sign in to GitHub and authorize.
-git push -u origin main
+git push -u origin main --tags
 echo.
 echo Exit code: %errorlevel%
 :end
