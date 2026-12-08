@@ -138,6 +138,7 @@ class MapWindow:
         self.hotkey = hotkey
         self.done_hotkey = done_hotkey if done_hotkey is not None else GlobalHotkey(binding_id=2)
         self.last_hotkey_mark = self.done_flash = self.done_feedback_timer = None
+        self.ui_suspended = False
         self.overlay = OverlayWindow(root, self.store.data["overlay"], self.overlay_changed)
         self.overlay.lines = lambda region: self.store.data["drawings"].get(region, ())
         self.overlay.coverage = self.visible_coverage
@@ -2287,6 +2288,11 @@ class MapWindow:
             self.assets_later.pack(side="left")
 
     def poll(self):
+        if getattr(self, "ui_suspended", False):
+            # The map tab is hidden and the overlay is not in use. Keep the
+            # worker paused and stop draining frames at 25 Hz.
+            self.poll_timer = self.root.after(500, self.poll)
+            return
         try:
             for event, payload in self.worker.drain():
                 if event == "roi":
@@ -2412,7 +2418,8 @@ class MapWindow:
             if getattr(self, "draw_deferred", False) and self.root.state() != "iconic":
                 self.request_draw()
         finally:
-            self.poll_timer = self.root.after(40, self.poll)
+            delay = 500 if getattr(self, "ui_suspended", False) else 40
+            self.poll_timer = self.root.after(delay, self.poll)
 
     def request_draw(self):
         if getattr(self, "draw_deferred", False) and self.root.state() == "iconic":

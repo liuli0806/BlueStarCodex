@@ -55,6 +55,9 @@ class MapPanel(tk.Frame):
         self._focus_pending: tuple[str, dict[str, Any]] | None = None
         self._name_numbers: dict[str, str] | None = None
         self._portrait_cache: dict[str, str | None] = {}
+        self._page_active = False
+        self._window_active = True
+        self._localize_ticks = 0
 
         self.header = tk.Frame(self, bg=theme.BG)
         self.header.pack(fill="x", padx=s(24), pady=(s(14), s(8)))
@@ -194,7 +197,9 @@ class MapPanel(tk.Frame):
             self.window.layout_sidebar()
             self._build_toolbar()
             self._localize(self.host)
+            self._localize_ticks = 0
             self._localize_job = self.after(300, self._localize_loop)
+            self._apply_activity()
             self.after(300, self._fit_map)
             self.after(800, self._fit_after_load)
             self.loading.place_forget()
@@ -492,10 +497,15 @@ class MapPanel(tk.Frame):
 
     def _localize_loop(self) -> None:
         self._localize_job = None
-        if self.window is None:
+        if self.window is None or not self._page_active or not self._window_active:
+            return
+        # The upstream UI only creates a bounded number of new labels after
+        # load. Do not recursively walk the whole widget tree forever.
+        self._localize_ticks += 1
+        if self._localize_ticks > 8:
             return
         self._localize(self.host)
-        self._localize_job = self.after(800, self._localize_loop)
+        self._localize_job = self.after(1500, self._localize_loop)
 
     def _localize(self, widget: tk.Misc) -> None:
         """Convert the upstream Simplified UI labels to Traditional."""
@@ -586,15 +596,53 @@ class MapPanel(tk.Frame):
         except Exception:
             pass
 
+    def set_page_active(self, active: bool) -> None:
+        self._page_active = bool(active)
+        self._apply_activity()
+
+    def set_window_active(self, active: bool) -> None:
+        self._window_active = bool(active)
+        self._apply_activity()
+
+    def _overlay_in_use(self) -> bool:
+        overlay = getattr(self.window, "overlay", None)
+        if overlay is None:
+            return False
+        try:
+            return bool(overlay.settings.get("enabled") or overlay.preview)
+        except (AttributeError, tk.TclError):
+            return False
+
+    def _apply_activity(self) -> None:
+        if not self._started or self.window is None or self.worker is None:
+            return
+        active = self._page_active and self._window_active
+        keep_capture = active or self._overlay_in_use()
+        if keep_capture:
+            if not self.is_scanning():
+                self.worker.pause.clear()
+            self.window.ui_suspended = False
+            if active and self._localize_job is None:
+                self._localize_ticks = 0
+                self._localize_job = self.after(300, self._localize_loop)
+            self.window.request_draw()
+        else:
+            self.worker.pause.set()
+            self.window.ui_suspended = True
+            if self._localize_job is not None:
+                try:
+                    self.after_cancel(self._localize_job)
+                except tk.TclError:
+                    pass
+                self._localize_job = None
+
     def pause(self) -> None:
         if self.worker is not None:
             self.worker.pause.set()
             self.status_var.set("星結掃描中，小地圖暫停")
 
     def resume(self) -> None:
-        if self.worker is not None:
-            self.worker.pause.clear()
-            self.status_var.set("小地圖已恢復")
+        self._apply_activity()
 
     def close(self) -> None:
         # Do not call MapWindow.close() here: it destroys its host Frame, and

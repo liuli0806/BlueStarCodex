@@ -506,6 +506,8 @@ class StarCodexApp(tk.Tk):
         self.protocol("WM_DELETE_WINDOW", self._on_close)
         self.bind("<F8>", lambda _e: self.request_stop())
         self.bind("<Configure>", self._on_window_configure, add="+")
+        self.bind("<Map>", self._on_window_visibility, add="+")
+        self.bind("<Unmap>", self._on_window_visibility, add="+")
 
     # ------------------------------------------------------------------
     # window / shell
@@ -633,7 +635,21 @@ class StarCodexApp(tk.Tk):
             self.refresh_overview(rebuild_list=self._overview_dirty)
         elif key == "map":
             self.map_panel.start()
+            self.map_panel.set_page_active(True)
+        else:
+            self.map_panel.set_page_active(False)
         self._update_status_bar()
+
+    def _on_window_visibility(self, event: tk.Event) -> None:
+        if event.widget is not self:
+            return
+        def apply() -> None:
+            try:
+                active = self.state() != "iconic"
+            except tk.TclError:
+                active = True
+            self.map_panel.set_window_active(active)
+        self.after(50, apply)
 
     def show_scan_page(self) -> None:
         self.show_page("scan")
