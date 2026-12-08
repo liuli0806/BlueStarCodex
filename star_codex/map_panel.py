@@ -17,6 +17,9 @@ from pathlib import Path
 from tkinter import messagebox, ttk
 from typing import Any, Callable
 
+import cv2
+from PIL import Image, ImageTk
+
 from . import theme
 from .config import DATA_DIR
 from .widgets import PillButton, f, s
@@ -287,6 +290,7 @@ class MapPanel(tk.Frame):
         more.add_command(label="懸浮小地圖", command=self.window.open_overlay_card)
         more.add_command(label="特殊奇波提醒", command=self.window.toggle_special_kibo)
         more.add_command(label="重新校正小地圖", command=self.window.reset_calibration)
+        more.add_command(label="手動框選小地圖", command=self.open_manual_calibration)
         more.add_command(label="保存診斷", command=self.save_diagnostics)
         more.add_command(label="畫線", command=self.window.toggle_draw_mode)
         more.add_separator()
@@ -670,6 +674,114 @@ class MapPanel(tk.Frame):
                 except tk.TclError:
                     pass
                 self._localize_job = None
+
+    def open_manual_calibration(self) -> None:
+        if self.window is None or self.worker is None:
+            messagebox.showinfo("手動框選小地圖", "地圖尚未載入。", parent=self.app_root)
+            return
+        if self.is_scanning():
+            messagebox.showinfo("手動框選小地圖", "掃描期間不能改校正。", parent=self.app_root)
+            return
+        capture = getattr(self.worker, "capture", None)
+        if capture is None:
+            messagebox.showinfo("手動框選小地圖", "地圖尚未開始擷取，請稍後再試。", parent=self.app_root)
+            return
+        try:
+            from bsm.capture import find_game, window_client
+        except Exception as exc:
+            messagebox.showerror("手動框選小地圖", str(exc), parent=self.app_root)
+            return
+        hwnd = capture.hwnd or find_game()
+        client = window_client(hwnd) if hwnd else None
+        if not client:
+            messagebox.showwarning("手動框選小地圖", "找不到遊戲視窗，請先讓遊戲保持視窗化／無邊框並在前景。", parent=self.app_root)
+            return
+        self.worker.pause.set()
+        left, top, width, height = client
+        try:
+            shot = capture._grab({"left": left, "top": top, "width": width, "height": height})
+        except Exception as exc:
+            self.worker.pause.clear()
+            messagebox.showerror("手動框選小地圖", f"無法擷取遊戲畫面：{exc}", parent=self.app_root)
+            return
+        image = Image.fromarray(cv2.cvtColor(shot, cv2.COLOR_BGR2RGB))
+        scale = min(1.0, 1100 / image.width, 700 / image.height)
+        view = image.resize((round(image.width * scale), round(image.height * scale)), Image.Resampling.LANCZOS)
+        dialog = tk.Toplevel(self.app_root)
+        dialog.title("手動框選小地圖")
+        dialog.configure(bg=theme.BG)
+        dialog.transient(self.app_root)
+        tk.Label(
+            dialog, text="請框住遊戲左上角的小地圖圓形範圍（框線盡量貼齊外圈），放開後套用。",
+            bg=theme.BG, fg=theme.MUTED, font=f(9),
+        ).pack(anchor="w", padx=s(16), pady=(s(12), s(6)))
+        canvas = tk.Canvas(dialog, width=view.width, height=view.height, bg="#11151D", highlightthickness=0)
+        canvas.pack(padx=s(16), pady=(0, s(8)))
+        photo = ImageTk.PhotoImage(view)
+        canvas.create_image(0, 0, anchor="nw", image=photo)
+        canvas.image = photo
+        selection = {"start": None, "rect": None}
+        rect_id = {"id": None}
+
+        def on_press(event):
+            selection["start"] = event.x, event.y
+            if rect_id["id"] is not None:
+                canvas.delete(rect_id["id"])
+            rect_id["id"] = canvas.create_rectangle(event.x, event.y, event.x, event.y, outline="#38D6C4", width=2)
+
+        def on_drag(event):
+            if not selection["start"]:
+                return
+            canvas.coords(rect_id["id"], *selection["start"], event.x, event.y)
+
+        def on_release(event):
+            if not selection["start"]:
+                return
+            x1, y1 = selection["start"]
+            x2, y2 = event.x, event.y
+            x1, x2 = sorted((max(0, x1), min(view.width, x2)))
+            y1, y2 = sorted((max(0, y1), min(view.height, y2)))
+            if x2 - x1 < 20 or y2 - y1 < 20:
+                return
+            selection["rect"] = (x1, y1, x2, y2)
+
+        def apply():
+            rect = selection["rect"]
+            if rect is None:
+                messagebox.showinfo("手動框選小地圖", "請先在畫面上拖曳框選小地圖。", parent=dialog)
+                return
+            x1, y1, x2, y2 = rect
+            cx = (x1 + x2) / 2 / scale
+            cy = (y1 + y2) / 2 / scale
+            diameter = max(x2 - x1, y2 - y1) / scale
+            radius = diameter / 2
+            if radius < 20 or radius > min(width, height) / 2:
+                messagebox.showwarning("手動框選小地圖", "框選範圍不合理，請重新框選。", parent=dialog)
+                return
+            capture.circle = (cx, cy, radius)
+            capture.check_cache = False
+            capture.next_calibration = 1e18
+            capture.last_good = __import__("time").perf_counter()
+            try:
+                capture._save_calibration(f"{width}x{height}")
+            except Exception:
+                pass
+            dialog.destroy()
+            self.worker.pause.clear()
+            self.status_var.set("手動校正已套用")
+            self.window.request_draw()
+
+        def cancel():
+            dialog.destroy()
+            self.worker.pause.clear()
+
+        for event, handler in (("<ButtonPress-1>", on_press), ("<B1-Motion>", on_drag), ("<ButtonRelease-1>", on_release)):
+            canvas.bind(event, handler)
+        buttons = tk.Frame(dialog, bg=theme.BG)
+        buttons.pack(fill="x", padx=s(16), pady=(0, s(12)))
+        PillButton(buttons, "取消", cancel, variant="secondary", height=32, font_size=9, parent_bg=theme.BG).pack(side="right")
+        PillButton(buttons, "套用框選", apply, variant="primary", height=32, font_size=9, parent_bg=theme.BG).pack(side="right", padx=(0, s(8)))
+        dialog.protocol("WM_DELETE_WINDOW", cancel)
 
     def save_diagnostics(self) -> None:
         if self.window is None:

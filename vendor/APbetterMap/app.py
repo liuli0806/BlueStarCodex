@@ -186,6 +186,7 @@ class LiveWorker:
                 return
             matcher = Matcher(maps)
             capture = Capture()
+            self.capture = capture
             try:
                 with ThreadPoolExecutor(max_workers=1) as executor:
                     self.track(capture, matcher, executor)
