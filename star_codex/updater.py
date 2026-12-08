@@ -7,6 +7,7 @@ Downloads are resumable so an interrupted 190MB update does not start over.
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import os
@@ -168,6 +169,7 @@ def launch_installer(zip_path: Path, app_dir: Path, exe_path: Path, pid: int) ->
     q = lambda value: str(value).replace("'", "''")
     content = f"""$ErrorActionPreference = 'Stop'
 $log = Join-Path '{q(UPDATE_DIR)}' 'update.log'
+Set-Content -LiteralPath $log -Value ("Started " + (Get-Date).ToString('s')) -Encoding UTF8
 try {{
     Wait-Process -Id {int(pid)} -Timeout 90 -ErrorAction SilentlyContinue
     $stage = Join-Path $env:TEMP 'BlueStarCodex_update_stage'
@@ -186,10 +188,15 @@ try {{
     Start-Process -FilePath '{q(exe_path)}' -WorkingDirectory '{q(app_dir)}'
 }}
 """
-    script.write_text(content, encoding="utf-8")
+    # Keep a debuggable copy, but execute via -EncodedCommand. Windows
+    # PowerShell 5.1 reads a BOM-less UTF-8 script as ANSI, which previously
+    # corrupted every Chinese path in the installer.
+    script.write_text(content, encoding="utf-8-sig")
+    encoded = base64.b64encode(content.encode("utf-16-le")).decode("ascii")
     flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
     subprocess.Popen(
-        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script)],
+        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass",
+         "-WindowStyle", "Hidden", "-EncodedCommand", encoded],
         cwd=str(UPDATE_DIR),
         creationflags=flags,
         close_fds=True,
