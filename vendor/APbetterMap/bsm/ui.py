@@ -110,6 +110,7 @@ class MapWindow:
         self.star_progress = StarProgress()
         self.special_kibo_enabled = bool(self.store.data.get("special_kibo", True))
         self.worker.special_kibo_enabled = self.special_kibo_enabled
+        self.mounted = False
         self.only_unfinished_kibo = tk.BooleanVar(
             value=bool(self.store.data.get("only_unfinished_kibo", False))
         )
@@ -2358,6 +2359,10 @@ class MapWindow:
                     self.status.set("星結掃描中，小地圖暫停" if payload else "已恢復小地圖定位")
                     self.chip.update_state("掃描中" if payload else "已恢復", "wait" if payload else "ok")
                     self.request_draw()
+                elif event == "mount_state":
+                    if payload[0] == self.generation:
+                        self.mounted = bool(payload[1])
+                        self.request_draw()
                 elif event == "special_kibo":
                     self.status.set("附近有特殊奇波！")
                     try:

@@ -209,6 +209,17 @@ class Capture:
     def _grab(self, roi):
         return np.asarray(self.screen.grab(roi))[:, :, :3].copy()
 
+    def grab_client(self):
+        """Capture the full game client for occasional mount-state checks."""
+        client = window_client(self.hwnd)
+        if client is None:
+            return None, None
+        left, top, width, height = client
+        try:
+            return self._grab({"left": left, "top": top, "width": width, "height": height}), (width, height)
+        except Exception:
+            return None, None
+
     def _calibrate(self, left, top, width, height, size):
         sw, sh = search_size(width, height)
         if min(sw, sh) < 20:

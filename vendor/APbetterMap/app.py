@@ -16,7 +16,7 @@ from bsm.capture import Capture, configure_process
 from bsm.config import load, setup_logging
 from bsm.heading import estimate_heading
 from bsm.poi import FILES, POIIndex
-from bsm import special_kibo
+from bsm import mount, special_kibo
 from bsm.locator import Matcher, SCALES, Tracker
 from bsm.mapdata import ROOT, MapData, build_maps, read_image
 
@@ -208,6 +208,9 @@ class LiveWorker:
         kibo_template = None
         kibo_scaled = {}
         next_kibo = 0.0
+        mount_monitor = mount.MountMonitor()
+        next_mount = 0.0
+        last_mounted = None
         while not self.stop.is_set():
             if self.pause.is_set():
                 if not paused:
@@ -283,6 +286,18 @@ class LiveWorker:
                 except Exception:
                     logging.exception("特殊奇波提醒失败")
                     self.special_kibo_enabled = False
+            if tracker.visible and start >= next_mount:
+                next_mount = start + 4.0
+                try:
+                    full, client_size = capture.grab_client()
+                    detected = mount.detect_mount_state(full, client_size)
+                    if detected is not None:
+                        current_mount = mount_monitor.update(detected).mounted
+                        if current_mount != last_mounted:
+                            last_mounted = current_mount
+                            self.events.put(("mount_state", (generation, current_mount)))
+                except Exception:
+                    logging.exception("坐骑状态识别失败")
             if tracker.visible != was_visible or (pending and fix):
                 epoch += 1
             if pending and pending[0].done():

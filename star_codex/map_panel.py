@@ -529,7 +529,8 @@ class MapPanel(tk.Frame):
             return
         region = getattr(self.window, "region", None)
         names = getattr(self, "region_names", {})
-        self.region_var.set(f"區域 · {names.get(region, region or '自動')}")
+        mounted = " · 騎乘中" if getattr(self.window, "mounted", False) else ""
+        self.region_var.set(f"區域 · {names.get(region, region or '自動')}{mounted}")
         self._region_job = self.after(1000, self._poll_region_badge)
 
     def _localize_loop(self) -> None:
