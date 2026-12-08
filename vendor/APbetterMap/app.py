@@ -16,6 +16,7 @@ from bsm.capture import Capture, configure_process
 from bsm.config import load, setup_logging
 from bsm.heading import estimate_heading
 from bsm.poi import FILES, POIIndex
+from bsm import special_kibo
 from bsm.locator import Matcher, SCALES, Tracker
 from bsm.mapdata import ROOT, MapData, build_maps, read_image
 
@@ -37,6 +38,7 @@ class LiveWorker:
         self.region = region
         self.map_error = None
         self.period = 1 / min(15, max(1, hz))
+        self.special_kibo_enabled = True
 
     def drain(self):
         while True:
@@ -199,6 +201,10 @@ class LiveWorker:
         previous_state = None
         previous_window = (None, None, None)
         paused = False
+        kibo_monitor = special_kibo.SpecialKiboMonitor()
+        kibo_template = None
+        kibo_scaled = {}
+        next_kibo = 0.0
         while not self.stop.is_set():
             if self.pause.is_set():
                 if not paused:
@@ -252,6 +258,21 @@ class LiveWorker:
                 self.events.put(("roi", snapshot))
             was_visible = tracker.visible
             fix, state, _ = tracker.step(frame, start)
+            if not tracker.visible:
+                kibo_monitor.interrupt()
+            elif self.special_kibo_enabled and frame is not None and start >= next_kibo:
+                next_kibo = start + special_kibo.DETECT_INTERVAL
+                try:
+                    if kibo_template is None:
+                        kibo_template = special_kibo.load_template()
+                    hit, score = special_kibo.detect_score(
+                        frame, kibo_template, scaled_templates=kibo_scaled,
+                    )
+                    if kibo_monitor.update(hit, start):
+                        self.events.put(("special_kibo", start))
+                except Exception:
+                    logging.exception("特殊奇波提醒失败")
+                    self.special_kibo_enabled = False
             if tracker.visible != was_visible or (pending and fix):
                 epoch += 1
             if pending and pending[0].done():

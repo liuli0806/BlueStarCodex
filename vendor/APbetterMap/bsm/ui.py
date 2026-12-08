@@ -108,6 +108,8 @@ class MapWindow:
         self.root, self.settings, self.worker = root, settings, worker
         self.store = UserStore()
         self.star_progress = StarProgress()
+        self.special_kibo_enabled = bool(self.store.data.get("special_kibo", True))
+        self.worker.special_kibo_enabled = self.special_kibo_enabled
         self.only_unfinished_kibo = tk.BooleanVar(
             value=bool(self.store.data.get("only_unfinished_kibo", False))
         )
@@ -719,6 +721,13 @@ class MapWindow:
     def update_kibo_filter_label(self):
         if getattr(self, "kibo_filter", None) is not None:
             self.kibo_filter.update_label("只顯示未滿 5 次奇波", self.only_unfinished_kibo.get())
+
+    def toggle_special_kibo(self):
+        self.special_kibo_enabled = not self.special_kibo_enabled
+        self.worker.special_kibo_enabled = self.special_kibo_enabled
+        self.store.data["special_kibo"] = self.special_kibo_enabled
+        self.schedule_save()
+        self.status.set("特殊奇波提醒已開啟" if self.special_kibo_enabled else "特殊奇波提醒已關閉")
 
     def click_filter(self, index):
         categories = self.filter_actions[index]
@@ -2344,6 +2353,14 @@ class MapWindow:
                     self.status.set("星結掃描中，小地圖暫停" if payload else "已恢復小地圖定位")
                     self.chip.update_state("掃描中" if payload else "已恢復", "wait" if payload else "ok")
                     self.request_draw()
+                elif event == "special_kibo":
+                    self.status.set("附近有特殊奇波！")
+                    try:
+                        self.root.bell()
+                    except tk.TclError:
+                        pass
+                    if getattr(self.overlay, "shown", False):
+                        self.overlay.show_toast("附近有特殊奇波！", perf_counter() + 3)
                 elif event == "loading":
                     self.show_loading(payload)
                 elif event == "frame":

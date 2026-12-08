@@ -273,6 +273,7 @@ class MapPanel(tk.Frame):
             relief="flat", bd=1,
         )
         more.add_command(label="懸浮小地圖", command=self.window.open_overlay_card)
+        more.add_command(label="特殊奇波提醒", command=self.window.toggle_special_kibo)
         more.add_command(label="畫線", command=self.window.toggle_draw_mode)
         more.add_separator()
         more.add_command(label="存檔 / 匯出", command=lambda: self.window.toggle_quick_card("save"))
