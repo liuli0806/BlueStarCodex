@@ -61,6 +61,7 @@ class MapPanel(tk.Frame):
         self._page_active = False
         self._window_active = True
         self._localize_ticks = 0
+        self._region_job = None
 
         self.header = tk.Frame(
             self, bg=theme.CARD, highlightbackground=theme.LINE,
@@ -86,6 +87,12 @@ class MapPanel(tk.Frame):
             font=f(8.5, "bold"), padx=s(10), pady=s(4),
         )
         self.header_status.pack(side="left", padx=(s(18), 0), pady=s(16))
+        self.region_var = tk.StringVar(value="")
+        self.header_region = tk.Label(
+            self.header, textvariable=self.region_var, bg=theme.CARD, fg=theme.MUTED,
+            font=f(8.3), padx=s(8), pady=s(4),
+        )
+        self.header_region.pack(side="left", padx=(s(6), 0), pady=s(16))
         tk.Label(
             self.header, text="◈  APbetterMap  ·  非官方  ·  個人非商業使用", bg=theme.CARD,
             fg=theme.MUTED_LIGHT, font=f(7.8),
@@ -164,6 +171,7 @@ class MapPanel(tk.Frame):
                 )
             finally:
                 map_ui.set_palette = original_palette
+            self.region_names = map_ui.REGIONS
             self.window.store.data["theme"] = "starlight"
             self.window.portrait_provider = self._portrait_for_point
             self.window.caught_provider = self._is_point_caught
@@ -209,6 +217,7 @@ class MapPanel(tk.Frame):
             self._localize_ticks = 0
             self._localize_job = self.after(300, self._localize_loop)
             self._apply_activity()
+            self._region_job = self.after(300, self._poll_region_badge)
             self.after(300, self._fit_map)
             self.after(800, self._fit_after_load)
             self.loading.place_forget()
@@ -510,6 +519,15 @@ class MapPanel(tk.Frame):
         if tries < 60:
             self.after(500, lambda: self._fit_after_load(tries + 1))
 
+    def _poll_region_badge(self) -> None:
+        self._region_job = None
+        if self.window is None or not self._page_active:
+            return
+        region = getattr(self.window, "region", None)
+        names = getattr(self, "region_names", {})
+        self.region_var.set(f"區域 · {names.get(region, region or '自動')}")
+        self._region_job = self.after(1000, self._poll_region_badge)
+
     def _localize_loop(self) -> None:
         self._localize_job = None
         if self.window is None or not self._page_active or not self._window_active:
@@ -640,6 +658,8 @@ class MapPanel(tk.Frame):
             if active and self._localize_job is None:
                 self._localize_ticks = 0
                 self._localize_job = self.after(300, self._localize_loop)
+            if active and self._region_job is None:
+                self._region_job = self.after(300, self._poll_region_badge)
             self.window.request_draw()
         else:
             self.worker.pause.set()
@@ -726,5 +746,11 @@ class MapPanel(tk.Frame):
                 self.done_hotkey.stop()
         except Exception:
             pass
+        if self._region_job is not None:
+            try:
+                self.after_cancel(self._region_job)
+            except tk.TclError:
+                pass
+            self._region_job = None
         self.window = None
         self.worker = None
