@@ -89,7 +89,7 @@ $null = [Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType = WindowsR
 
 ## 下載與安裝
 
-1. 到 [Releases](https://github.com/liuli0806/BlueStarCodex/releases/latest) 下載 `藍原科技震撼人心-v1.6.0-win64.zip`
+1. 到 [Releases](https://github.com/liuli0806/BlueStarCodex/releases/latest) 下載 `LanYuanTech-v1.6.0-win64.zip`
 2. 解壓縮到可寫入的資料夾
 3. 執行 `藍原科技震撼人心.exe`
 
