@@ -28,7 +28,7 @@ except Exception:
     pass
 
 
-from star_codex import __version__, bridge, theme, updater
+from star_codex import __version__, bridge, data_update, theme, updater
 from star_codex.automation import (
     AutomationError,
     GameSource,
@@ -484,6 +484,9 @@ class StarCodexApp(tk.Tk):
         self._update_busy = False
         self._update_cancel = None
         self._update_thread: threading.Thread | None = None
+        self._data_update_busy = False
+        self._data_update_thread: threading.Thread | None = None
+        self.data_update_status_var = tk.StringVar(value="")
         self.update_status_var = tk.StringVar(value="")
         self.overview_page = 0
         self.overview_page_size = 30
@@ -1162,6 +1165,108 @@ class StarCodexApp(tk.Tk):
             webbrowser.open(url)
         except Exception as exc:  # noqa: BLE001 - browser problems must not crash the app
             self.toast(f"無法開啟連結：{exc}")
+
+    # ------------------------------------------------------------------
+    # wiki / map data updater
+    # ------------------------------------------------------------------
+    def check_data_updates(self) -> None:
+        if self.scanning:
+            self.toast("掃描中，請先停止再更新圖資")
+            return
+        if self._data_update_busy:
+            self.toast("圖資檢查或下載正在進行")
+            return
+        self._data_update_busy = True
+        self.data_update_status_var.set("檢查圖資中…")
+        self._data_update_thread = threading.Thread(
+            target=self._data_check_worker, daemon=True, name="starcodex-data-check",
+        )
+        self._data_update_thread.start()
+
+    def _data_check_worker(self) -> None:
+        try:
+            remote = data_update.fetch_manifest()
+            self.after(0, lambda: self._on_data_checked(remote, None))
+        except Exception as exc:  # noqa: BLE001
+            self.after(0, lambda: self._on_data_checked(None, str(exc)))
+
+    def _on_data_checked(self, remote, error: str | None) -> None:
+        if error or remote is None:
+            self._data_update_busy = False
+            self.data_update_status_var.set("圖資檢查失敗")
+            messagebox.showinfo(
+                "更新圖資",
+                f"無法取得圖資清單。\n\n{error or '未知錯誤'}\n\n目前仍使用內建資料。",
+                parent=self,
+            )
+            return
+        current = data_update.current_manifest()
+        if not data_update.is_newer(remote, current):
+            self._data_update_busy = False
+            self.data_update_status_var.set(f"圖資已是最新：{remote.version}")
+            messagebox.showinfo(
+                "更新圖資",
+                f"目前圖資已是最新。\n\n版本：{remote.version}\n"
+                f"Wiki：{remote.wiki_version}\n地圖：{remote.map_version}",
+                parent=self,
+            )
+            return
+        if not remote.bundle_url:
+            self._data_update_busy = False
+            self.data_update_status_var.set(f"發現新版本 {remote.version}，尚未提供下載包")
+            messagebox.showinfo(
+                "更新圖資",
+                f"發現新圖資 {remote.version}，但發布者尚未提供下載包。\n"
+                "目前仍使用內建資料。",
+                parent=self,
+            )
+            return
+        if not messagebox.askyesno(
+            "更新圖資",
+            f"發現新圖資：{remote.version}\n"
+            f"Wiki：{remote.wiki_version}\n地圖：{remote.map_version}\n\n"
+            "只會更新 assets 與 maps；data/ 的捕捉紀錄不會被刪除。\n要下載並套用嗎？",
+            parent=self,
+        ):
+            self._data_update_busy = False
+            self.data_update_status_var.set("已取消圖資更新")
+            return
+        self.data_update_status_var.set("下載圖資中…")
+        self._data_update_thread = threading.Thread(
+            target=self._data_download_worker, args=(remote,),
+            daemon=True, name="starcodex-data-download",
+        )
+        self._data_update_thread.start()
+
+    def _data_download_worker(self, remote) -> None:
+        try:
+            def progress(done: int, total: int) -> None:
+                percent = int(done * 100 / total) if total else 0
+                self.after(0, lambda: self.data_update_status_var.set(
+                    f"下載圖資 {percent}% · {done / 1048576:.1f} MB"
+                ))
+
+            bundle = data_update.download_bundle(remote, progress=progress)
+            data_update.apply_bundle(bundle, remote)
+            self.after(0, lambda: self._on_data_updated(remote, None))
+        except Exception as exc:  # noqa: BLE001
+            self.after(0, lambda: self._on_data_updated(None, str(exc)))
+
+    def _on_data_updated(self, remote, error: str | None) -> None:
+        self._data_update_busy = False
+        if error or remote is None:
+            self.data_update_status_var.set("圖資更新失敗")
+            messagebox.showerror("更新圖資", f"圖資更新失敗。\n\n{error or '未知錯誤'}", parent=self)
+            return
+        self.wiki.reload()
+        self._overview_dirty = True
+        self.data_update_status_var.set(f"圖資已更新：{remote.version}")
+        messagebox.showinfo(
+            "更新圖資",
+            "圖資已更新。\n\nWiki 已重新載入；新地圖／新區域請重新開啟程式。\n"
+            "捕捉紀錄與 data/ 均未變動。",
+            parent=self,
+        )
 
     # ------------------------------------------------------------------
     # update download
@@ -1965,7 +2070,15 @@ class StarCodexApp(tk.Tk):
             row, "開啟 wiki 圖鑑", lambda: self.open_url("https://promilia.wiki/pet"),
             variant="secondary", height=32, font_size=8.8, parent_bg=theme.CARD,
         ).pack(side="left")
+        PillButton(
+            row, "更新圖資", self.check_data_updates,
+            variant="primary", height=32, font_size=8.8, parent_bg=theme.CARD,
+        ).pack(side="left", padx=(s(6), 0))
         tk.Label(row, text="圖片、名稱與地圖來源：promilia.wiki", bg=theme.CARD, fg=theme.MUTED_LIGHT, font=f(7.8)).pack(side="left", padx=s(10))
+        tk.Label(
+            wb2, textvariable=self.data_update_status_var, bg=theme.CARD,
+            fg=theme.TEAL_DARK, font=f(8), anchor="w",
+        ).pack(fill="x", padx=s(16), pady=(0, s(8)))
 
         data_card = RoundedCard(inner, fill=theme.CARD, border=theme.LINE, radius=18, shadow=True)
         data_card.grid(row=3, column=0, sticky="ew", pady=(0, s(12)))

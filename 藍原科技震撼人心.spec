@@ -15,6 +15,7 @@ hiddenimports += collect_submodules("bsm")
 datas = [
     ("assets", "assets"),
     ("ocr_json.ps1", "."),
+    ("data-manifest.json", "."),
     # Package the CURRENT APbetterMap runtime. The old _build/vendor_src
     # copy was stale and caused source-vs-packaged behavior differences.
     ("vendor/APbetterMap/bsm", "vendor/APbetterMap/bsm"),

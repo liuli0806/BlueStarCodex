@@ -18,6 +18,30 @@ ROOT = (Path(sys.executable).resolve().parent if getattr(sys, "frozen", False)
 # 只读资源目录（图标等）：打包后在 PyInstaller 的解包目录里。
 RESOURCES = Path(getattr(sys, "_MEIPASS", ROOT))
 REGIONS = {"xysg": "新芽山谷", "fls": "弗利斯城邦", "xll": "夏露露村"}
+
+
+def _load_region_metadata() -> None:
+    """Allow future map packs to declare new regions without code changes."""
+    paths = [ROOT / "maps" / "regions.json"]
+    try:
+        paths.append(Path(__file__).resolve().parents[3] / "maps" / "regions.json")
+    except IndexError:
+        pass
+    for path in dict.fromkeys(paths):
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        regions = raw.get("regions") if isinstance(raw, dict) else None
+        if not isinstance(regions, dict):
+            continue
+        for key, value in regions.items():
+            name = value.get("name") if isinstance(value, dict) else value
+            if key and isinstance(name, str) and name.strip() and key not in REGIONS:
+                REGIONS[str(key)] = name.strip()
+
+
+_load_region_metadata()
 SIZE = 8192
 # 这些区域的底图来自 B站 Wiki 瓦片（z7，8192² 画布）。
 TILE_REGIONS = ("xysg", "fls")

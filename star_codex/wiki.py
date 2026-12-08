@@ -98,6 +98,10 @@ class WikiLibrary:
         self.pets: dict[str, WikiPet] = {}
         self._load()
 
+    def reload(self) -> None:
+        self.pets.clear()
+        self._load()
+
     def _load(self) -> None:
         try:
             raw = json.loads(self.path.read_text(encoding="utf-8"))

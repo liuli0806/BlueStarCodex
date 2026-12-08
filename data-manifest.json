@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "version": "2026.12.09",
+  "wiki_version": "国服公测 3217420",
+  "map_version": "APbetterMap assets v1.8.1",
+  "bundle_url": "",
+  "sha256": "",
+  "regions": {
+    "xysg": "新芽山谷",
+    "fls": "弗利斯城邦",
+    "xll": "夏露露村"
+  }
+}

@@ -13,6 +13,31 @@ import zlib
 from .mapdata import NATIVE, ROOT, SIZE
 
 FILES = {"xysg": "tc-100000.js", "fls": "tc-101000.js", "xll": "tc-200000.js"}
+
+
+def _load_poi_files() -> None:
+    paths = [ROOT / "maps" / "regions.json"]
+    try:
+        paths.append(Path(__file__).resolve().parents[3] / "maps" / "regions.json")
+    except IndexError:
+        pass
+    for path in dict.fromkeys(paths):
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        regions = raw.get("regions") if isinstance(raw, dict) else None
+        if not isinstance(regions, dict):
+            continue
+        for key, value in regions.items():
+            if not isinstance(value, dict):
+                continue
+            poi = value.get("poi")
+            if isinstance(poi, str) and poi.strip():
+                FILES[str(key)] = poi.strip()
+
+
+_load_poi_files()
 ICONS = ROOT / "maps" / "poi" / "icons"
 # 图标、颜色、默认可见、分类标签
 GROUPS = (
