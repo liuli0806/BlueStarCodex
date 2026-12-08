@@ -40,6 +40,7 @@ class LiveWorker:
         self.period = 1 / min(15, max(1, hz))
         self.special_kibo_enabled = True
         self.reset_calibration = Event()
+        self.diag_snapshot = {}
 
     def drain(self):
         while True:
@@ -309,6 +310,20 @@ class LiveWorker:
                 logging.info("%s", state)
                 previous_state = state
             display_state = "正在校准小地图" if calibrating and capture_state != "抓屏失败" else state
+            self.diag_snapshot = {
+                "capture_state": capture_state,
+                "client": capture.window_snapshot,
+                "circle": tuple(capture.circle) if capture.circle else None,
+                "visible": tracker.visible,
+                "tracker_state": display_state,
+                "located": located,
+                "fix": ({"region": fix.region, "x": fix.x, "y": fix.y,
+                         "score": fix.score, "margin": fix.margin}
+                        if fix is not None else None),
+                "elapsed_ms": round(elapsed, 1),
+                "fps": round(fps, 1),
+                "heading": heading,
+            }
             self.events.put(("frame", (generation, fix, display_state, elapsed, fps, heading)))
             period = 1 if capture_state == "未找到游戏" else self.period
             self.stop.wait(max(0, period - (perf_counter()-start)))

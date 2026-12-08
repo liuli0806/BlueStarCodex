@@ -7,15 +7,18 @@ the frame, so the complete map UI lives inside our tab.
 from __future__ import annotations
 
 import importlib.util
+import json
 import re
 import sys
 import threading
 import tkinter as tk
+from datetime import datetime
 from pathlib import Path
-from tkinter import ttk
+from tkinter import messagebox, ttk
 from typing import Any, Callable
 
 from . import theme
+from .config import DATA_DIR
 from .widgets import PillButton, f, s
 
 APP_DIR = Path(__file__).resolve().parents[1]
@@ -275,6 +278,7 @@ class MapPanel(tk.Frame):
         more.add_command(label="懸浮小地圖", command=self.window.open_overlay_card)
         more.add_command(label="特殊奇波提醒", command=self.window.toggle_special_kibo)
         more.add_command(label="重新校正小地圖", command=self.window.reset_calibration)
+        more.add_command(label="保存診斷", command=self.save_diagnostics)
         more.add_command(label="畫線", command=self.window.toggle_draw_mode)
         more.add_separator()
         more.add_command(label="存檔 / 匯出", command=lambda: self.window.toggle_quick_card("save"))
@@ -646,6 +650,53 @@ class MapPanel(tk.Frame):
                 except tk.TclError:
                     pass
                 self._localize_job = None
+
+    def save_diagnostics(self) -> None:
+        if self.window is None:
+            messagebox.showinfo("保存診斷", "地圖尚未載入。", parent=self.app_root)
+            return
+        window = self.window
+        worker = self.worker
+        snapshot = getattr(worker, "diag_snapshot", {}) if worker is not None else {}
+        fix = getattr(window, "fix", None)
+        payload = {
+            "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+            "app": "藍原科技震撼人心",
+            "map_region": getattr(window, "region", None),
+            "map_choice": getattr(window, "choice", None),
+            "map_zoom": getattr(window, "zoom", None),
+            "map_center": tuple(getattr(window, "center", ()) or ()),
+            "selected": getattr(getattr(window, "selected", None), "name", None),
+            "fix": ({"region": fix.region, "x": fix.x, "y": fix.y,
+                     "score": fix.score, "margin": fix.margin}
+                    if fix is not None else None),
+            "loaded_regions": sorted(getattr(window, "maps", {}) or {}),
+            "filters": dict(window.store.data.get("filters", {})),
+            "only_unfinished_kibo": bool(window.only_unfinished_kibo.get()),
+            "special_kibo_enabled": bool(window.special_kibo_enabled),
+            "star_progress": {
+                "caught": window.star_progress.caught_count,
+            },
+            "worker": snapshot,
+        }
+        target_dir = DATA_DIR / "diagnostics"
+        target_dir.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        target = target_dir / f"map-diag-{stamp}.json"
+        target.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        logs = []
+        for path in (DATA_DIR.parent / "logs" / "bsm.log", DATA_DIR / "last_error.log"):
+            try:
+                logs.append(f"--- {path} ---\n{path.read_text(encoding='utf-8', errors='replace')[-30000:]}")
+            except OSError:
+                pass
+        if logs:
+            target.with_suffix(".log.txt").write_text("\n\n".join(logs), encoding="utf-8")
+        messagebox.showinfo(
+            "保存診斷",
+            f"已保存：\n{target}\n\n只包含地圖狀態、校正值與日誌，不含遊戲截圖。",
+            parent=self.app_root,
+        )
 
     def pause(self) -> None:
         if self.worker is not None:
