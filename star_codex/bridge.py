@@ -186,4 +186,10 @@ def export_progress(store: Any) -> dict[str, Any]:
         ),
     }
     _atomic_json(PROGRESS_FILE, payload)
+    try:
+        from . import history
+        history.record(store)
+    except Exception:
+        # History must never block the progress bridge or map filter.
+        pass
     return payload

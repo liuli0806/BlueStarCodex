@@ -28,7 +28,7 @@ except Exception:
     pass
 
 
-from star_codex import __version__, bridge, data_update, theme, updater
+from star_codex import __version__, bridge, data_update, history, theme, updater
 from star_codex.automation import (
     AutomationError,
     GameSource,
@@ -2089,6 +2089,7 @@ class StarCodexApp(tk.Tk):
         row.pack(fill="x", padx=s(16), pady=(s(8), s(14)))
         PillButton(row, "開啟資料夾", self.open_data_folder, variant="secondary", height=32, font_size=8.8, parent_bg=theme.CARD).pack(side="left", padx=(0, s(6)))
         PillButton(row, "匯出 CSV", self.export_csv, variant="secondary", height=32, font_size=8.8, parent_bg=theme.CARD).pack(side="left", padx=(0, s(6)))
+        PillButton(row, "抓捕紀錄", self.show_catch_history, variant="secondary", height=32, font_size=8.8, parent_bg=theme.CARD).pack(side="left", padx=(0, s(6)))
         PillButton(row, "清除所有紀錄", self.clear_data, variant="danger", height=32, font_size=8.8, parent_bg=theme.CARD).pack(side="left")
 
         about = RoundedCard(inner, fill=theme.CARD_SOFT, border=theme.LINE, radius=18, shadow=False)
@@ -2184,6 +2185,42 @@ class StarCodexApp(tk.Tk):
             self.settings_skip_var.set(self.skip_locked_var.get())
             self.settings_auto_var.set(self.auto_next_var.get())
         save_settings(self.settings)
+
+    def show_catch_history(self) -> None:
+        events = history.recent(200)
+        win = tk.Toplevel(self)
+        win.title("抓捕紀錄")
+        win.configure(bg=theme.BG)
+        win.geometry(f"{s(620)}x{s(520)}")
+        win.transient(self)
+        tk.Label(
+            win, text="抓捕進度紀錄", bg=theme.BG, fg=theme.INK,
+            font=f(16, "bold"),
+        ).pack(anchor="w", padx=s(20), pady=(s(16), s(4)))
+        tk.Label(
+            win, text="由圖鑑剩餘次數變化自動記錄，不是遊戲結算畫面 OCR。",
+            bg=theme.BG, fg=theme.MUTED, font=f(8.5),
+        ).pack(anchor="w", padx=s(20), pady=(0, s(8)))
+        body = tk.Text(
+            win, bg=theme.CARD, fg=theme.INK, relief="flat",
+            font=f(9), padx=s(12), pady=s(10), wrap="word",
+        )
+        body.pack(fill="both", expand=True, padx=s(20), pady=(0, s(16)))
+        if not events:
+            body.insert("1.0", "尚無紀錄。\n\n下一次掃描使剩餘次數下降，或把星寵標記為已領完後，會出現在這裡。")
+        else:
+            for event in reversed(events):
+                number = event.get("number", "")
+                name = event.get("name", "")
+                before = event.get("before")
+                after = event.get("after")
+                moment = str(event.get("time", "")).replace("T", " ")[:19]
+                if event.get("completed"):
+                    line = f"{moment}  NO.{number} {name} · 已領完（{before} → {after}）"
+                else:
+                    line = f"{moment}  NO.{number} {name} · 剩餘 {before} → {after}"
+                body.insert("end", line + "\n")
+        body.configure(state="disabled")
 
     def open_data_folder(self) -> None:
         try:
