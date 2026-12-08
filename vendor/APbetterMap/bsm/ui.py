@@ -111,6 +111,8 @@ class MapWindow:
         self.special_kibo_enabled = bool(self.store.data.get("special_kibo", True))
         self.worker.special_kibo_enabled = self.special_kibo_enabled
         self.mounted = False
+        self.auto_mark_enabled = bool(self.store.data.get("auto_mark", False))
+        self.auto_mark_seen = None
         self.only_unfinished_kibo = tk.BooleanVar(
             value=bool(self.store.data.get("only_unfinished_kibo", False))
         )
@@ -727,6 +729,35 @@ class MapWindow:
         self.worker.reset_calibration.set()
         self.status.set("正在重新校正小地圖")
         self.request_draw()
+
+    def toggle_auto_mark(self):
+        self.auto_mark_enabled = not self.auto_mark_enabled
+        self.auto_mark_seen = None
+        self.store.data["auto_mark"] = self.auto_mark_enabled
+        self.schedule_save()
+        self.status.set("附近自動標記已開啟（停留 3 秒）" if self.auto_mark_enabled else "附近自動標記已關閉")
+
+    def _auto_mark_nearby(self, now):
+        if not self.auto_mark_enabled or self.fix is None or self.fix.region != self.region:
+            self.auto_mark_seen = None
+            return
+        candidate = nearest_done_candidate(
+            self.pois.get(self.region), self.fix, self.region,
+            self.store.data["filters"], self.done,
+        )
+        if not candidate:
+            self.auto_mark_seen = None
+            return
+        point, _distance = candidate
+        key = self.region, point.id
+        seen = self.auto_mark_seen
+        if not seen or seen[0] != key:
+            self.auto_mark_seen = key, now
+            return
+        if now - seen[1] >= 3.0 and point.id not in self.done:
+            self.toggle_completion(point)
+            self.auto_mark_seen = None
+            self.status.set(f"已自動標記：{point.name}")
 
     def toggle_special_kibo(self):
         self.special_kibo_enabled = not self.special_kibo_enabled
@@ -2397,6 +2428,7 @@ class MapWindow:
                         self.trail.clear()
                     self.fix, self.heading = fix, heading
                     self.record_explore(fix, state)
+                    self._auto_mark_nearby(perf_counter())
                     if fix and self.follow:
                         self.preview_zoom = None
                     level = "ok" if state == "已定位" else (

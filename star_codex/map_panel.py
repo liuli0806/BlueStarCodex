@@ -289,6 +289,7 @@ class MapPanel(tk.Frame):
         )
         more.add_command(label="懸浮小地圖", command=self.window.open_overlay_card)
         more.add_command(label="特殊奇波提醒", command=self.window.toggle_special_kibo)
+        more.add_command(label="附近自動標記", command=self.window.toggle_auto_mark)
         more.add_command(label="重新校正小地圖", command=self.window.reset_calibration)
         more.add_command(label="手動框選小地圖", command=self.open_manual_calibration)
         more.add_command(label="保存診斷", command=self.save_diagnostics)
