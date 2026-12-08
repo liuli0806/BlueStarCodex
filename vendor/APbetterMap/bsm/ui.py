@@ -219,9 +219,6 @@ class MapWindow:
             button = Pill(appearance, lambda k=kind: self.toggle_quick_card(k), icon, compact=True)
             button.tip = tip
             button.pack(side="left", padx=(0, 4))
-        self.lan_button = Pill(appearance, self.toggle_lan, "📱", compact=True)
-        self.lan_button.tip = "手机查看（同一 Wi-Fi 下用手机浏览器打开）"
-        self.lan_button.pack(side="left", padx=(0, 4))
         self.theme_button = Pill(appearance, self.toggle_theme, compact=True)
         self.theme_button.pack(side="left", padx=(0, 8))
         self.update_theme_button()
@@ -290,10 +287,6 @@ class MapWindow:
         tk.Frame(status_bar, height=1, bg=C.BORDER).pack(fill="x")
         ttk.Label(status_bar, textvariable=display, padding=(10, 4), style="Status.TLabel").pack(
             side="left")
-        self.lan_status = tk.StringVar()
-        ttk.Label(status_bar, textvariable=self.lan_status, style="Status.TLabel").pack(side="left")
-        self.lan_link_button = Pill(status_bar, lambda: self.show_lan_links(self.lan_urls),
-                                    "手机链接", compact=True, background=C.STATUS)
         ttk.Label(status_bar, text="点位来自游戏配置，可能有未开放的", padding=(10, 4),
                   style="Status.TLabel").pack(side="right")
         self.update_link = tk.Label(status_bar, bg=C.STATUS, fg=C.ACCENT, cursor="hand2",
@@ -355,8 +348,8 @@ class MapWindow:
         root.report_callback_exception = self.callback_error
         root.bind("<Destroy>", self.cancel_timers, add="+")
         self.poll_timer = root.after(40, self.poll)
-        if self.lan_settings().get("enabled"):
-            self.start_lan(show_card=False)
+        # Mobile/LAN support is intentionally removed from this build.
+        self.store.data["lan"] = {"enabled": False, "port": 8765}
 
     def build_sidebar(self):
         self.tab_bar = Segmented(self.sidebar, TABS, self.show_tab, "layers")
@@ -2399,7 +2392,6 @@ class MapWindow:
             now = perf_counter()
             self.refresh_explore(now)
             self.poll_overlay(now)
-            self.poll_lan(now)
             self.poll_update()
             self.poll_migration()
             if (self.migration_card is not None and not self.migration_card_manual

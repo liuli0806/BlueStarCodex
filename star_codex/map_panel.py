@@ -59,28 +59,34 @@ class MapPanel(tk.Frame):
         self._window_active = True
         self._localize_ticks = 0
 
-        self.header = tk.Frame(self, bg=theme.BG)
-        self.header.pack(fill="x", padx=s(24), pady=(s(14), s(8)))
-        title_wrap = tk.Frame(self.header, bg=theme.BG)
-        title_wrap.pack(side="left", anchor="w")
+        self.header = tk.Frame(
+            self, bg=theme.CARD, highlightbackground=theme.LINE,
+            highlightthickness=1,
+        )
+        self.header.pack(fill="x", padx=s(24), pady=(s(14), s(10)))
+        tk.Frame(self.header, bg=theme.TEAL, width=s(4)).pack(
+            side="left", fill="y", padx=(0, s(14)), pady=s(2),
+        )
+        title_wrap = tk.Frame(self.header, bg=theme.CARD)
+        title_wrap.pack(side="left", anchor="w", pady=s(12))
         tk.Label(
-            title_wrap, text="即時地圖", bg=theme.BG, fg=theme.INK,
+            title_wrap, text="即時地圖", bg=theme.CARD, fg=theme.INK,
             font=f(23, "bold"),
         ).pack(anchor="w")
         tk.Label(
-            title_wrap, text="即時定位、互動點位、路線與掃圖；星結掃描時會自動暫停。",
-            bg=theme.BG, fg=theme.MUTED, font=f(9.5),
+            title_wrap, text="即時定位、互動點位與捕捉地圖；掃描時自動暫停。",
+            bg=theme.CARD, fg=theme.MUTED, font=f(9.5),
         ).pack(anchor="w", pady=(s(2), 0))
         self.status_var = tk.StringVar(value="尚未啟動")
         self.header_status = tk.Label(
-            self.header, textvariable=self.status_var, bg=theme.BG, fg=theme.MUTED,
-            font=f(8.5),
+            self.header, textvariable=self.status_var, bg=theme.BG_SOFT, fg=theme.TEAL_DARK,
+            font=f(8.5, "bold"), padx=s(10), pady=s(4),
         )
-        self.header_status.pack(side="left", padx=(s(16), 0), anchor="s", pady=(0, s(4)))
+        self.header_status.pack(side="left", padx=(s(18), 0), pady=s(16))
         tk.Label(
-            self.header, text="APbetterMap · 非官方 · 個人非商業使用", bg=theme.BG,
+            self.header, text="◈  APbetterMap  ·  非官方  ·  個人非商業使用", bg=theme.CARD,
             fg=theme.MUTED_LIGHT, font=f(7.8),
-        ).pack(side="right", anchor="s", pady=(0, s(4)))
+        ).pack(side="right", padx=s(14), pady=s(16))
 
         self.body = tk.Frame(
             self, bg=theme.BG, highlightbackground=theme.LINE, highlightthickness=1,
@@ -247,13 +253,16 @@ class MapPanel(tk.Frame):
             inner, "回到位置", self.window.recenter, variant="secondary",
             height=30, font_size=8.5, parent_bg=theme.CARD,
         ).pack(side="left", padx=(0, s(6)))
+        tk.Frame(inner, bg=theme.LINE, width=1, height=24).pack(
+            side="left", padx=(0, s(8)),
+        )
         self.points_btn = PillButton(
-            inner, "顯示點位", self._toggle_sidebar, variant="secondary",
+            inner, "▦ 顯示點位", self._toggle_sidebar, variant="secondary",
             height=30, font_size=8.5, parent_bg=theme.CARD,
         )
         self.points_btn.pack(side="left", padx=(0, s(6)))
         self.kibo_btn = PillButton(
-            inner, "未滿 5 次", self._toggle_kibo, variant="secondary",
+            inner, "◈ 未滿 5 次", self._toggle_kibo, variant="secondary",
             height=30, font_size=8.5, parent_bg=theme.CARD,
         )
         self.kibo_btn.pack(side="left", padx=(0, s(6)))
@@ -268,7 +277,7 @@ class MapPanel(tk.Frame):
         more.add_separator()
         more.add_command(label="存檔 / 匯出", command=lambda: self.window.toggle_quick_card("save"))
         more.add_command(label="快捷鍵", command=lambda: self.window.toggle_quick_card("keys"))
-        more.add_command(label="手機同步", command=self.window.toggle_lan)
+        more.add_command(label="切換主題", command=self.window.toggle_theme)
 
         def open_more() -> None:
             try:
@@ -279,7 +288,7 @@ class MapPanel(tk.Frame):
                 more.grab_release()
 
         more_btn = PillButton(
-            inner, "更多", open_more, variant="secondary", height=30,
+            inner, "⋯ 更多", open_more, variant="secondary", height=30,
             font_size=8.5, parent_bg=theme.CARD,
         )
         more_btn.pack(side="left")
@@ -319,7 +328,7 @@ class MapPanel(tk.Frame):
         if self.window is None:
             return
         self.window.toggle_kibo_filter()
-        self.kibo_btn.set_text("未滿 5 次 ✓" if self.window.only_unfinished_kibo.get() else "未滿 5 次")
+        self.kibo_btn.set_text("◈ 未滿 5 次 ✓" if self.window.only_unfinished_kibo.get() else "◈ 未滿 5 次")
 
     def _normalize_name(self, text: str) -> str:
         text = (text or "").strip().casefold()
