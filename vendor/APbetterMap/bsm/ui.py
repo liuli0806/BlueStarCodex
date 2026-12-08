@@ -722,6 +722,11 @@ class MapWindow:
         if getattr(self, "kibo_filter", None) is not None:
             self.kibo_filter.update_label("只顯示未滿 5 次奇波", self.only_unfinished_kibo.get())
 
+    def reset_calibration(self):
+        self.worker.reset_calibration.set()
+        self.status.set("正在重新校正小地圖")
+        self.request_draw()
+
     def toggle_special_kibo(self):
         self.special_kibo_enabled = not self.special_kibo_enabled
         self.worker.special_kibo_enabled = self.special_kibo_enabled

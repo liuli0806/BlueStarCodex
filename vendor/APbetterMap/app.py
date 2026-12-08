@@ -39,6 +39,7 @@ class LiveWorker:
         self.map_error = None
         self.period = 1 / min(15, max(1, hz))
         self.special_kibo_enabled = True
+        self.reset_calibration = Event()
 
     def drain(self):
         while True:
@@ -222,6 +223,13 @@ class LiveWorker:
                 capture.client_key = None
                 capture.last_good = perf_counter()
                 self.status("已恢復小地圖定位")
+            if self.reset_calibration.is_set():
+                self.reset_calibration.clear()
+                capture.circle = None
+                capture.check_cache = False
+                capture.next_calibration = 0
+                capture.last_good = 0
+                self.status("正在重新校正小地圖")
             refreshed = self.reload_requested()
             if refreshed:
                 matcher = Matcher(refreshed)
